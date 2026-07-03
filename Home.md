@@ -14,5 +14,10 @@ The core geometry engine containing spatial computation algorithms, boundary rep
 * **GIS & Data:** [DiGi.GIS](https://github.com/ZiolkowskiJakub/DiGi.GIS/wiki) | [DiGi.OSM](https://github.com/ZiolkowskiJakub/DiGi.OSM/wiki) | [DiGi.BDOT10k](https://github.com/ZiolkowskiJakub/DiGi.BDOT10k/wiki)
 * **Simulation:** [DiGi.Analytical](https://github.com/ZiolkowskiJakub/DiGi.Analytical/wiki) | [DiGi.Solar](https://github.com/ZiolkowskiJakub/DiGi.Solar/wiki) | [DiGi.Tas](https://github.com/ZiolkowskiJakub/DiGi.Tas/wiki)
 
+---
+
+## 📊 Reference
+* [Benchmark](https://github.com/ZiolkowskiJakub/DiGi.Geometry/wiki/Benchmark) — reproducible performance comparisons for DiGi.Geometry.
+
 *Part of the DiGi software suite for BIM and CAD integrations.*
 
