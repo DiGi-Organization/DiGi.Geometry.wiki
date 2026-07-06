@@ -2,6 +2,8 @@
 
 The core geometry engine containing spatial computation algorithms, boundary representations, mesh operations, GDI+ graphics renderers (DiGi.Geometry.Drawing), and abstract geometry-binding interfaces (DiGi.Geometry.Object).
 
+* **Target Framework:** `netstandard2.0`
+
 ### 🔗 Dependencies
 *   [DiGi.Core](https://github.com/ZiolkowskiJakub/DiGi.Core/wiki)
 *   [DiGi.Math](https://github.com/ZiolkowskiJakub/DiGi.Math/wiki)
