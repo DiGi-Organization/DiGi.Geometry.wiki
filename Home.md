@@ -1,5 +1,3 @@
-# DiGi.Geometry Wiki
-
 The core geometry engine containing spatial computation algorithms, boundary representations, mesh operations, GDI+ graphics renderers (DiGi.Geometry.Drawing), and abstract geometry-binding interfaces (DiGi.Geometry.Object).
 
 * **Target Framework:** `netstandard2.0`
