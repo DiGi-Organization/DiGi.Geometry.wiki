@@ -1,4 +1,4 @@
-#### [DiGi\.Geometry](index.md 'index')
+#### [DiGi\.Geometry](DiGi.Geometry.Overview.md 'DiGi\.Geometry\.Overview')
 
 ## DiGi\.Geometry\.Core\.Enums Namespace
 ### Enums
@@ -32,6 +32,35 @@ Represents horizontal alignment\.
 `Vertical` 2
 
 Specifies vertical alignment\.
+
+<a name='DiGi.Geometry.Core.Enums.BooleanOpertaionType'></a>
+
+## BooleanOpertaionType Enum
+
+Specifies the type of 3D boolean operation\.
+
+```csharp
+public enum BooleanOpertaionType
+```
+### Fields
+
+<a name='DiGi.Geometry.Core.Enums.BooleanOpertaionType.Intersection'></a>
+
+`Intersection` 0
+
+Represents an intersection operation\.
+
+<a name='DiGi.Geometry.Core.Enums.BooleanOpertaionType.Union'></a>
+
+`Union` 1
+
+Represents a union operation\.
+
+<a name='DiGi.Geometry.Core.Enums.BooleanOpertaionType.Difference'></a>
+
+`Difference` 2
+
+Represents a difference operation\.
 
 <a name='DiGi.Geometry.Core.Enums.Corner'></a>
 
@@ -139,6 +168,41 @@ Specifies that the point connection method uses the ends\.
 `Projection` 2
 
 Specifies that the connection between points is established using a projection method\.
+
+<a name='DiGi.Geometry.Core.Enums.PointRelation'></a>
+
+## PointRelation Enum
+
+Represents the spatial relation of a point to the boundary of a closed 3D volume\.
+
+```csharp
+public enum PointRelation
+```
+### Fields
+
+<a name='DiGi.Geometry.Core.Enums.PointRelation.Undefined'></a>
+
+`Undefined` 0
+
+The relation could not be determined\.
+
+<a name='DiGi.Geometry.Core.Enums.PointRelation.Outside'></a>
+
+`Outside` 1
+
+The point lies outside the volume\.
+
+<a name='DiGi.Geometry.Core.Enums.PointRelation.On'></a>
+
+`On` 2
+
+The point lies on the boundary surface \(within tolerance\)\.
+
+<a name='DiGi.Geometry.Core.Enums.PointRelation.Inside'></a>
+
+`Inside` 3
+
+The point lies strictly inside the volume\.
 
 <a name='DiGi.Geometry.Core.Enums.Side'></a>
 

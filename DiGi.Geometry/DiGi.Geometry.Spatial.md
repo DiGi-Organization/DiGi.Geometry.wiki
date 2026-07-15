@@ -1,4 +1,4 @@
-#### [DiGi\.Geometry](index.md 'index')
+#### [DiGi\.Geometry](DiGi.Geometry.Overview.md 'DiGi\.Geometry\.Overview')
 
 ## DiGi\.Geometry\.Spatial Namespace
 ### Classes
@@ -88,6 +88,174 @@ public static class Create
 Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → Create
 ### Methods
 
+<a name='DiGi.Geometry.Spatial.Create.AddBooleanOperationCandidates(System.Collections.Generic.List_DiGi.Geometry.Spatial.Create.BooleanOperationCandidate_,System.Collections.Generic.List_DiGi.Geometry.Spatial.Interfaces.IPolygonalFace3D_,DiGi.Geometry.Spatial.Classes.BVHNode,bool,double)'></a>
+
+## Create\.AddBooleanOperationCandidates\(List\<BooleanOperationCandidate\>, List\<IPolygonalFace3D\>, BVHNode, bool, double\) Method
+
+Splits every face of [polygonalFace3Ds](DiGi.Geometry.Spatial.md#DiGi.Geometry.Spatial.Create.AddBooleanOperationCandidates(System.Collections.Generic.List_DiGi.Geometry.Spatial.Create.BooleanOperationCandidate_,System.Collections.Generic.List_DiGi.Geometry.Spatial.Interfaces.IPolygonalFace3D_,DiGi.Geometry.Spatial.Classes.BVHNode,bool,double).polygonalFace3Ds 'DiGi\.Geometry\.Spatial\.Create\.AddBooleanOperationCandidates\(System\.Collections\.Generic\.List\<DiGi\.Geometry\.Spatial\.Create\.BooleanOperationCandidate\>, System\.Collections\.Generic\.List\<DiGi\.Geometry\.Spatial\.Interfaces\.IPolygonalFace3D\>, DiGi\.Geometry\.Spatial\.Classes\.BVHNode, bool, double\)\.polygonalFace3Ds') by the faces of the other polyhedron that
+overlap it \(culled through [bVHNode](DiGi.Geometry.Spatial.md#DiGi.Geometry.Spatial.Create.AddBooleanOperationCandidates(System.Collections.Generic.List_DiGi.Geometry.Spatial.Create.BooleanOperationCandidate_,System.Collections.Generic.List_DiGi.Geometry.Spatial.Interfaces.IPolygonalFace3D_,DiGi.Geometry.Spatial.Classes.BVHNode,bool,double).bVHNode 'DiGi\.Geometry\.Spatial\.Create\.AddBooleanOperationCandidates\(System\.Collections\.Generic\.List\<DiGi\.Geometry\.Spatial\.Create\.BooleanOperationCandidate\>, System\.Collections\.Generic\.List\<DiGi\.Geometry\.Spatial\.Interfaces\.IPolygonalFace3D\>, DiGi\.Geometry\.Spatial\.Classes\.BVHNode, bool, double\)\.bVHNode')\) and appends the resulting fragments \(or the
+unsplit face\) to [booleanOperationCandidates](DiGi.Geometry.Spatial.md#DiGi.Geometry.Spatial.Create.AddBooleanOperationCandidates(System.Collections.Generic.List_DiGi.Geometry.Spatial.Create.BooleanOperationCandidate_,System.Collections.Generic.List_DiGi.Geometry.Spatial.Interfaces.IPolygonalFace3D_,DiGi.Geometry.Spatial.Classes.BVHNode,bool,double).booleanOperationCandidates 'DiGi\.Geometry\.Spatial\.Create\.AddBooleanOperationCandidates\(System\.Collections\.Generic\.List\<DiGi\.Geometry\.Spatial\.Create\.BooleanOperationCandidate\>, System\.Collections\.Generic\.List\<DiGi\.Geometry\.Spatial\.Interfaces\.IPolygonalFace3D\>, DiGi\.Geometry\.Spatial\.Classes\.BVHNode, bool, double\)\.booleanOperationCandidates')\.
+
+```csharp
+private static void AddBooleanOperationCandidates(System.Collections.Generic.List<DiGi.Geometry.Spatial.Create.BooleanOperationCandidate> booleanOperationCandidates, System.Collections.Generic.List<DiGi.Geometry.Spatial.Interfaces.IPolygonalFace3D> polygonalFace3Ds, DiGi.Geometry.Spatial.Classes.BVHNode bVHNode, bool fromFirst, double tolerance);
+```
+#### Parameters
+
+<a name='DiGi.Geometry.Spatial.Create.AddBooleanOperationCandidates(System.Collections.Generic.List_DiGi.Geometry.Spatial.Create.BooleanOperationCandidate_,System.Collections.Generic.List_DiGi.Geometry.Spatial.Interfaces.IPolygonalFace3D_,DiGi.Geometry.Spatial.Classes.BVHNode,bool,double).booleanOperationCandidates'></a>
+
+`booleanOperationCandidates` [System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[BooleanOperationCandidate](DiGi.Geometry.Spatial.md#DiGi.Geometry.Spatial.Create.BooleanOperationCandidate 'DiGi\.Geometry\.Spatial\.Create\.BooleanOperationCandidate')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')
+
+<a name='DiGi.Geometry.Spatial.Create.AddBooleanOperationCandidates(System.Collections.Generic.List_DiGi.Geometry.Spatial.Create.BooleanOperationCandidate_,System.Collections.Generic.List_DiGi.Geometry.Spatial.Interfaces.IPolygonalFace3D_,DiGi.Geometry.Spatial.Classes.BVHNode,bool,double).polygonalFace3Ds'></a>
+
+`polygonalFace3Ds` [System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[DiGi\.Geometry\.Spatial\.Interfaces\.IPolygonalFace3D](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.spatial.interfaces.ipolygonalface3d 'DiGi\.Geometry\.Spatial\.Interfaces\.IPolygonalFace3D')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')
+
+<a name='DiGi.Geometry.Spatial.Create.AddBooleanOperationCandidates(System.Collections.Generic.List_DiGi.Geometry.Spatial.Create.BooleanOperationCandidate_,System.Collections.Generic.List_DiGi.Geometry.Spatial.Interfaces.IPolygonalFace3D_,DiGi.Geometry.Spatial.Classes.BVHNode,bool,double).bVHNode'></a>
+
+`bVHNode` [BVHNode](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.BVHNode 'DiGi\.Geometry\.Spatial\.Classes\.BVHNode')
+
+<a name='DiGi.Geometry.Spatial.Create.AddBooleanOperationCandidates(System.Collections.Generic.List_DiGi.Geometry.Spatial.Create.BooleanOperationCandidate_,System.Collections.Generic.List_DiGi.Geometry.Spatial.Interfaces.IPolygonalFace3D_,DiGi.Geometry.Spatial.Classes.BVHNode,bool,double).fromFirst'></a>
+
+`fromFirst` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+<a name='DiGi.Geometry.Spatial.Create.AddBooleanOperationCandidates(System.Collections.Generic.List_DiGi.Geometry.Spatial.Create.BooleanOperationCandidate_,System.Collections.Generic.List_DiGi.Geometry.Spatial.Interfaces.IPolygonalFace3D_,DiGi.Geometry.Spatial.Classes.BVHNode,bool,double).tolerance'></a>
+
+`tolerance` [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')
+
+<a name='DiGi.Geometry.Spatial.Create.BooleanOperationGeometry3Ds(System.Collections.Generic.List_DiGi.Geometry.Spatial.Interfaces.IPolygonalFace3D_)'></a>
+
+## Create\.BooleanOperationGeometry3Ds\(List\<IPolygonalFace3D\>\) Method
+
+Assembles the final boolean operation geometry from the deduplicated boundary faces: a single solid
+[Polyhedron](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.Polyhedron 'DiGi\.Geometry\.Spatial\.Classes\.Polyhedron') when the faces form a valid closed volume, the individual faces as a
+fallback for non\-solid remnants, or null when no geometry remains\.
+
+```csharp
+private static System.Collections.Generic.List<DiGi.Geometry.Spatial.Interfaces.IGeometry3D>? BooleanOperationGeometry3Ds(System.Collections.Generic.List<DiGi.Geometry.Spatial.Interfaces.IPolygonalFace3D> polygonalFace3Ds);
+```
+#### Parameters
+
+<a name='DiGi.Geometry.Spatial.Create.BooleanOperationGeometry3Ds(System.Collections.Generic.List_DiGi.Geometry.Spatial.Interfaces.IPolygonalFace3D_).polygonalFace3Ds'></a>
+
+`polygonalFace3Ds` [System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[DiGi\.Geometry\.Spatial\.Interfaces\.IPolygonalFace3D](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.spatial.interfaces.ipolygonalface3d 'DiGi\.Geometry\.Spatial\.Interfaces\.IPolygonalFace3D')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')
+
+#### Returns
+[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[DiGi\.Geometry\.Spatial\.Interfaces\.IGeometry3D](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.spatial.interfaces.igeometry3d 'DiGi\.Geometry\.Spatial\.Interfaces\.IGeometry3D')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')
+
+<a name='DiGi.Geometry.Spatial.Create.BooleanOperationPolygonalFace3Ds_TPolygonalFace3D_(DiGi.Geometry.Core.Enums.BooleanOpertaionType,DiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_,DiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_,System.Collections.Generic.List_DiGi.Geometry.Spatial.Interfaces.IPolygonalFace3D_,System.Collections.Generic.List_DiGi.Geometry.Spatial.Interfaces.IPolygonalFace3D_,DiGi.Geometry.Spatial.Classes.BVHNode,double)'></a>
+
+## Create\.BooleanOperationPolygonalFace3Ds\<TPolygonalFace3D\>\(BooleanOpertaionType, Polyhedron\<TPolygonalFace3D\>, Polyhedron\<TPolygonalFace3D\>, List\<IPolygonalFace3D\>, List\<IPolygonalFace3D\>, BVHNode, double\) Method
+
+Shared core of the 3D boolean operations \(Union, Intersection, Difference\): splits the faces of each
+polyhedron by the overlapping faces of the other, classifies every resulting fragment against the other
+volume with a single BVH\-accelerated point\-relation query, and deduplicates coplanar overlapping
+fragments via a spatial hash\.
+
+```csharp
+internal static System.Collections.Generic.List<DiGi.Geometry.Spatial.Interfaces.IPolygonalFace3D> BooleanOperationPolygonalFace3Ds<TPolygonalFace3D>(DiGi.Geometry.Core.Enums.BooleanOpertaionType booleanOpertaionType, DiGi.Geometry.Spatial.Classes.Polyhedron<TPolygonalFace3D> polyhedron_1, DiGi.Geometry.Spatial.Classes.Polyhedron<TPolygonalFace3D> polyhedron_2, System.Collections.Generic.List<DiGi.Geometry.Spatial.Interfaces.IPolygonalFace3D> polygonalFace3Ds_1, System.Collections.Generic.List<DiGi.Geometry.Spatial.Interfaces.IPolygonalFace3D> polygonalFace3Ds_2, out DiGi.Geometry.Spatial.Classes.BVHNode bVHNode_2, double tolerance)
+    where TPolygonalFace3D : DiGi.Geometry.Spatial.Interfaces.IPolygonalFace3D;
+```
+#### Type parameters
+
+<a name='DiGi.Geometry.Spatial.Create.BooleanOperationPolygonalFace3Ds_TPolygonalFace3D_(DiGi.Geometry.Core.Enums.BooleanOpertaionType,DiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_,DiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_,System.Collections.Generic.List_DiGi.Geometry.Spatial.Interfaces.IPolygonalFace3D_,System.Collections.Generic.List_DiGi.Geometry.Spatial.Interfaces.IPolygonalFace3D_,DiGi.Geometry.Spatial.Classes.BVHNode,double).TPolygonalFace3D'></a>
+
+`TPolygonalFace3D`
+
+The type of polygonal face, which must implement [DiGi\.Geometry\.Spatial\.Interfaces\.IPolygonalFace3D](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.spatial.interfaces.ipolygonalface3d 'DiGi\.Geometry\.Spatial\.Interfaces\.IPolygonalFace3D')\.
+#### Parameters
+
+<a name='DiGi.Geometry.Spatial.Create.BooleanOperationPolygonalFace3Ds_TPolygonalFace3D_(DiGi.Geometry.Core.Enums.BooleanOpertaionType,DiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_,DiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_,System.Collections.Generic.List_DiGi.Geometry.Spatial.Interfaces.IPolygonalFace3D_,System.Collections.Generic.List_DiGi.Geometry.Spatial.Interfaces.IPolygonalFace3D_,DiGi.Geometry.Spatial.Classes.BVHNode,double).booleanOpertaionType'></a>
+
+`booleanOpertaionType` [BooleanOpertaionType](DiGi.Geometry.Core.Enums.md#DiGi.Geometry.Core.Enums.BooleanOpertaionType 'DiGi\.Geometry\.Core\.Enums\.BooleanOpertaionType')
+
+The boolean operation deciding which fragments are kept\.
+
+<a name='DiGi.Geometry.Spatial.Create.BooleanOperationPolygonalFace3Ds_TPolygonalFace3D_(DiGi.Geometry.Core.Enums.BooleanOpertaionType,DiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_,DiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_,System.Collections.Generic.List_DiGi.Geometry.Spatial.Interfaces.IPolygonalFace3D_,System.Collections.Generic.List_DiGi.Geometry.Spatial.Interfaces.IPolygonalFace3D_,DiGi.Geometry.Spatial.Classes.BVHNode,double).polyhedron_1'></a>
+
+`polyhedron_1` [DiGi\.Geometry\.Spatial\.Classes\.Polyhedron&lt;](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_ 'DiGi\.Geometry\.Spatial\.Classes\.Polyhedron\<TPolygonalFace3D\>')[TPolygonalFace3D](DiGi.Geometry.Spatial.md#DiGi.Geometry.Spatial.Create.BooleanOperationPolygonalFace3Ds_TPolygonalFace3D_(DiGi.Geometry.Core.Enums.BooleanOpertaionType,DiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_,DiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_,System.Collections.Generic.List_DiGi.Geometry.Spatial.Interfaces.IPolygonalFace3D_,System.Collections.Generic.List_DiGi.Geometry.Spatial.Interfaces.IPolygonalFace3D_,DiGi.Geometry.Spatial.Classes.BVHNode,double).TPolygonalFace3D 'DiGi\.Geometry\.Spatial\.Create\.BooleanOperationPolygonalFace3Ds\<TPolygonalFace3D\>\(DiGi\.Geometry\.Core\.Enums\.BooleanOpertaionType, DiGi\.Geometry\.Spatial\.Classes\.Polyhedron\<TPolygonalFace3D\>, DiGi\.Geometry\.Spatial\.Classes\.Polyhedron\<TPolygonalFace3D\>, System\.Collections\.Generic\.List\<DiGi\.Geometry\.Spatial\.Interfaces\.IPolygonalFace3D\>, System\.Collections\.Generic\.List\<DiGi\.Geometry\.Spatial\.Interfaces\.IPolygonalFace3D\>, DiGi\.Geometry\.Spatial\.Classes\.BVHNode, double\)\.TPolygonalFace3D')[&gt;](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_ 'DiGi\.Geometry\.Spatial\.Classes\.Polyhedron\<TPolygonalFace3D\>')
+
+The first polyhedron \(used only for the rare exact outward\-normal fallback\)\.
+
+<a name='DiGi.Geometry.Spatial.Create.BooleanOperationPolygonalFace3Ds_TPolygonalFace3D_(DiGi.Geometry.Core.Enums.BooleanOpertaionType,DiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_,DiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_,System.Collections.Generic.List_DiGi.Geometry.Spatial.Interfaces.IPolygonalFace3D_,System.Collections.Generic.List_DiGi.Geometry.Spatial.Interfaces.IPolygonalFace3D_,DiGi.Geometry.Spatial.Classes.BVHNode,double).polyhedron_2'></a>
+
+`polyhedron_2` [DiGi\.Geometry\.Spatial\.Classes\.Polyhedron&lt;](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_ 'DiGi\.Geometry\.Spatial\.Classes\.Polyhedron\<TPolygonalFace3D\>')[TPolygonalFace3D](DiGi.Geometry.Spatial.md#DiGi.Geometry.Spatial.Create.BooleanOperationPolygonalFace3Ds_TPolygonalFace3D_(DiGi.Geometry.Core.Enums.BooleanOpertaionType,DiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_,DiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_,System.Collections.Generic.List_DiGi.Geometry.Spatial.Interfaces.IPolygonalFace3D_,System.Collections.Generic.List_DiGi.Geometry.Spatial.Interfaces.IPolygonalFace3D_,DiGi.Geometry.Spatial.Classes.BVHNode,double).TPolygonalFace3D 'DiGi\.Geometry\.Spatial\.Create\.BooleanOperationPolygonalFace3Ds\<TPolygonalFace3D\>\(DiGi\.Geometry\.Core\.Enums\.BooleanOpertaionType, DiGi\.Geometry\.Spatial\.Classes\.Polyhedron\<TPolygonalFace3D\>, DiGi\.Geometry\.Spatial\.Classes\.Polyhedron\<TPolygonalFace3D\>, System\.Collections\.Generic\.List\<DiGi\.Geometry\.Spatial\.Interfaces\.IPolygonalFace3D\>, System\.Collections\.Generic\.List\<DiGi\.Geometry\.Spatial\.Interfaces\.IPolygonalFace3D\>, DiGi\.Geometry\.Spatial\.Classes\.BVHNode, double\)\.TPolygonalFace3D')[&gt;](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_ 'DiGi\.Geometry\.Spatial\.Classes\.Polyhedron\<TPolygonalFace3D\>')
+
+The second polyhedron \(used only for the rare exact outward\-normal fallback\)\.
+
+<a name='DiGi.Geometry.Spatial.Create.BooleanOperationPolygonalFace3Ds_TPolygonalFace3D_(DiGi.Geometry.Core.Enums.BooleanOpertaionType,DiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_,DiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_,System.Collections.Generic.List_DiGi.Geometry.Spatial.Interfaces.IPolygonalFace3D_,System.Collections.Generic.List_DiGi.Geometry.Spatial.Interfaces.IPolygonalFace3D_,DiGi.Geometry.Spatial.Classes.BVHNode,double).polygonalFace3Ds_1'></a>
+
+`polygonalFace3Ds_1` [System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[DiGi\.Geometry\.Spatial\.Interfaces\.IPolygonalFace3D](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.spatial.interfaces.ipolygonalface3d 'DiGi\.Geometry\.Spatial\.Interfaces\.IPolygonalFace3D')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')
+
+The faces of the first polyhedron \(non\-empty\)\.
+
+<a name='DiGi.Geometry.Spatial.Create.BooleanOperationPolygonalFace3Ds_TPolygonalFace3D_(DiGi.Geometry.Core.Enums.BooleanOpertaionType,DiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_,DiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_,System.Collections.Generic.List_DiGi.Geometry.Spatial.Interfaces.IPolygonalFace3D_,System.Collections.Generic.List_DiGi.Geometry.Spatial.Interfaces.IPolygonalFace3D_,DiGi.Geometry.Spatial.Classes.BVHNode,double).polygonalFace3Ds_2'></a>
+
+`polygonalFace3Ds_2` [System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[DiGi\.Geometry\.Spatial\.Interfaces\.IPolygonalFace3D](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.spatial.interfaces.ipolygonalface3d 'DiGi\.Geometry\.Spatial\.Interfaces\.IPolygonalFace3D')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')
+
+The faces of the second polyhedron \(non\-empty\)\.
+
+<a name='DiGi.Geometry.Spatial.Create.BooleanOperationPolygonalFace3Ds_TPolygonalFace3D_(DiGi.Geometry.Core.Enums.BooleanOpertaionType,DiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_,DiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_,System.Collections.Generic.List_DiGi.Geometry.Spatial.Interfaces.IPolygonalFace3D_,System.Collections.Generic.List_DiGi.Geometry.Spatial.Interfaces.IPolygonalFace3D_,DiGi.Geometry.Spatial.Classes.BVHNode,double).bVHNode_2'></a>
+
+`bVHNode_2` [BVHNode](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.BVHNode 'DiGi\.Geometry\.Spatial\.Classes\.BVHNode')
+
+The Bounding Volume Hierarchy \(BVH\) built for the second polyhedron, reusable by the caller\.
+
+<a name='DiGi.Geometry.Spatial.Create.BooleanOperationPolygonalFace3Ds_TPolygonalFace3D_(DiGi.Geometry.Core.Enums.BooleanOpertaionType,DiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_,DiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_,System.Collections.Generic.List_DiGi.Geometry.Spatial.Interfaces.IPolygonalFace3D_,System.Collections.Generic.List_DiGi.Geometry.Spatial.Interfaces.IPolygonalFace3D_,DiGi.Geometry.Spatial.Classes.BVHNode,double).tolerance'></a>
+
+`tolerance` [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')
+
+The distance tolerance for the boolean computations\.
+
+#### Returns
+[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[DiGi\.Geometry\.Spatial\.Interfaces\.IPolygonalFace3D](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.spatial.interfaces.ipolygonalface3d 'DiGi\.Geometry\.Spatial\.Interfaces\.IPolygonalFace3D')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')  
+The deduplicated boundary faces of the result volume \(never null; possibly empty\)\. Difference results have the retained second\-polyhedron fragments inverted\.
+
+<a name='DiGi.Geometry.Spatial.Create.BooleanOperationResult3D_TPolygonalFace3D_(thisDiGi.Geometry.Core.Enums.BooleanOpertaionType,DiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_,DiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_,double)'></a>
+
+## Create\.BooleanOperationResult3D\<TPolygonalFace3D\>\(this BooleanOpertaionType, Polyhedron\<TPolygonalFace3D\>, Polyhedron\<TPolygonalFace3D\>, double\) Method
+
+Calculates the 3D boolean operation result between two polyhedra based on the specified operation type\.
+
+```csharp
+public static DiGi.Geometry.Spatial.Classes.BooleanOperationResult3D? BooleanOperationResult3D<TPolygonalFace3D>(this DiGi.Geometry.Core.Enums.BooleanOpertaionType booleanOpertaionType, DiGi.Geometry.Spatial.Classes.Polyhedron<TPolygonalFace3D>? polyhedron_1, DiGi.Geometry.Spatial.Classes.Polyhedron<TPolygonalFace3D>? polyhedron_2, double tolerance=1E-06)
+    where TPolygonalFace3D : DiGi.Geometry.Spatial.Interfaces.IPolygonalFace3D;
+```
+#### Type parameters
+
+<a name='DiGi.Geometry.Spatial.Create.BooleanOperationResult3D_TPolygonalFace3D_(thisDiGi.Geometry.Core.Enums.BooleanOpertaionType,DiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_,DiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_,double).TPolygonalFace3D'></a>
+
+`TPolygonalFace3D`
+
+The type of polygonal face, which must implement [DiGi\.Geometry\.Spatial\.Interfaces\.IPolygonalFace3D](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.spatial.interfaces.ipolygonalface3d 'DiGi\.Geometry\.Spatial\.Interfaces\.IPolygonalFace3D')\.
+#### Parameters
+
+<a name='DiGi.Geometry.Spatial.Create.BooleanOperationResult3D_TPolygonalFace3D_(thisDiGi.Geometry.Core.Enums.BooleanOpertaionType,DiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_,DiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_,double).booleanOpertaionType'></a>
+
+`booleanOpertaionType` [BooleanOpertaionType](DiGi.Geometry.Core.Enums.md#DiGi.Geometry.Core.Enums.BooleanOpertaionType 'DiGi\.Geometry\.Core\.Enums\.BooleanOpertaionType')
+
+The type of the boolean operation\.
+
+<a name='DiGi.Geometry.Spatial.Create.BooleanOperationResult3D_TPolygonalFace3D_(thisDiGi.Geometry.Core.Enums.BooleanOpertaionType,DiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_,DiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_,double).polyhedron_1'></a>
+
+`polyhedron_1` [DiGi\.Geometry\.Spatial\.Classes\.Polyhedron&lt;](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_ 'DiGi\.Geometry\.Spatial\.Classes\.Polyhedron\<TPolygonalFace3D\>')[TPolygonalFace3D](DiGi.Geometry.Spatial.md#DiGi.Geometry.Spatial.Create.BooleanOperationResult3D_TPolygonalFace3D_(thisDiGi.Geometry.Core.Enums.BooleanOpertaionType,DiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_,DiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_,double).TPolygonalFace3D 'DiGi\.Geometry\.Spatial\.Create\.BooleanOperationResult3D\<TPolygonalFace3D\>\(this DiGi\.Geometry\.Core\.Enums\.BooleanOpertaionType, DiGi\.Geometry\.Spatial\.Classes\.Polyhedron\<TPolygonalFace3D\>, DiGi\.Geometry\.Spatial\.Classes\.Polyhedron\<TPolygonalFace3D\>, double\)\.TPolygonalFace3D')[&gt;](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_ 'DiGi\.Geometry\.Spatial\.Classes\.Polyhedron\<TPolygonalFace3D\>')
+
+The first polyhedron\.
+
+<a name='DiGi.Geometry.Spatial.Create.BooleanOperationResult3D_TPolygonalFace3D_(thisDiGi.Geometry.Core.Enums.BooleanOpertaionType,DiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_,DiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_,double).polyhedron_2'></a>
+
+`polyhedron_2` [DiGi\.Geometry\.Spatial\.Classes\.Polyhedron&lt;](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_ 'DiGi\.Geometry\.Spatial\.Classes\.Polyhedron\<TPolygonalFace3D\>')[TPolygonalFace3D](DiGi.Geometry.Spatial.md#DiGi.Geometry.Spatial.Create.BooleanOperationResult3D_TPolygonalFace3D_(thisDiGi.Geometry.Core.Enums.BooleanOpertaionType,DiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_,DiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_,double).TPolygonalFace3D 'DiGi\.Geometry\.Spatial\.Create\.BooleanOperationResult3D\<TPolygonalFace3D\>\(this DiGi\.Geometry\.Core\.Enums\.BooleanOpertaionType, DiGi\.Geometry\.Spatial\.Classes\.Polyhedron\<TPolygonalFace3D\>, DiGi\.Geometry\.Spatial\.Classes\.Polyhedron\<TPolygonalFace3D\>, double\)\.TPolygonalFace3D')[&gt;](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_ 'DiGi\.Geometry\.Spatial\.Classes\.Polyhedron\<TPolygonalFace3D\>')
+
+The second polyhedron\.
+
+<a name='DiGi.Geometry.Spatial.Create.BooleanOperationResult3D_TPolygonalFace3D_(thisDiGi.Geometry.Core.Enums.BooleanOpertaionType,DiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_,DiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_,double).tolerance'></a>
+
+`tolerance` [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')
+
+The distance tolerance for the boolean computations\.
+
+#### Returns
+[BooleanOperationResult3D](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.BooleanOperationResult3D 'DiGi\.Geometry\.Spatial\.Classes\.BooleanOperationResult3D')  
+A [BooleanOperationResult3D](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.BooleanOperationResult3D 'DiGi\.Geometry\.Spatial\.Classes\.BooleanOperationResult3D') containing the result of the operation, or null if the operation type is not supported\.
+
 <a name='DiGi.Geometry.Spatial.Create.BoundingBox3D(DiGi.Core.Classes.Range_double_,DiGi.Core.Classes.Range_double_,DiGi.Core.Classes.Range_double_)'></a>
 
 ## Create\.BoundingBox3D\(Range\<double\>, Range\<double\>, Range\<double\>\) Method
@@ -142,6 +310,79 @@ An [System\.Collections\.Generic\.IEnumerable&lt;&gt;](https://learn.microsoft.c
 [BoundingBox3D](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.BoundingBox3D 'DiGi\.Geometry\.Spatial\.Classes\.BoundingBox3D')  
 A [BoundingBox3D](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.BoundingBox3D 'DiGi\.Geometry\.Spatial\.Classes\.BoundingBox3D') representing the union of all input bounding boxes, or `null` if the collection is null or contains no valid bounding boxes\.
 
+<a name='DiGi.Geometry.Spatial.Create.BoundingBox3D(thisSystem.Collections.Generic.IEnumerable_DiGi.Geometry.Spatial.Interfaces.IPolygonalFace3D_)'></a>
+
+## Create\.BoundingBox3D\(this IEnumerable\<IPolygonalFace3D\>\) Method
+
+Calculates a [BoundingBox3D](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.BoundingBox3D 'DiGi\.Geometry\.Spatial\.Classes\.BoundingBox3D') that encompasses all provided polygonal faces\.
+
+```csharp
+public static DiGi.Geometry.Spatial.Classes.BoundingBox3D? BoundingBox3D(this System.Collections.Generic.IEnumerable<DiGi.Geometry.Spatial.Interfaces.IPolygonalFace3D>? polygonalFace3Ds);
+```
+#### Parameters
+
+<a name='DiGi.Geometry.Spatial.Create.BoundingBox3D(thisSystem.Collections.Generic.IEnumerable_DiGi.Geometry.Spatial.Interfaces.IPolygonalFace3D_).polygonalFace3Ds'></a>
+
+`polygonalFace3Ds` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[DiGi\.Geometry\.Spatial\.Interfaces\.IPolygonalFace3D](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.spatial.interfaces.ipolygonalface3d 'DiGi\.Geometry\.Spatial\.Interfaces\.IPolygonalFace3D')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+An [System\.Collections\.Generic\.IEnumerable&lt;&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1') of faces to process\.
+
+#### Returns
+[BoundingBox3D](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.BoundingBox3D 'DiGi\.Geometry\.Spatial\.Classes\.BoundingBox3D')  
+A [BoundingBox3D](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.BoundingBox3D 'DiGi\.Geometry\.Spatial\.Classes\.BoundingBox3D') representing the bounding box, or `null` if the collection is null or contains no valid bounding boxes\.
+
+<a name='DiGi.Geometry.Spatial.Create.DifferenceResult3D_TPolygonalFace3D_(thisDiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_,DiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_,double)'></a>
+
+## Create\.DifferenceResult3D\<TPolygonalFace3D\>\(this Polyhedron\<TPolygonalFace3D\>, Polyhedron\<TPolygonalFace3D\>, double\) Method
+
+Calculates the 3D boolean difference between two polyhedra defined by TPolygonalFace3D faces\.
+
+```csharp
+public static DiGi.Geometry.Spatial.Classes.DifferenceResult3D? DifferenceResult3D<TPolygonalFace3D>(this DiGi.Geometry.Spatial.Classes.Polyhedron<TPolygonalFace3D>? polyhedron_1, DiGi.Geometry.Spatial.Classes.Polyhedron<TPolygonalFace3D>? polyhedron_2, double tolerance=1E-06)
+    where TPolygonalFace3D : DiGi.Geometry.Spatial.Interfaces.IPolygonalFace3D;
+```
+#### Type parameters
+
+<a name='DiGi.Geometry.Spatial.Create.DifferenceResult3D_TPolygonalFace3D_(thisDiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_,DiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_,double).TPolygonalFace3D'></a>
+
+`TPolygonalFace3D`
+
+The type of polygonal face, which must implement [DiGi\.Geometry\.Spatial\.Interfaces\.IPolygonalFace3D](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.spatial.interfaces.ipolygonalface3d 'DiGi\.Geometry\.Spatial\.Interfaces\.IPolygonalFace3D')\.
+#### Parameters
+
+<a name='DiGi.Geometry.Spatial.Create.DifferenceResult3D_TPolygonalFace3D_(thisDiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_,DiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_,double).polyhedron_1'></a>
+
+`polyhedron_1` [DiGi\.Geometry\.Spatial\.Classes\.Polyhedron&lt;](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_ 'DiGi\.Geometry\.Spatial\.Classes\.Polyhedron\<TPolygonalFace3D\>')[TPolygonalFace3D](DiGi.Geometry.Spatial.md#DiGi.Geometry.Spatial.Create.DifferenceResult3D_TPolygonalFace3D_(thisDiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_,DiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_,double).TPolygonalFace3D 'DiGi\.Geometry\.Spatial\.Create\.DifferenceResult3D\<TPolygonalFace3D\>\(this DiGi\.Geometry\.Spatial\.Classes\.Polyhedron\<TPolygonalFace3D\>, DiGi\.Geometry\.Spatial\.Classes\.Polyhedron\<TPolygonalFace3D\>, double\)\.TPolygonalFace3D')[&gt;](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_ 'DiGi\.Geometry\.Spatial\.Classes\.Polyhedron\<TPolygonalFace3D\>')
+
+The first polyhedron \(from which to subtract\)\.
+
+<a name='DiGi.Geometry.Spatial.Create.DifferenceResult3D_TPolygonalFace3D_(thisDiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_,DiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_,double).polyhedron_2'></a>
+
+`polyhedron_2` [DiGi\.Geometry\.Spatial\.Classes\.Polyhedron&lt;](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_ 'DiGi\.Geometry\.Spatial\.Classes\.Polyhedron\<TPolygonalFace3D\>')[TPolygonalFace3D](DiGi.Geometry.Spatial.md#DiGi.Geometry.Spatial.Create.DifferenceResult3D_TPolygonalFace3D_(thisDiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_,DiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_,double).TPolygonalFace3D 'DiGi\.Geometry\.Spatial\.Create\.DifferenceResult3D\<TPolygonalFace3D\>\(this DiGi\.Geometry\.Spatial\.Classes\.Polyhedron\<TPolygonalFace3D\>, DiGi\.Geometry\.Spatial\.Classes\.Polyhedron\<TPolygonalFace3D\>, double\)\.TPolygonalFace3D')[&gt;](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_ 'DiGi\.Geometry\.Spatial\.Classes\.Polyhedron\<TPolygonalFace3D\>')
+
+The second polyhedron \(to subtract\)\.
+
+<a name='DiGi.Geometry.Spatial.Create.DifferenceResult3D_TPolygonalFace3D_(thisDiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_,DiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_,double).tolerance'></a>
+
+`tolerance` [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')
+
+The distance tolerance for boolean difference computations\.
+
+#### Returns
+[DifferenceResult3D](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.DifferenceResult3D 'DiGi\.Geometry\.Spatial\.Classes\.DifferenceResult3D')  
+A [DifferenceResult3D](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.DifferenceResult3D 'DiGi\.Geometry\.Spatial\.Classes\.DifferenceResult3D') containing the difference geometry \(either a Polyhedron or individual face/segment elements\), or null if polyhedron\_1 is null\.
+
+### Remarks
+
+The boundary of the difference polyhedron `A \ B` is composed of:
+- Faces of A that lie outside the volume of B.
+- Faces of B that lie inside the volume of A, with their orientations inverted (normals flipped)
+              to face outward from the resulting solid difference volume.
+
+If the remaining boundary pieces do not form a closed solid volume (less than 4 faces, or non-closed shell),
+the method falls back to returning the individual [PolygonalFace3D](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.PolygonalFace3D 'DiGi\.Geometry\.Spatial\.Classes\.PolygonalFace3D') elements representing the
+remaining boundary surfaces.
+
 <a name='DiGi.Geometry.Spatial.Create.Ellipsoid(DiGi.Geometry.Spatial.Classes.Point3D,DiGi.Geometry.Spatial.Classes.Point3D,double,double,double)'></a>
 
 ## Create\.Ellipsoid\(Point3D, Point3D, double, double, double\) Method
@@ -186,6 +427,61 @@ A [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'S
 #### Returns
 [Ellipsoid](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.Ellipsoid 'DiGi\.Geometry\.Spatial\.Classes\.Ellipsoid')  
 An [Ellipsoid\(Point3D, Point3D, double, double, double\)](DiGi.Geometry.Spatial.md#DiGi.Geometry.Spatial.Create.Ellipsoid(DiGi.Geometry.Spatial.Classes.Point3D,DiGi.Geometry.Spatial.Classes.Point3D,double,double,double) 'DiGi\.Geometry\.Spatial\.Create\.Ellipsoid\(DiGi\.Geometry\.Spatial\.Classes\.Point3D, DiGi\.Geometry\.Spatial\.Classes\.Point3D, double, double, double\)') object if the parameters are valid and a valid ellipsoid can be constructed; otherwise, null\.
+
+<a name='DiGi.Geometry.Spatial.Create.InteriorSideInsideOther_TPolygonalFace3D_(DiGi.Geometry.Spatial.Create.BooleanOperationCandidate,DiGi.Geometry.Spatial.Classes.Point3D,DiGi.Geometry.Spatial.Classes.BVHNodePointRelationSolver,DiGi.Geometry.Spatial.Classes.BVHNodePointRelationSolver,DiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_,DiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_,double)'></a>
+
+## Create\.InteriorSideInsideOther\<TPolygonalFace3D\>\(BooleanOperationCandidate, Point3D, BVHNodePointRelationSolver, BVHNodePointRelationSolver, Polyhedron\<TPolygonalFace3D\>, Polyhedron\<TPolygonalFace3D\>, double\) Method
+
+For a candidate fragment lying on the other volume's boundary, determines whether the parent\-volume
+interior side of the \(coplanar\) boundary lies inside the other volume\.
+
+The probe is evaluated on both sides of the face plane, so the sign of the face normal is irrelevant -
+this avoids the expensive outward-normal orientation ray cast of
+[GetNormal\(int, bool, Nullable&lt;Side&gt;, double\)](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_.GetNormal(int,bool,System.Nullable_DiGi.Geometry.Core.Enums.Side_,double) 'DiGi\.Geometry\.Spatial\.Classes\.Polyhedron\<TPolygonalFace3D\>\.GetNormal\(int, bool, System\.Nullable\<DiGi\.Geometry\.Core\.Enums\.Side\>, double\)') in the common case.
+The exact outward normal is only computed as a rare fallback (very thin parent volume or a probe near
+a parent edge).
+
+```csharp
+private static bool InteriorSideInsideOther<TPolygonalFace3D>(DiGi.Geometry.Spatial.Create.BooleanOperationCandidate booleanOperationCandidate, DiGi.Geometry.Spatial.Classes.Point3D point3D, DiGi.Geometry.Spatial.Classes.BVHNodePointRelationSolver bVHNodePointRelationSolver_Parent, DiGi.Geometry.Spatial.Classes.BVHNodePointRelationSolver bVHNodePointRelationSolver_Other, DiGi.Geometry.Spatial.Classes.Polyhedron<TPolygonalFace3D> polyhedron_1, DiGi.Geometry.Spatial.Classes.Polyhedron<TPolygonalFace3D> polyhedron_2, double tolerance)
+    where TPolygonalFace3D : DiGi.Geometry.Spatial.Interfaces.IPolygonalFace3D;
+```
+#### Type parameters
+
+<a name='DiGi.Geometry.Spatial.Create.InteriorSideInsideOther_TPolygonalFace3D_(DiGi.Geometry.Spatial.Create.BooleanOperationCandidate,DiGi.Geometry.Spatial.Classes.Point3D,DiGi.Geometry.Spatial.Classes.BVHNodePointRelationSolver,DiGi.Geometry.Spatial.Classes.BVHNodePointRelationSolver,DiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_,DiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_,double).TPolygonalFace3D'></a>
+
+`TPolygonalFace3D`
+#### Parameters
+
+<a name='DiGi.Geometry.Spatial.Create.InteriorSideInsideOther_TPolygonalFace3D_(DiGi.Geometry.Spatial.Create.BooleanOperationCandidate,DiGi.Geometry.Spatial.Classes.Point3D,DiGi.Geometry.Spatial.Classes.BVHNodePointRelationSolver,DiGi.Geometry.Spatial.Classes.BVHNodePointRelationSolver,DiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_,DiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_,double).booleanOperationCandidate'></a>
+
+`booleanOperationCandidate` [BooleanOperationCandidate](DiGi.Geometry.Spatial.md#DiGi.Geometry.Spatial.Create.BooleanOperationCandidate 'DiGi\.Geometry\.Spatial\.Create\.BooleanOperationCandidate')
+
+<a name='DiGi.Geometry.Spatial.Create.InteriorSideInsideOther_TPolygonalFace3D_(DiGi.Geometry.Spatial.Create.BooleanOperationCandidate,DiGi.Geometry.Spatial.Classes.Point3D,DiGi.Geometry.Spatial.Classes.BVHNodePointRelationSolver,DiGi.Geometry.Spatial.Classes.BVHNodePointRelationSolver,DiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_,DiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_,double).point3D'></a>
+
+`point3D` [Point3D](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.Point3D 'DiGi\.Geometry\.Spatial\.Classes\.Point3D')
+
+<a name='DiGi.Geometry.Spatial.Create.InteriorSideInsideOther_TPolygonalFace3D_(DiGi.Geometry.Spatial.Create.BooleanOperationCandidate,DiGi.Geometry.Spatial.Classes.Point3D,DiGi.Geometry.Spatial.Classes.BVHNodePointRelationSolver,DiGi.Geometry.Spatial.Classes.BVHNodePointRelationSolver,DiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_,DiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_,double).bVHNodePointRelationSolver_Parent'></a>
+
+`bVHNodePointRelationSolver_Parent` [BVHNodePointRelationSolver](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.BVHNodePointRelationSolver 'DiGi\.Geometry\.Spatial\.Classes\.BVHNodePointRelationSolver')
+
+<a name='DiGi.Geometry.Spatial.Create.InteriorSideInsideOther_TPolygonalFace3D_(DiGi.Geometry.Spatial.Create.BooleanOperationCandidate,DiGi.Geometry.Spatial.Classes.Point3D,DiGi.Geometry.Spatial.Classes.BVHNodePointRelationSolver,DiGi.Geometry.Spatial.Classes.BVHNodePointRelationSolver,DiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_,DiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_,double).bVHNodePointRelationSolver_Other'></a>
+
+`bVHNodePointRelationSolver_Other` [BVHNodePointRelationSolver](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.BVHNodePointRelationSolver 'DiGi\.Geometry\.Spatial\.Classes\.BVHNodePointRelationSolver')
+
+<a name='DiGi.Geometry.Spatial.Create.InteriorSideInsideOther_TPolygonalFace3D_(DiGi.Geometry.Spatial.Create.BooleanOperationCandidate,DiGi.Geometry.Spatial.Classes.Point3D,DiGi.Geometry.Spatial.Classes.BVHNodePointRelationSolver,DiGi.Geometry.Spatial.Classes.BVHNodePointRelationSolver,DiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_,DiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_,double).polyhedron_1'></a>
+
+`polyhedron_1` [DiGi\.Geometry\.Spatial\.Classes\.Polyhedron&lt;](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_ 'DiGi\.Geometry\.Spatial\.Classes\.Polyhedron\<TPolygonalFace3D\>')[TPolygonalFace3D](DiGi.Geometry.Spatial.md#DiGi.Geometry.Spatial.Create.InteriorSideInsideOther_TPolygonalFace3D_(DiGi.Geometry.Spatial.Create.BooleanOperationCandidate,DiGi.Geometry.Spatial.Classes.Point3D,DiGi.Geometry.Spatial.Classes.BVHNodePointRelationSolver,DiGi.Geometry.Spatial.Classes.BVHNodePointRelationSolver,DiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_,DiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_,double).TPolygonalFace3D 'DiGi\.Geometry\.Spatial\.Create\.InteriorSideInsideOther\<TPolygonalFace3D\>\(DiGi\.Geometry\.Spatial\.Create\.BooleanOperationCandidate, DiGi\.Geometry\.Spatial\.Classes\.Point3D, DiGi\.Geometry\.Spatial\.Classes\.BVHNodePointRelationSolver, DiGi\.Geometry\.Spatial\.Classes\.BVHNodePointRelationSolver, DiGi\.Geometry\.Spatial\.Classes\.Polyhedron\<TPolygonalFace3D\>, DiGi\.Geometry\.Spatial\.Classes\.Polyhedron\<TPolygonalFace3D\>, double\)\.TPolygonalFace3D')[&gt;](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_ 'DiGi\.Geometry\.Spatial\.Classes\.Polyhedron\<TPolygonalFace3D\>')
+
+<a name='DiGi.Geometry.Spatial.Create.InteriorSideInsideOther_TPolygonalFace3D_(DiGi.Geometry.Spatial.Create.BooleanOperationCandidate,DiGi.Geometry.Spatial.Classes.Point3D,DiGi.Geometry.Spatial.Classes.BVHNodePointRelationSolver,DiGi.Geometry.Spatial.Classes.BVHNodePointRelationSolver,DiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_,DiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_,double).polyhedron_2'></a>
+
+`polyhedron_2` [DiGi\.Geometry\.Spatial\.Classes\.Polyhedron&lt;](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_ 'DiGi\.Geometry\.Spatial\.Classes\.Polyhedron\<TPolygonalFace3D\>')[TPolygonalFace3D](DiGi.Geometry.Spatial.md#DiGi.Geometry.Spatial.Create.InteriorSideInsideOther_TPolygonalFace3D_(DiGi.Geometry.Spatial.Create.BooleanOperationCandidate,DiGi.Geometry.Spatial.Classes.Point3D,DiGi.Geometry.Spatial.Classes.BVHNodePointRelationSolver,DiGi.Geometry.Spatial.Classes.BVHNodePointRelationSolver,DiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_,DiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_,double).TPolygonalFace3D 'DiGi\.Geometry\.Spatial\.Create\.InteriorSideInsideOther\<TPolygonalFace3D\>\(DiGi\.Geometry\.Spatial\.Create\.BooleanOperationCandidate, DiGi\.Geometry\.Spatial\.Classes\.Point3D, DiGi\.Geometry\.Spatial\.Classes\.BVHNodePointRelationSolver, DiGi\.Geometry\.Spatial\.Classes\.BVHNodePointRelationSolver, DiGi\.Geometry\.Spatial\.Classes\.Polyhedron\<TPolygonalFace3D\>, DiGi\.Geometry\.Spatial\.Classes\.Polyhedron\<TPolygonalFace3D\>, double\)\.TPolygonalFace3D')[&gt;](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_ 'DiGi\.Geometry\.Spatial\.Classes\.Polyhedron\<TPolygonalFace3D\>')
+
+<a name='DiGi.Geometry.Spatial.Create.InteriorSideInsideOther_TPolygonalFace3D_(DiGi.Geometry.Spatial.Create.BooleanOperationCandidate,DiGi.Geometry.Spatial.Classes.Point3D,DiGi.Geometry.Spatial.Classes.BVHNodePointRelationSolver,DiGi.Geometry.Spatial.Classes.BVHNodePointRelationSolver,DiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_,DiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_,double).tolerance'></a>
+
+`tolerance` [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')
+
+#### Returns
+[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
 
 <a name='DiGi.Geometry.Spatial.Create.IntersectionResult3D(thisDiGi.Geometry.Spatial.Classes.BoundingBox3D,DiGi.Geometry.Spatial.Classes.Point3D,DiGi.Geometry.Spatial.Classes.Vector3D,double)'></a>
 
@@ -325,6 +621,47 @@ A [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'S
 [IntersectionResult3D](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.IntersectionResult3D 'DiGi\.Geometry\.Spatial\.Classes\.IntersectionResult3D')  
 An [IntersectionResult3D](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.IntersectionResult3D 'DiGi\.Geometry\.Spatial\.Classes\.IntersectionResult3D') containing the result of the intersection, or [null](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/null 'https://docs\.microsoft\.com/en\-us/dotnet/csharp/language\-reference/keywords/null') if either the sphere or segment is null\.
 
+<a name='DiGi.Geometry.Spatial.Create.IntersectionResult3D_TPolygonalFace3D_(thisDiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_,DiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_,double)'></a>
+
+## Create\.IntersectionResult3D\<TPolygonalFace3D\>\(this Polyhedron\<TPolygonalFace3D\>, Polyhedron\<TPolygonalFace3D\>, double\) Method
+
+Calculates the 3D boolean intersection between two polyhedra defined by TPolygonalFace3D faces\.
+
+```csharp
+public static DiGi.Geometry.Spatial.Classes.IntersectionResult3D? IntersectionResult3D<TPolygonalFace3D>(this DiGi.Geometry.Spatial.Classes.Polyhedron<TPolygonalFace3D>? polyhedron_1, DiGi.Geometry.Spatial.Classes.Polyhedron<TPolygonalFace3D>? polyhedron_2, double tolerance=1E-06)
+    where TPolygonalFace3D : DiGi.Geometry.Spatial.Interfaces.IPolygonalFace3D;
+```
+#### Type parameters
+
+<a name='DiGi.Geometry.Spatial.Create.IntersectionResult3D_TPolygonalFace3D_(thisDiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_,DiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_,double).TPolygonalFace3D'></a>
+
+`TPolygonalFace3D`
+
+The type of polygonal face, which must implement [DiGi\.Geometry\.Spatial\.Interfaces\.IPolygonalFace3D](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.spatial.interfaces.ipolygonalface3d 'DiGi\.Geometry\.Spatial\.Interfaces\.IPolygonalFace3D')\.
+#### Parameters
+
+<a name='DiGi.Geometry.Spatial.Create.IntersectionResult3D_TPolygonalFace3D_(thisDiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_,DiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_,double).polyhedron_1'></a>
+
+`polyhedron_1` [DiGi\.Geometry\.Spatial\.Classes\.Polyhedron&lt;](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_ 'DiGi\.Geometry\.Spatial\.Classes\.Polyhedron\<TPolygonalFace3D\>')[TPolygonalFace3D](DiGi.Geometry.Spatial.md#DiGi.Geometry.Spatial.Create.IntersectionResult3D_TPolygonalFace3D_(thisDiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_,DiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_,double).TPolygonalFace3D 'DiGi\.Geometry\.Spatial\.Create\.IntersectionResult3D\<TPolygonalFace3D\>\(this DiGi\.Geometry\.Spatial\.Classes\.Polyhedron\<TPolygonalFace3D\>, DiGi\.Geometry\.Spatial\.Classes\.Polyhedron\<TPolygonalFace3D\>, double\)\.TPolygonalFace3D')[&gt;](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_ 'DiGi\.Geometry\.Spatial\.Classes\.Polyhedron\<TPolygonalFace3D\>')
+
+The first polyhedron to intersect\.
+
+<a name='DiGi.Geometry.Spatial.Create.IntersectionResult3D_TPolygonalFace3D_(thisDiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_,DiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_,double).polyhedron_2'></a>
+
+`polyhedron_2` [DiGi\.Geometry\.Spatial\.Classes\.Polyhedron&lt;](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_ 'DiGi\.Geometry\.Spatial\.Classes\.Polyhedron\<TPolygonalFace3D\>')[TPolygonalFace3D](DiGi.Geometry.Spatial.md#DiGi.Geometry.Spatial.Create.IntersectionResult3D_TPolygonalFace3D_(thisDiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_,DiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_,double).TPolygonalFace3D 'DiGi\.Geometry\.Spatial\.Create\.IntersectionResult3D\<TPolygonalFace3D\>\(this DiGi\.Geometry\.Spatial\.Classes\.Polyhedron\<TPolygonalFace3D\>, DiGi\.Geometry\.Spatial\.Classes\.Polyhedron\<TPolygonalFace3D\>, double\)\.TPolygonalFace3D')[&gt;](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_ 'DiGi\.Geometry\.Spatial\.Classes\.Polyhedron\<TPolygonalFace3D\>')
+
+The second polyhedron to intersect\.
+
+<a name='DiGi.Geometry.Spatial.Create.IntersectionResult3D_TPolygonalFace3D_(thisDiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_,DiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_,double).tolerance'></a>
+
+`tolerance` [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')
+
+The distance tolerance for intersection computations\.
+
+#### Returns
+[IntersectionResult3D](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.IntersectionResult3D 'DiGi\.Geometry\.Spatial\.Classes\.IntersectionResult3D')  
+An [IntersectionResult3D](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.IntersectionResult3D 'DiGi\.Geometry\.Spatial\.Classes\.IntersectionResult3D') containing the intersection geometry, or null if either input is null\.
+
 <a name='DiGi.Geometry.Spatial.Create.IntersectionResult3D_TPolygonalFace3D_(thisDiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_,DiGi.Geometry.Spatial.Interfaces.ILinear3D,double)'></a>
 
 ## Create\.IntersectionResult3D\<TPolygonalFace3D\>\(this Polyhedron\<TPolygonalFace3D\>, ILinear3D, double\) Method
@@ -354,7 +691,7 @@ The [Polyhedron&lt;TPolygonalFace3D&gt;](DiGi.Geometry.Spatial.Classes.md#DiGi.G
 
 `linear3D` [DiGi\.Geometry\.Spatial\.Interfaces\.ILinear3D](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.spatial.interfaces.ilinear3d 'DiGi\.Geometry\.Spatial\.Interfaces\.ILinear3D')
 
-The [DiGi\.Geometry\.Spatial\.Interfaces\.ILinear3D](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.spatial.interfaces.ilinear3d 'DiGi\.Geometry\.Spatial\.Interfaces\.ILinear3D') object to intersect with the polyhedron\.
+The [DiGi\.Geometry\.Spatial\.Interfaces\.ILinear3D](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.spatial.interfaces.ilinear3d 'DiGi\.Geometry\.Spatial\.Interfaces\.ILinear3D') object to intersect with the polyhedron\. Supported implementations are [Line3D](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.Line3D 'DiGi\.Geometry\.Spatial\.Classes\.Line3D'), [Ray3D](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.Ray3D 'DiGi\.Geometry\.Spatial\.Classes\.Ray3D') and [Segment3D](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.Segment3D 'DiGi\.Geometry\.Spatial\.Classes\.Segment3D')\.
 
 <a name='DiGi.Geometry.Spatial.Create.IntersectionResult3D_TPolygonalFace3D_(thisDiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_,DiGi.Geometry.Spatial.Interfaces.ILinear3D,double).tolerance'></a>
 
@@ -364,7 +701,7 @@ A [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'S
 
 #### Returns
 [IntersectionResult3D](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.IntersectionResult3D 'DiGi\.Geometry\.Spatial\.Classes\.IntersectionResult3D')  
-An [IntersectionResult3D](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.IntersectionResult3D 'DiGi\.Geometry\.Spatial\.Classes\.IntersectionResult3D') containing the intersection details, or `null` if either input is null or the bounding box cannot be determined\.
+An [IntersectionResult3D](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.IntersectionResult3D 'DiGi\.Geometry\.Spatial\.Classes\.IntersectionResult3D') containing the intersection details, or `null` if either input is null, the linear type is not supported or the bounding box cannot be determined\.
 
 <a name='DiGi.Geometry.Spatial.Create.Matrix(thisSystem.Collections.Generic.IEnumerable_DiGi.Geometry.Spatial.Classes.Point3D_)'></a>
 
@@ -433,7 +770,7 @@ A [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'S
 
 #### Returns
 [Mesh3D](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.Mesh3D 'DiGi\.Geometry\.Spatial\.Classes\.Mesh3D')  
-A [Mesh3D](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.Mesh3D 'DiGi\.Geometry\.Spatial\.Classes\.Mesh3D') object representing the ellipsoid, or `null` if the provided [Ellipsoid\(Point3D, Point3D, double, double, double\)](DiGi.Geometry.Spatial.md#DiGi.Geometry.Spatial.Create.Ellipsoid(DiGi.Geometry.Spatial.Classes.Point3D,DiGi.Geometry.Spatial.Classes.Point3D,double,double,double) 'DiGi\.Geometry\.Spatial\.Create\.Ellipsoid\(DiGi\.Geometry\.Spatial\.Classes\.Point3D, DiGi\.Geometry\.Spatial\.Classes\.Point3D, double, double, double\)') is `null`\.
+A [Mesh3D](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.Mesh3D 'DiGi\.Geometry\.Spatial\.Classes\.Mesh3D') object representing the ellipsoid, or `null` if the provided [Ellipsoid\(Point3D, Point3D, double, double, double\)](DiGi.Geometry.Spatial.md#DiGi.Geometry.Spatial.Create.Ellipsoid(DiGi.Geometry.Spatial.Classes.Point3D,DiGi.Geometry.Spatial.Classes.Point3D,double,double,double) 'DiGi\.Geometry\.Spatial\.Create\.Ellipsoid\(DiGi\.Geometry\.Spatial\.Classes\.Point3D, DiGi\.Geometry\.Spatial\.Classes\.Point3D, double, double, double\)') is `null` or the angle factor does not yield a positive angular step\.
 
 <a name='DiGi.Geometry.Spatial.Create.Mesh3D(thisDiGi.Geometry.Spatial.Classes.Ellipsoid,int,int)'></a>
 
@@ -456,17 +793,17 @@ The [Ellipsoid\(Point3D, Point3D, double, double, double\)](DiGi.Geometry.Spatia
 
 `stacks` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
 
-The number of stacks \(latitude divisions\) as an [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32') used to generate the mesh\.
+The number of stacks \(latitude divisions\) as an [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32') used to generate the mesh\. Must be at least 2\.
 
 <a name='DiGi.Geometry.Spatial.Create.Mesh3D(thisDiGi.Geometry.Spatial.Classes.Ellipsoid,int,int).slices'></a>
 
 `slices` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
 
-The number of slices \(longitude divisions\) as an [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32') used to generate the mesh\.
+The number of slices \(longitude divisions\) as an [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32') used to generate the mesh\. Must be at least 3\.
 
 #### Returns
 [Mesh3D](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.Mesh3D 'DiGi\.Geometry\.Spatial\.Classes\.Mesh3D')  
-A [Mesh3D](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.Mesh3D 'DiGi\.Geometry\.Spatial\.Classes\.Mesh3D') representing the ellipsoid, or `null` if the provided [Ellipsoid\(Point3D, Point3D, double, double, double\)](DiGi.Geometry.Spatial.md#DiGi.Geometry.Spatial.Create.Ellipsoid(DiGi.Geometry.Spatial.Classes.Point3D,DiGi.Geometry.Spatial.Classes.Point3D,double,double,double) 'DiGi\.Geometry\.Spatial\.Create\.Ellipsoid\(DiGi\.Geometry\.Spatial\.Classes\.Point3D, DiGi\.Geometry\.Spatial\.Classes\.Point3D, double, double, double\)') is `null`\.
+A [Mesh3D](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.Mesh3D 'DiGi\.Geometry\.Spatial\.Classes\.Mesh3D') representing the ellipsoid, or `null` if the provided [Ellipsoid\(Point3D, Point3D, double, double, double\)](DiGi.Geometry.Spatial.md#DiGi.Geometry.Spatial.Create.Ellipsoid(DiGi.Geometry.Spatial.Classes.Point3D,DiGi.Geometry.Spatial.Classes.Point3D,double,double,double) 'DiGi\.Geometry\.Spatial\.Create\.Ellipsoid\(DiGi\.Geometry\.Spatial\.Classes\.Point3D, DiGi\.Geometry\.Spatial\.Classes\.Point3D, double, double, double\)') is `null`, incomplete, or the resolution values are out of range\.
 
 <a name='DiGi.Geometry.Spatial.Create.Mesh3D(thisDiGi.Geometry.Spatial.Classes.Polyhedron,double)'></a>
 
@@ -548,6 +885,27 @@ The [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 
 #### Returns
 [Mesh3D](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.Mesh3D 'DiGi\.Geometry\.Spatial\.Classes\.Mesh3D')  
 A [Mesh3D](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.Mesh3D 'DiGi\.Geometry\.Spatial\.Classes\.Mesh3D') object if the input collection is not null and contains valid triangles; otherwise, `null`\.
+
+<a name='DiGi.Geometry.Spatial.Create.Mesh3Ds(thisDiGi.Geometry.Spatial.Classes.Mesh3D)'></a>
+
+## Create\.Mesh3Ds\(this Mesh3D\) Method
+
+Decomposes the specified mesh into its connected components\.
+
+```csharp
+public static System.Collections.Generic.List<DiGi.Geometry.Spatial.Classes.Mesh3D>? Mesh3Ds(this DiGi.Geometry.Spatial.Classes.Mesh3D? mesh3D);
+```
+#### Parameters
+
+<a name='DiGi.Geometry.Spatial.Create.Mesh3Ds(thisDiGi.Geometry.Spatial.Classes.Mesh3D).mesh3D'></a>
+
+`mesh3D` [Mesh3D](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.Mesh3D 'DiGi\.Geometry\.Spatial\.Classes\.Mesh3D')
+
+The [Mesh3D](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.Mesh3D 'DiGi\.Geometry\.Spatial\.Classes\.Mesh3D') to decompose\.
+
+#### Returns
+[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[Mesh3D](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.Mesh3D 'DiGi\.Geometry\.Spatial\.Classes\.Mesh3D')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')  
+A [System\.Collections\.Generic\.List&lt;&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1') of [Mesh3D](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.Mesh3D 'DiGi\.Geometry\.Spatial\.Classes\.Mesh3D') instances, each representing a connected component, or `null` if the input is `null` or empty\.
 
 <a name='DiGi.Geometry.Spatial.Create.PlanarIntersectionResult(thisDiGi.Geometry.Spatial.Classes.Plane,DiGi.Geometry.Spatial.Classes.BoundingBox3D,double)'></a>
 
@@ -1696,6 +2054,35 @@ The [Planar&lt;T&gt;](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Cla
 [PolygonalFace3D](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.PolygonalFace3D 'DiGi\.Geometry\.Spatial\.Classes\.PolygonalFace3D')  
 A [PolygonalFace3D](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.PolygonalFace3D 'DiGi\.Geometry\.Spatial\.Classes\.PolygonalFace3D') if the conversion is successful; otherwise, null\.
 
+<a name='DiGi.Geometry.Spatial.Create.PolygonalFace3Ds_TPolygonalFace3D_(DiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_)'></a>
+
+## Create\.PolygonalFace3Ds\<TPolygonalFace3D\>\(Polyhedron\<TPolygonalFace3D\>\) Method
+
+Extracts the faces of the given polyhedron without cloning them\.
+
+```csharp
+private static System.Collections.Generic.List<DiGi.Geometry.Spatial.Interfaces.IPolygonalFace3D> PolygonalFace3Ds<TPolygonalFace3D>(DiGi.Geometry.Spatial.Classes.Polyhedron<TPolygonalFace3D> polyhedron)
+    where TPolygonalFace3D : DiGi.Geometry.Spatial.Interfaces.IPolygonalFace3D;
+```
+#### Type parameters
+
+<a name='DiGi.Geometry.Spatial.Create.PolygonalFace3Ds_TPolygonalFace3D_(DiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_).TPolygonalFace3D'></a>
+
+`TPolygonalFace3D`
+
+The type of polygonal face, which must implement [DiGi\.Geometry\.Spatial\.Interfaces\.IPolygonalFace3D](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.spatial.interfaces.ipolygonalface3d 'DiGi\.Geometry\.Spatial\.Interfaces\.IPolygonalFace3D')\.
+#### Parameters
+
+<a name='DiGi.Geometry.Spatial.Create.PolygonalFace3Ds_TPolygonalFace3D_(DiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_).polyhedron'></a>
+
+`polyhedron` [DiGi\.Geometry\.Spatial\.Classes\.Polyhedron&lt;](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_ 'DiGi\.Geometry\.Spatial\.Classes\.Polyhedron\<TPolygonalFace3D\>')[TPolygonalFace3D](DiGi.Geometry.Spatial.md#DiGi.Geometry.Spatial.Create.PolygonalFace3Ds_TPolygonalFace3D_(DiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_).TPolygonalFace3D 'DiGi\.Geometry\.Spatial\.Create\.PolygonalFace3Ds\<TPolygonalFace3D\>\(DiGi\.Geometry\.Spatial\.Classes\.Polyhedron\<TPolygonalFace3D\>\)\.TPolygonalFace3D')[&gt;](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_ 'DiGi\.Geometry\.Spatial\.Classes\.Polyhedron\<TPolygonalFace3D\>')
+
+The source polyhedron\.
+
+#### Returns
+[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[DiGi\.Geometry\.Spatial\.Interfaces\.IPolygonalFace3D](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.spatial.interfaces.ipolygonalface3d 'DiGi\.Geometry\.Spatial\.Interfaces\.IPolygonalFace3D')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')  
+A list of the polyhedron faces \(never null; possibly empty\)\.
+
 <a name='DiGi.Geometry.Spatial.Create.Polyhedron(thisDiGi.Geometry.Spatial.Classes.BoundingBox3D)'></a>
 
 ## Create\.Polyhedron\(this BoundingBox3D\) Method
@@ -1716,6 +2103,89 @@ The [BoundingBox3D](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Class
 #### Returns
 [Polyhedron](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.Polyhedron 'DiGi\.Geometry\.Spatial\.Classes\.Polyhedron')  
 A [Polyhedron](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.Polyhedron 'DiGi\.Geometry\.Spatial\.Classes\.Polyhedron') representing the bounding box, or `null` if the provided [BoundingBox3D](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.BoundingBox3D 'DiGi\.Geometry\.Spatial\.Classes\.BoundingBox3D') is `null` or cannot be converted into a valid polyhedron\.
+
+<a name='DiGi.Geometry.Spatial.Create.Polyhedron(thisDiGi.Geometry.Spatial.Classes.Ellipsoid,double)'></a>
+
+## Create\.Polyhedron\(this Ellipsoid, double\) Method
+
+Generates a [Polyhedron](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.Polyhedron 'DiGi\.Geometry\.Spatial\.Classes\.Polyhedron') from the specified [Ellipsoid\(Point3D, Point3D, double, double, double\)](DiGi.Geometry.Spatial.md#DiGi.Geometry.Spatial.Create.Ellipsoid(DiGi.Geometry.Spatial.Classes.Point3D,DiGi.Geometry.Spatial.Classes.Point3D,double,double,double) 'DiGi\.Geometry\.Spatial\.Create\.Ellipsoid\(DiGi\.Geometry\.Spatial\.Classes\.Point3D, DiGi\.Geometry\.Spatial\.Classes\.Point3D, double, double, double\)') using an angle factor to determine the resolution of stacks and slices\.
+
+```csharp
+public static DiGi.Geometry.Spatial.Classes.Polyhedron? Polyhedron(this DiGi.Geometry.Spatial.Classes.Ellipsoid? ellipsoid, double angleFactor);
+```
+#### Parameters
+
+<a name='DiGi.Geometry.Spatial.Create.Polyhedron(thisDiGi.Geometry.Spatial.Classes.Ellipsoid,double).ellipsoid'></a>
+
+`ellipsoid` [Ellipsoid](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.Ellipsoid 'DiGi\.Geometry\.Spatial\.Classes\.Ellipsoid')
+
+The [Ellipsoid\(Point3D, Point3D, double, double, double\)](DiGi.Geometry.Spatial.md#DiGi.Geometry.Spatial.Create.Ellipsoid(DiGi.Geometry.Spatial.Classes.Point3D,DiGi.Geometry.Spatial.Classes.Point3D,double,double,double) 'DiGi\.Geometry\.Spatial\.Create\.Ellipsoid\(DiGi\.Geometry\.Spatial\.Classes\.Point3D, DiGi\.Geometry\.Spatial\.Classes\.Point3D, double, double, double\)') instance to be converted into a polyhedron\.
+
+<a name='DiGi.Geometry.Spatial.Create.Polyhedron(thisDiGi.Geometry.Spatial.Classes.Ellipsoid,double).angleFactor'></a>
+
+`angleFactor` [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')
+
+A [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double') value used to calculate the number of stacks and slices for the resulting polyhedron\.
+
+#### Returns
+[Polyhedron](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.Polyhedron 'DiGi\.Geometry\.Spatial\.Classes\.Polyhedron')  
+A [Polyhedron](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.Polyhedron 'DiGi\.Geometry\.Spatial\.Classes\.Polyhedron') composed of triangular faces representing the ellipsoid, or `null` if the provided [Ellipsoid\(Point3D, Point3D, double, double, double\)](DiGi.Geometry.Spatial.md#DiGi.Geometry.Spatial.Create.Ellipsoid(DiGi.Geometry.Spatial.Classes.Point3D,DiGi.Geometry.Spatial.Classes.Point3D,double,double,double) 'DiGi\.Geometry\.Spatial\.Create\.Ellipsoid\(DiGi\.Geometry\.Spatial\.Classes\.Point3D, DiGi\.Geometry\.Spatial\.Classes\.Point3D, double, double, double\)') is `null` or the angle factor does not yield a positive angular step\.
+
+<a name='DiGi.Geometry.Spatial.Create.Polyhedron(thisDiGi.Geometry.Spatial.Classes.Ellipsoid,int,int)'></a>
+
+## Create\.Polyhedron\(this Ellipsoid, int, int\) Method
+
+Generates a [Polyhedron](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.Polyhedron 'DiGi\.Geometry\.Spatial\.Classes\.Polyhedron') from the specified [Ellipsoid\(Point3D, Point3D, double, double, double\)](DiGi.Geometry.Spatial.md#DiGi.Geometry.Spatial.Create.Ellipsoid(DiGi.Geometry.Spatial.Classes.Point3D,DiGi.Geometry.Spatial.Classes.Point3D,double,double,double) 'DiGi\.Geometry\.Spatial\.Create\.Ellipsoid\(DiGi\.Geometry\.Spatial\.Classes\.Point3D, DiGi\.Geometry\.Spatial\.Classes\.Point3D, double, double, double\)')\.
+
+```csharp
+public static DiGi.Geometry.Spatial.Classes.Polyhedron? Polyhedron(this DiGi.Geometry.Spatial.Classes.Ellipsoid? ellipsoid, int stacks, int slices);
+```
+#### Parameters
+
+<a name='DiGi.Geometry.Spatial.Create.Polyhedron(thisDiGi.Geometry.Spatial.Classes.Ellipsoid,int,int).ellipsoid'></a>
+
+`ellipsoid` [Ellipsoid](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.Ellipsoid 'DiGi\.Geometry\.Spatial\.Classes\.Ellipsoid')
+
+The [Ellipsoid\(Point3D, Point3D, double, double, double\)](DiGi.Geometry.Spatial.md#DiGi.Geometry.Spatial.Create.Ellipsoid(DiGi.Geometry.Spatial.Classes.Point3D,DiGi.Geometry.Spatial.Classes.Point3D,double,double,double) 'DiGi\.Geometry\.Spatial\.Create\.Ellipsoid\(DiGi\.Geometry\.Spatial\.Classes\.Point3D, DiGi\.Geometry\.Spatial\.Classes\.Point3D, double, double, double\)') to convert into a polyhedron\.
+
+<a name='DiGi.Geometry.Spatial.Create.Polyhedron(thisDiGi.Geometry.Spatial.Classes.Ellipsoid,int,int).stacks'></a>
+
+`stacks` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The number of stacks \(latitude divisions\) as an [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32') used to generate the polyhedron\. Must be at least 2\.
+
+<a name='DiGi.Geometry.Spatial.Create.Polyhedron(thisDiGi.Geometry.Spatial.Classes.Ellipsoid,int,int).slices'></a>
+
+`slices` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The number of slices \(longitude divisions\) as an [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32') used to generate the polyhedron\. Must be at least 3\.
+
+#### Returns
+[Polyhedron](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.Polyhedron 'DiGi\.Geometry\.Spatial\.Classes\.Polyhedron')  
+A [Polyhedron](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.Polyhedron 'DiGi\.Geometry\.Spatial\.Classes\.Polyhedron') composed of triangular faces representing the ellipsoid, or `null` if the provided [Ellipsoid\(Point3D, Point3D, double, double, double\)](DiGi.Geometry.Spatial.md#DiGi.Geometry.Spatial.Create.Ellipsoid(DiGi.Geometry.Spatial.Classes.Point3D,DiGi.Geometry.Spatial.Classes.Point3D,double,double,double) 'DiGi\.Geometry\.Spatial\.Create\.Ellipsoid\(DiGi\.Geometry\.Spatial\.Classes\.Point3D, DiGi\.Geometry\.Spatial\.Classes\.Point3D, double, double, double\)') is `null`, incomplete, or the resolution values are out of range\.
+
+<a name='DiGi.Geometry.Spatial.Create.Polyhedron(thisDiGi.Geometry.Spatial.Classes.Mesh3D)'></a>
+
+## Create\.Polyhedron\(this Mesh3D\) Method
+
+Converts the specified [Mesh3D](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.Mesh3D 'DiGi\.Geometry\.Spatial\.Classes\.Mesh3D') to a [Polyhedron](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.Polyhedron 'DiGi\.Geometry\.Spatial\.Classes\.Polyhedron') by creating a triangular polygonal face for each mesh triangle\.
+
+Faces are built with scalar plane-coordinate arithmetic and adopted directly into the polyhedron without defensive cloning, so the conversion runs without reflection-based copies.
+
+```csharp
+public static DiGi.Geometry.Spatial.Classes.Polyhedron? Polyhedron(this DiGi.Geometry.Spatial.Classes.Mesh3D? mesh3D);
+```
+#### Parameters
+
+<a name='DiGi.Geometry.Spatial.Create.Polyhedron(thisDiGi.Geometry.Spatial.Classes.Mesh3D).mesh3D'></a>
+
+`mesh3D` [Mesh3D](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.Mesh3D 'DiGi\.Geometry\.Spatial\.Classes\.Mesh3D')
+
+The [Mesh3D](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.Mesh3D 'DiGi\.Geometry\.Spatial\.Classes\.Mesh3D') instance to convert\.
+
+#### Returns
+[Polyhedron](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.Polyhedron 'DiGi\.Geometry\.Spatial\.Classes\.Polyhedron')  
+A [Polyhedron](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.Polyhedron 'DiGi\.Geometry\.Spatial\.Classes\.Polyhedron') composed of triangular faces, or `null` if the [Mesh3D](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.Mesh3D 'DiGi\.Geometry\.Spatial\.Classes\.Mesh3D') is `null`, invalid, or yields fewer than four valid faces\.
 
 <a name='DiGi.Geometry.Spatial.Create.Polyhedron(thisDiGi.Geometry.Spatial.Classes.PolygonalFaceExtrusion,double)'></a>
 
@@ -2237,6 +2707,81 @@ A [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 
 #### Returns
 [System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[Segment3D](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.Segment3D 'DiGi\.Geometry\.Spatial\.Classes\.Segment3D')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')  
 A [System\.Collections\.Generic\.List&lt;&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1') of [Segment3D](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.Segment3D 'DiGi\.Geometry\.Spatial\.Classes\.Segment3D') objects, or [null](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/null 'https://docs\.microsoft\.com/en\-us/dotnet/csharp/language\-reference/keywords/null') if the provided [System\.Collections\.Generic\.IEnumerable&lt;&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1') is null\.
+
+<a name='DiGi.Geometry.Spatial.Create.UnionResult3D_TPolygonalFace3D_(thisDiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_,DiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_,double)'></a>
+
+## Create\.UnionResult3D\<TPolygonalFace3D\>\(this Polyhedron\<TPolygonalFace3D\>, Polyhedron\<TPolygonalFace3D\>, double\) Method
+
+Calculates the 3D boolean union between two polyhedra defined by TPolygonalFace3D faces\.
+
+```csharp
+public static DiGi.Geometry.Spatial.Classes.UnionResult3D? UnionResult3D<TPolygonalFace3D>(this DiGi.Geometry.Spatial.Classes.Polyhedron<TPolygonalFace3D>? polyhedron_1, DiGi.Geometry.Spatial.Classes.Polyhedron<TPolygonalFace3D>? polyhedron_2, double tolerance=1E-06)
+    where TPolygonalFace3D : DiGi.Geometry.Spatial.Interfaces.IPolygonalFace3D;
+```
+#### Type parameters
+
+<a name='DiGi.Geometry.Spatial.Create.UnionResult3D_TPolygonalFace3D_(thisDiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_,DiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_,double).TPolygonalFace3D'></a>
+
+`TPolygonalFace3D`
+
+The type of polygonal face, which must implement [DiGi\.Geometry\.Spatial\.Interfaces\.IPolygonalFace3D](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.spatial.interfaces.ipolygonalface3d 'DiGi\.Geometry\.Spatial\.Interfaces\.IPolygonalFace3D')\.
+#### Parameters
+
+<a name='DiGi.Geometry.Spatial.Create.UnionResult3D_TPolygonalFace3D_(thisDiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_,DiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_,double).polyhedron_1'></a>
+
+`polyhedron_1` [DiGi\.Geometry\.Spatial\.Classes\.Polyhedron&lt;](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_ 'DiGi\.Geometry\.Spatial\.Classes\.Polyhedron\<TPolygonalFace3D\>')[TPolygonalFace3D](DiGi.Geometry.Spatial.md#DiGi.Geometry.Spatial.Create.UnionResult3D_TPolygonalFace3D_(thisDiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_,DiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_,double).TPolygonalFace3D 'DiGi\.Geometry\.Spatial\.Create\.UnionResult3D\<TPolygonalFace3D\>\(this DiGi\.Geometry\.Spatial\.Classes\.Polyhedron\<TPolygonalFace3D\>, DiGi\.Geometry\.Spatial\.Classes\.Polyhedron\<TPolygonalFace3D\>, double\)\.TPolygonalFace3D')[&gt;](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_ 'DiGi\.Geometry\.Spatial\.Classes\.Polyhedron\<TPolygonalFace3D\>')
+
+The first polyhedron\.
+
+<a name='DiGi.Geometry.Spatial.Create.UnionResult3D_TPolygonalFace3D_(thisDiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_,DiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_,double).polyhedron_2'></a>
+
+`polyhedron_2` [DiGi\.Geometry\.Spatial\.Classes\.Polyhedron&lt;](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_ 'DiGi\.Geometry\.Spatial\.Classes\.Polyhedron\<TPolygonalFace3D\>')[TPolygonalFace3D](DiGi.Geometry.Spatial.md#DiGi.Geometry.Spatial.Create.UnionResult3D_TPolygonalFace3D_(thisDiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_,DiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_,double).TPolygonalFace3D 'DiGi\.Geometry\.Spatial\.Create\.UnionResult3D\<TPolygonalFace3D\>\(this DiGi\.Geometry\.Spatial\.Classes\.Polyhedron\<TPolygonalFace3D\>, DiGi\.Geometry\.Spatial\.Classes\.Polyhedron\<TPolygonalFace3D\>, double\)\.TPolygonalFace3D')[&gt;](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_ 'DiGi\.Geometry\.Spatial\.Classes\.Polyhedron\<TPolygonalFace3D\>')
+
+The second polyhedron\.
+
+<a name='DiGi.Geometry.Spatial.Create.UnionResult3D_TPolygonalFace3D_(thisDiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_,DiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_,double).tolerance'></a>
+
+`tolerance` [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')
+
+The distance tolerance for boolean union computations\.
+
+#### Returns
+[UnionResult3D](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.UnionResult3D 'DiGi\.Geometry\.Spatial\.Classes\.UnionResult3D')  
+A [UnionResult3D](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.UnionResult3D 'DiGi\.Geometry\.Spatial\.Classes\.UnionResult3D') containing the union geometry \(either a Polyhedron, multiple disjoint Polyhedrons, or individual face/segment elements\), or null if both inputs are null\.
+
+### Remarks
+
+The boundary of the union polyhedron `A U B` is composed of:
+- Faces of A that lie outside the volume of B.
+- Faces of B that lie outside the volume of A.
+
+If the remaining boundary pieces do not form a closed solid volume (less than 4 faces, or non-closed shell),
+the method falls back to returning the individual [PolygonalFace3D](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.PolygonalFace3D 'DiGi\.Geometry\.Spatial\.Classes\.PolygonalFace3D') elements representing the
+remaining boundary surfaces.
+
+<a name='DiGi.Geometry.Spatial.Create.UniquePolygonalFace3Ds(System.Collections.Generic.List_DiGi.Geometry.Spatial.Interfaces.IPolygonalFace3D_,double)'></a>
+
+## Create\.UniquePolygonalFace3Ds\(List\<IPolygonalFace3D\>, double\) Method
+
+Deduplicates coplanar faces with coincident centroids using a spatial hash on the centroid coordinates,
+replacing the quadratic all\-pairs comparison with an expected linear\-time pass\. Centroids are computed
+once per face instead of once per comparison\.
+
+```csharp
+private static System.Collections.Generic.List<DiGi.Geometry.Spatial.Interfaces.IPolygonalFace3D> UniquePolygonalFace3Ds(System.Collections.Generic.List<DiGi.Geometry.Spatial.Interfaces.IPolygonalFace3D> polygonalFace3Ds, double tolerance);
+```
+#### Parameters
+
+<a name='DiGi.Geometry.Spatial.Create.UniquePolygonalFace3Ds(System.Collections.Generic.List_DiGi.Geometry.Spatial.Interfaces.IPolygonalFace3D_,double).polygonalFace3Ds'></a>
+
+`polygonalFace3Ds` [System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[DiGi\.Geometry\.Spatial\.Interfaces\.IPolygonalFace3D](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.spatial.interfaces.ipolygonalface3d 'DiGi\.Geometry\.Spatial\.Interfaces\.IPolygonalFace3D')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')
+
+<a name='DiGi.Geometry.Spatial.Create.UniquePolygonalFace3Ds(System.Collections.Generic.List_DiGi.Geometry.Spatial.Interfaces.IPolygonalFace3D_,double).tolerance'></a>
+
+`tolerance` [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')
+
+#### Returns
+[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[DiGi\.Geometry\.Spatial\.Interfaces\.IPolygonalFace3D](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.spatial.interfaces.ipolygonalface3d 'DiGi\.Geometry\.Spatial\.Interfaces\.IPolygonalFace3D')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')
 
 <a name='DiGi.Geometry.Spatial.Create.Vector3D(DiGi.Geometry.Spatial.Classes.Vector3D,bool)'></a>
 
@@ -2964,6 +3509,48 @@ The double value representing the Y coordinate of the point\.
 `z` [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')
 
 The double value representing the Z coordinate of the point\.
+
+<a name='DiGi.Geometry.Spatial.Modify.AddOverlappingFaces(thisSystem.Collections.Generic.List_DiGi.Geometry.Spatial.Interfaces.IPolygonalFace3D_,DiGi.Geometry.Spatial.Classes.BVHNode_DiGi.Geometry.Spatial.Interfaces.IPolygonalFace3D_,DiGi.Geometry.Spatial.Classes.BoundingBox3D,double)'></a>
+
+## Modify\.AddOverlappingFaces\(this List\<IPolygonalFace3D\>, BVHNode\<IPolygonalFace3D\>, BoundingBox3D, double\) Method
+
+Recursively traverses a Bounding Volume Hierarchy \(BVH\) tree starting at [bVHNode](DiGi.Geometry.Spatial.md#DiGi.Geometry.Spatial.Modify.AddOverlappingFaces(thisSystem.Collections.Generic.List_DiGi.Geometry.Spatial.Interfaces.IPolygonalFace3D_,DiGi.Geometry.Spatial.Classes.BVHNode_DiGi.Geometry.Spatial.Interfaces.IPolygonalFace3D_,DiGi.Geometry.Spatial.Classes.BoundingBox3D,double).bVHNode 'DiGi\.Geometry\.Spatial\.Modify\.AddOverlappingFaces\(this System\.Collections\.Generic\.List\<DiGi\.Geometry\.Spatial\.Interfaces\.IPolygonalFace3D\>, DiGi\.Geometry\.Spatial\.Classes\.BVHNode\<DiGi\.Geometry\.Spatial\.Interfaces\.IPolygonalFace3D\>, DiGi\.Geometry\.Spatial\.Classes\.BoundingBox3D, double\)\.bVHNode')
+and adds all [DiGi\.Geometry\.Spatial\.Interfaces\.IPolygonalFace3D](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.spatial.interfaces.ipolygonalface3d 'DiGi\.Geometry\.Spatial\.Interfaces\.IPolygonalFace3D') elements that overlap with [boundingBox3D](DiGi.Geometry.Spatial.md#DiGi.Geometry.Spatial.Modify.AddOverlappingFaces(thisSystem.Collections.Generic.List_DiGi.Geometry.Spatial.Interfaces.IPolygonalFace3D_,DiGi.Geometry.Spatial.Classes.BVHNode_DiGi.Geometry.Spatial.Interfaces.IPolygonalFace3D_,DiGi.Geometry.Spatial.Classes.BoundingBox3D,double).boundingBox3D 'DiGi\.Geometry\.Spatial\.Modify\.AddOverlappingFaces\(this System\.Collections\.Generic\.List\<DiGi\.Geometry\.Spatial\.Interfaces\.IPolygonalFace3D\>, DiGi\.Geometry\.Spatial\.Classes\.BVHNode\<DiGi\.Geometry\.Spatial\.Interfaces\.IPolygonalFace3D\>, DiGi\.Geometry\.Spatial\.Classes\.BoundingBox3D, double\)\.boundingBox3D')
+\(within distance [tolerance](DiGi.Geometry.Spatial.md#DiGi.Geometry.Spatial.Modify.AddOverlappingFaces(thisSystem.Collections.Generic.List_DiGi.Geometry.Spatial.Interfaces.IPolygonalFace3D_,DiGi.Geometry.Spatial.Classes.BVHNode_DiGi.Geometry.Spatial.Interfaces.IPolygonalFace3D_,DiGi.Geometry.Spatial.Classes.BoundingBox3D,double).tolerance 'DiGi\.Geometry\.Spatial\.Modify\.AddOverlappingFaces\(this System\.Collections\.Generic\.List\<DiGi\.Geometry\.Spatial\.Interfaces\.IPolygonalFace3D\>, DiGi\.Geometry\.Spatial\.Classes\.BVHNode\<DiGi\.Geometry\.Spatial\.Interfaces\.IPolygonalFace3D\>, DiGi\.Geometry\.Spatial\.Classes\.BoundingBox3D, double\)\.tolerance')\) into the [result](DiGi.Geometry.Spatial.md#DiGi.Geometry.Spatial.Modify.AddOverlappingFaces(thisSystem.Collections.Generic.List_DiGi.Geometry.Spatial.Interfaces.IPolygonalFace3D_,DiGi.Geometry.Spatial.Classes.BVHNode_DiGi.Geometry.Spatial.Interfaces.IPolygonalFace3D_,DiGi.Geometry.Spatial.Classes.BoundingBox3D,double).result 'DiGi\.Geometry\.Spatial\.Modify\.AddOverlappingFaces\(this System\.Collections\.Generic\.List\<DiGi\.Geometry\.Spatial\.Interfaces\.IPolygonalFace3D\>, DiGi\.Geometry\.Spatial\.Classes\.BVHNode\<DiGi\.Geometry\.Spatial\.Interfaces\.IPolygonalFace3D\>, DiGi\.Geometry\.Spatial\.Classes\.BoundingBox3D, double\)\.result') list\.
+
+<b>CSG Reusability:</b> This method serves as the standard performance-culling query for all 3D constructive
+            solid geometry (CSG) boolean operations (Intersection, Union, and Difference) between two polyhedra.
+            For each face of Polyhedron A, query the BVH tree built for Polyhedron B to cull non-intersecting faces,
+            narrowing candidates down from \(O(N \cdot M)\) to \(O(N \log M)\) before computing splits.
+
+```csharp
+public static void AddOverlappingFaces(this System.Collections.Generic.List<DiGi.Geometry.Spatial.Interfaces.IPolygonalFace3D> result, DiGi.Geometry.Spatial.Classes.BVHNode<DiGi.Geometry.Spatial.Interfaces.IPolygonalFace3D>? bVHNode, DiGi.Geometry.Spatial.Classes.BoundingBox3D boundingBox3D, double tolerance=1E-06);
+```
+#### Parameters
+
+<a name='DiGi.Geometry.Spatial.Modify.AddOverlappingFaces(thisSystem.Collections.Generic.List_DiGi.Geometry.Spatial.Interfaces.IPolygonalFace3D_,DiGi.Geometry.Spatial.Classes.BVHNode_DiGi.Geometry.Spatial.Interfaces.IPolygonalFace3D_,DiGi.Geometry.Spatial.Classes.BoundingBox3D,double).result'></a>
+
+`result` [System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[DiGi\.Geometry\.Spatial\.Interfaces\.IPolygonalFace3D](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.spatial.interfaces.ipolygonalface3d 'DiGi\.Geometry\.Spatial\.Interfaces\.IPolygonalFace3D')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')
+
+The destination [System\.Collections\.Generic\.List&lt;&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1') where overlapping faces will be collected\.
+
+<a name='DiGi.Geometry.Spatial.Modify.AddOverlappingFaces(thisSystem.Collections.Generic.List_DiGi.Geometry.Spatial.Interfaces.IPolygonalFace3D_,DiGi.Geometry.Spatial.Classes.BVHNode_DiGi.Geometry.Spatial.Interfaces.IPolygonalFace3D_,DiGi.Geometry.Spatial.Classes.BoundingBox3D,double).bVHNode'></a>
+
+`bVHNode` [DiGi\.Geometry\.Spatial\.Classes\.BVHNode&lt;](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.BVHNode_TPolygonalFace3D_ 'DiGi\.Geometry\.Spatial\.Classes\.BVHNode\<TPolygonalFace3D\>')[DiGi\.Geometry\.Spatial\.Interfaces\.IPolygonalFace3D](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.spatial.interfaces.ipolygonalface3d 'DiGi\.Geometry\.Spatial\.Interfaces\.IPolygonalFace3D')[&gt;](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.BVHNode_TPolygonalFace3D_ 'DiGi\.Geometry\.Spatial\.Classes\.BVHNode\<TPolygonalFace3D\>')
+
+The root or subtree node of the Bounding Volume Hierarchy \(BVH\) to traverse\.
+
+<a name='DiGi.Geometry.Spatial.Modify.AddOverlappingFaces(thisSystem.Collections.Generic.List_DiGi.Geometry.Spatial.Interfaces.IPolygonalFace3D_,DiGi.Geometry.Spatial.Classes.BVHNode_DiGi.Geometry.Spatial.Interfaces.IPolygonalFace3D_,DiGi.Geometry.Spatial.Classes.BoundingBox3D,double).boundingBox3D'></a>
+
+`boundingBox3D` [BoundingBox3D](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.BoundingBox3D 'DiGi\.Geometry\.Spatial\.Classes\.BoundingBox3D')
+
+The target [BoundingBox3D](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.BoundingBox3D 'DiGi\.Geometry\.Spatial\.Classes\.BoundingBox3D') representing the search query bounds\.
+
+<a name='DiGi.Geometry.Spatial.Modify.AddOverlappingFaces(thisSystem.Collections.Generic.List_DiGi.Geometry.Spatial.Interfaces.IPolygonalFace3D_,DiGi.Geometry.Spatial.Classes.BVHNode_DiGi.Geometry.Spatial.Interfaces.IPolygonalFace3D_,DiGi.Geometry.Spatial.Classes.BoundingBox3D,double).tolerance'></a>
+
+`tolerance` [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')
+
+The distance tolerance for coordinate comparison and bounding box overlap checks\.
 
 <a name='DiGi.Geometry.Spatial.Modify.Orient(thisDiGi.Geometry.Spatial.Interfaces.IPolygonal3D,DiGi.Geometry.Core.Enums.Orientation,bool)'></a>
 
@@ -4813,6 +5400,51 @@ A [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'S
 [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')  
 A [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean') value indicating `true` if the points are within range; otherwise, `false`\.
 
+<a name='DiGi.Geometry.Spatial.Query.Inside(thisDiGi.Geometry.Spatial.Classes.Point3D,DiGi.Geometry.Spatial.Classes.Point3D,DiGi.Geometry.Spatial.Classes.Point3D,DiGi.Geometry.Spatial.Classes.Point3D,double)'></a>
+
+## Query\.Inside\(this Point3D, Point3D, Point3D, Point3D, double\) Method
+
+Determines whether a point is located inside the triangle formed by three points within a given tolerance\.
+
+```csharp
+public static bool Inside(this DiGi.Geometry.Spatial.Classes.Point3D? point3D, DiGi.Geometry.Spatial.Classes.Point3D? point3D_1, DiGi.Geometry.Spatial.Classes.Point3D? point3D_2, DiGi.Geometry.Spatial.Classes.Point3D? point3D_3, double tolerance=1E-06);
+```
+#### Parameters
+
+<a name='DiGi.Geometry.Spatial.Query.Inside(thisDiGi.Geometry.Spatial.Classes.Point3D,DiGi.Geometry.Spatial.Classes.Point3D,DiGi.Geometry.Spatial.Classes.Point3D,DiGi.Geometry.Spatial.Classes.Point3D,double).point3D'></a>
+
+`point3D` [Point3D](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.Point3D 'DiGi\.Geometry\.Spatial\.Classes\.Point3D')
+
+The [Point3D](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.Point3D 'DiGi\.Geometry\.Spatial\.Classes\.Point3D') point to check\.
+
+<a name='DiGi.Geometry.Spatial.Query.Inside(thisDiGi.Geometry.Spatial.Classes.Point3D,DiGi.Geometry.Spatial.Classes.Point3D,DiGi.Geometry.Spatial.Classes.Point3D,DiGi.Geometry.Spatial.Classes.Point3D,double).point3D_1'></a>
+
+`point3D_1` [Point3D](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.Point3D 'DiGi\.Geometry\.Spatial\.Classes\.Point3D')
+
+The first vertex of the triangle\.
+
+<a name='DiGi.Geometry.Spatial.Query.Inside(thisDiGi.Geometry.Spatial.Classes.Point3D,DiGi.Geometry.Spatial.Classes.Point3D,DiGi.Geometry.Spatial.Classes.Point3D,DiGi.Geometry.Spatial.Classes.Point3D,double).point3D_2'></a>
+
+`point3D_2` [Point3D](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.Point3D 'DiGi\.Geometry\.Spatial\.Classes\.Point3D')
+
+The second vertex of the triangle\.
+
+<a name='DiGi.Geometry.Spatial.Query.Inside(thisDiGi.Geometry.Spatial.Classes.Point3D,DiGi.Geometry.Spatial.Classes.Point3D,DiGi.Geometry.Spatial.Classes.Point3D,DiGi.Geometry.Spatial.Classes.Point3D,double).point3D_3'></a>
+
+`point3D_3` [Point3D](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.Point3D 'DiGi\.Geometry\.Spatial\.Classes\.Point3D')
+
+The third vertex of the triangle\.
+
+<a name='DiGi.Geometry.Spatial.Query.Inside(thisDiGi.Geometry.Spatial.Classes.Point3D,DiGi.Geometry.Spatial.Classes.Point3D,DiGi.Geometry.Spatial.Classes.Point3D,DiGi.Geometry.Spatial.Classes.Point3D,double).tolerance'></a>
+
+`tolerance` [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')
+
+The distance tolerance value\.
+
+#### Returns
+[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')  
+True if the point lies inside or on the boundary of the triangle; otherwise, false\.
+
 <a name='DiGi.Geometry.Spatial.Query.Inside_T_(DiGi.Geometry.Spatial.Interfaces.IPlanar_T_,DiGi.Geometry.Spatial.Classes.Point3D,double)'></a>
 
 ## Query\.Inside\<T\>\(IPlanar\<T\>, Point3D, double\) Method
@@ -4935,6 +5567,51 @@ A [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'S
 #### Returns
 [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')  
 A [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean') value indicating `true` if all provided points are on the plane within the specified tolerance; otherwise, `false`\.
+
+<a name='DiGi.Geometry.Spatial.Query.Intersect(thisDiGi.Geometry.Spatial.Interfaces.IPolygonalFace3D,DiGi.Geometry.Spatial.Classes.Segment3D,double,bool,bool)'></a>
+
+## Query\.Intersect\(this IPolygonalFace3D, Segment3D, double, bool, bool\) Method
+
+Determines whether a specified [Segment3D](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.Segment3D 'DiGi\.Geometry\.Spatial\.Classes\.Segment3D') intersects the given [DiGi\.Geometry\.Spatial\.Interfaces\.IPolygonalFace3D](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.spatial.interfaces.ipolygonalface3d 'DiGi\.Geometry\.Spatial\.Interfaces\.IPolygonalFace3D') object within a certain tolerance\.
+
+```csharp
+public static bool Intersect(this DiGi.Geometry.Spatial.Interfaces.IPolygonalFace3D? polygonalFace3D, DiGi.Geometry.Spatial.Classes.Segment3D? segment3D, double tolerance=1E-06, bool includeStart=false, bool includeEnd=false);
+```
+#### Parameters
+
+<a name='DiGi.Geometry.Spatial.Query.Intersect(thisDiGi.Geometry.Spatial.Interfaces.IPolygonalFace3D,DiGi.Geometry.Spatial.Classes.Segment3D,double,bool,bool).polygonalFace3D'></a>
+
+`polygonalFace3D` [DiGi\.Geometry\.Spatial\.Interfaces\.IPolygonalFace3D](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.spatial.interfaces.ipolygonalface3d 'DiGi\.Geometry\.Spatial\.Interfaces\.IPolygonalFace3D')
+
+The [DiGi\.Geometry\.Spatial\.Interfaces\.IPolygonalFace3D](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.spatial.interfaces.ipolygonalface3d 'DiGi\.Geometry\.Spatial\.Interfaces\.IPolygonalFace3D') to check against\.
+
+<a name='DiGi.Geometry.Spatial.Query.Intersect(thisDiGi.Geometry.Spatial.Interfaces.IPolygonalFace3D,DiGi.Geometry.Spatial.Classes.Segment3D,double,bool,bool).segment3D'></a>
+
+`segment3D` [Segment3D](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.Segment3D 'DiGi\.Geometry\.Spatial\.Classes\.Segment3D')
+
+The [Segment3D](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.Segment3D 'DiGi\.Geometry\.Spatial\.Classes\.Segment3D') segment to check\.
+
+<a name='DiGi.Geometry.Spatial.Query.Intersect(thisDiGi.Geometry.Spatial.Interfaces.IPolygonalFace3D,DiGi.Geometry.Spatial.Classes.Segment3D,double,bool,bool).tolerance'></a>
+
+`tolerance` [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')
+
+The tolerance value\.
+
+<a name='DiGi.Geometry.Spatial.Query.Intersect(thisDiGi.Geometry.Spatial.Interfaces.IPolygonalFace3D,DiGi.Geometry.Spatial.Classes.Segment3D,double,bool,bool).includeStart'></a>
+
+`includeStart` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+If true, includes intersection at the start point of the segment\.
+
+<a name='DiGi.Geometry.Spatial.Query.Intersect(thisDiGi.Geometry.Spatial.Interfaces.IPolygonalFace3D,DiGi.Geometry.Spatial.Classes.Segment3D,double,bool,bool).includeEnd'></a>
+
+`includeEnd` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+If true, includes intersection at the end point of the segment\.
+
+#### Returns
+[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')  
+True if the segment intersects the face; otherwise, false\.
 
 <a name='DiGi.Geometry.Spatial.Query.IntersectionPoint(DiGi.Geometry.Spatial.Classes.Point3D,DiGi.Geometry.Spatial.Classes.Point3D,DiGi.Geometry.Spatial.Classes.Point3D,DiGi.Geometry.Spatial.Classes.Point3D,double)'></a>
 
@@ -5807,6 +6484,82 @@ A [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'S
 [Vector3D](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.Vector3D 'DiGi\.Geometry\.Spatial\.Classes\.Vector3D')  
 A [Vector3D](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.Vector3D 'DiGi\.Geometry\.Spatial\.Classes\.Vector3D') that is perpendicular to the input vector, or [null](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/null 'https://docs\.microsoft\.com/en\-us/dotnet/csharp/language\-reference/keywords/null') if the input [Vector3D](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.Vector3D 'DiGi\.Geometry\.Spatial\.Classes\.Vector3D') is [null](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/null 'https://docs\.microsoft\.com/en\-us/dotnet/csharp/language\-reference/keywords/null')\.
 
+<a name='DiGi.Geometry.Spatial.Query.PolygonalFace3Ds_TPolygonalFace3D_(thisDiGi.Geometry.Core.Enums.BooleanOpertaionType,DiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_,DiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_,bool,bool,double)'></a>
+
+## Query\.PolygonalFace3Ds\<TPolygonalFace3D\>\(this BooleanOpertaionType, Polyhedron\<TPolygonalFace3D\>, Polyhedron\<TPolygonalFace3D\>, bool, bool, double\) Method
+
+Performs a boolean operation on two polyhedrons and returns a list of polygonal faces resulting from the operation\.
+
+```csharp
+public static System.Collections.Generic.List<TPolygonalFace3D>? PolygonalFace3Ds<TPolygonalFace3D>(this DiGi.Geometry.Core.Enums.BooleanOpertaionType booleanOpertaionType, DiGi.Geometry.Spatial.Classes.Polyhedron<TPolygonalFace3D>? polyhedron_1, DiGi.Geometry.Spatial.Classes.Polyhedron<TPolygonalFace3D>? polyhedron_2, bool inlcudePolyhedron_1, bool inlcudePolyhedron_2, double tolerance=1E-06)
+    where TPolygonalFace3D : DiGi.Geometry.Spatial.Interfaces.IPolygonalFace3D;
+```
+#### Type parameters
+
+<a name='DiGi.Geometry.Spatial.Query.PolygonalFace3Ds_TPolygonalFace3D_(thisDiGi.Geometry.Core.Enums.BooleanOpertaionType,DiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_,DiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_,bool,bool,double).TPolygonalFace3D'></a>
+
+`TPolygonalFace3D`
+
+The type of polygonal face, which must implement [DiGi\.Geometry\.Spatial\.Interfaces\.IPolygonalFace3D](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.spatial.interfaces.ipolygonalface3d 'DiGi\.Geometry\.Spatial\.Interfaces\.IPolygonalFace3D')\.
+#### Parameters
+
+<a name='DiGi.Geometry.Spatial.Query.PolygonalFace3Ds_TPolygonalFace3D_(thisDiGi.Geometry.Core.Enums.BooleanOpertaionType,DiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_,DiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_,bool,bool,double).booleanOpertaionType'></a>
+
+`booleanOpertaionType` [BooleanOpertaionType](DiGi.Geometry.Core.Enums.md#DiGi.Geometry.Core.Enums.BooleanOpertaionType 'DiGi\.Geometry\.Core\.Enums\.BooleanOpertaionType')
+
+The type of the boolean operation to perform\.
+
+<a name='DiGi.Geometry.Spatial.Query.PolygonalFace3Ds_TPolygonalFace3D_(thisDiGi.Geometry.Core.Enums.BooleanOpertaionType,DiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_,DiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_,bool,bool,double).polyhedron_1'></a>
+
+`polyhedron_1` [DiGi\.Geometry\.Spatial\.Classes\.Polyhedron&lt;](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_ 'DiGi\.Geometry\.Spatial\.Classes\.Polyhedron\<TPolygonalFace3D\>')[TPolygonalFace3D](DiGi.Geometry.Spatial.md#DiGi.Geometry.Spatial.Query.PolygonalFace3Ds_TPolygonalFace3D_(thisDiGi.Geometry.Core.Enums.BooleanOpertaionType,DiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_,DiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_,bool,bool,double).TPolygonalFace3D 'DiGi\.Geometry\.Spatial\.Query\.PolygonalFace3Ds\<TPolygonalFace3D\>\(this DiGi\.Geometry\.Core\.Enums\.BooleanOpertaionType, DiGi\.Geometry\.Spatial\.Classes\.Polyhedron\<TPolygonalFace3D\>, DiGi\.Geometry\.Spatial\.Classes\.Polyhedron\<TPolygonalFace3D\>, bool, bool, double\)\.TPolygonalFace3D')[&gt;](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_ 'DiGi\.Geometry\.Spatial\.Classes\.Polyhedron\<TPolygonalFace3D\>')
+
+The first polyhedron\.
+
+<a name='DiGi.Geometry.Spatial.Query.PolygonalFace3Ds_TPolygonalFace3D_(thisDiGi.Geometry.Core.Enums.BooleanOpertaionType,DiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_,DiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_,bool,bool,double).polyhedron_2'></a>
+
+`polyhedron_2` [DiGi\.Geometry\.Spatial\.Classes\.Polyhedron&lt;](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_ 'DiGi\.Geometry\.Spatial\.Classes\.Polyhedron\<TPolygonalFace3D\>')[TPolygonalFace3D](DiGi.Geometry.Spatial.md#DiGi.Geometry.Spatial.Query.PolygonalFace3Ds_TPolygonalFace3D_(thisDiGi.Geometry.Core.Enums.BooleanOpertaionType,DiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_,DiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_,bool,bool,double).TPolygonalFace3D 'DiGi\.Geometry\.Spatial\.Query\.PolygonalFace3Ds\<TPolygonalFace3D\>\(this DiGi\.Geometry\.Core\.Enums\.BooleanOpertaionType, DiGi\.Geometry\.Spatial\.Classes\.Polyhedron\<TPolygonalFace3D\>, DiGi\.Geometry\.Spatial\.Classes\.Polyhedron\<TPolygonalFace3D\>, bool, bool, double\)\.TPolygonalFace3D')[&gt;](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_ 'DiGi\.Geometry\.Spatial\.Classes\.Polyhedron\<TPolygonalFace3D\>')
+
+The second polyhedron\.
+
+<a name='DiGi.Geometry.Spatial.Query.PolygonalFace3Ds_TPolygonalFace3D_(thisDiGi.Geometry.Core.Enums.BooleanOpertaionType,DiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_,DiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_,bool,bool,double).inlcudePolyhedron_1'></a>
+
+`inlcudePolyhedron_1` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+Whether to include faces originating from the first polyhedron in the result\.
+
+<a name='DiGi.Geometry.Spatial.Query.PolygonalFace3Ds_TPolygonalFace3D_(thisDiGi.Geometry.Core.Enums.BooleanOpertaionType,DiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_,DiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_,bool,bool,double).inlcudePolyhedron_2'></a>
+
+`inlcudePolyhedron_2` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+Whether to include faces originating from the second polyhedron in the result\.
+
+<a name='DiGi.Geometry.Spatial.Query.PolygonalFace3Ds_TPolygonalFace3D_(thisDiGi.Geometry.Core.Enums.BooleanOpertaionType,DiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_,DiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_,bool,bool,double).tolerance'></a>
+
+`tolerance` [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')
+
+The distance tolerance for geometric computations and classification\.
+
+#### Returns
+[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[TPolygonalFace3D](DiGi.Geometry.Spatial.md#DiGi.Geometry.Spatial.Query.PolygonalFace3Ds_TPolygonalFace3D_(thisDiGi.Geometry.Core.Enums.BooleanOpertaionType,DiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_,DiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_,bool,bool,double).TPolygonalFace3D 'DiGi\.Geometry\.Spatial\.Query\.PolygonalFace3Ds\<TPolygonalFace3D\>\(this DiGi\.Geometry\.Core\.Enums\.BooleanOpertaionType, DiGi\.Geometry\.Spatial\.Classes\.Polyhedron\<TPolygonalFace3D\>, DiGi\.Geometry\.Spatial\.Classes\.Polyhedron\<TPolygonalFace3D\>, bool, bool, double\)\.TPolygonalFace3D')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')  
+A list of [TPolygonalFace3D](DiGi.Geometry.Spatial.md#DiGi.Geometry.Spatial.Query.PolygonalFace3Ds_TPolygonalFace3D_(thisDiGi.Geometry.Core.Enums.BooleanOpertaionType,DiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_,DiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_,bool,bool,double).TPolygonalFace3D 'DiGi\.Geometry\.Spatial\.Query\.PolygonalFace3Ds\<TPolygonalFace3D\>\(this DiGi\.Geometry\.Core\.Enums\.BooleanOpertaionType, DiGi\.Geometry\.Spatial\.Classes\.Polyhedron\<TPolygonalFace3D\>, DiGi\.Geometry\.Spatial\.Classes\.Polyhedron\<TPolygonalFace3D\>, bool, bool, double\)\.TPolygonalFace3D') faces resulting from the boolean operation \(may be empty\), or `null` if either polyhedron is `null`\.
+
+### Remarks
+
+The boolean operation splits the faces of each polyhedron by the faces of the other, classifies every resulting fragment
+against the opposite volume, and deduplicates overlapping coplanar boundaries. The operation type determines which fragments are kept:
+- [Union](DiGi.Geometry.Core.Enums.md#DiGi.Geometry.Core.Enums.BooleanOpertaionType.Union 'DiGi\.Geometry\.Core\.Enums\.BooleanOpertaionType\.Union'): faces of A outside B plus faces of B outside A.
+- [Intersection](DiGi.Geometry.Core.Enums.md#DiGi.Geometry.Core.Enums.BooleanOpertaionType.Intersection 'DiGi\.Geometry\.Core\.Enums\.BooleanOpertaionType\.Intersection'): faces of A inside B plus faces of B inside A.
+- [Difference](DiGi.Geometry.Core.Enums.md#DiGi.Geometry.Core.Enums.BooleanOpertaionType.Difference 'DiGi\.Geometry\.Core\.Enums\.BooleanOpertaionType\.Difference'): faces of A outside B plus faces of B inside A (with inverted normals).
+
+The output can be further constrained by source polyhedron via [inlcudePolyhedron\_1](DiGi.Geometry.Spatial.md#DiGi.Geometry.Spatial.Query.PolygonalFace3Ds_TPolygonalFace3D_(thisDiGi.Geometry.Core.Enums.BooleanOpertaionType,DiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_,DiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_,bool,bool,double).inlcudePolyhedron_1 'DiGi\.Geometry\.Spatial\.Query\.PolygonalFace3Ds\<TPolygonalFace3D\>\(this DiGi\.Geometry\.Core\.Enums\.BooleanOpertaionType, DiGi\.Geometry\.Spatial\.Classes\.Polyhedron\<TPolygonalFace3D\>, DiGi\.Geometry\.Spatial\.Classes\.Polyhedron\<TPolygonalFace3D\>, bool, bool, double\)\.inlcudePolyhedron\_1') and [inlcudePolyhedron\_2](DiGi.Geometry.Spatial.md#DiGi.Geometry.Spatial.Query.PolygonalFace3Ds_TPolygonalFace3D_(thisDiGi.Geometry.Core.Enums.BooleanOpertaionType,DiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_,DiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_,bool,bool,double).inlcudePolyhedron_2 'DiGi\.Geometry\.Spatial\.Query\.PolygonalFace3Ds\<TPolygonalFace3D\>\(this DiGi\.Geometry\.Core\.Enums\.BooleanOpertaionType, DiGi\.Geometry\.Spatial\.Classes\.Polyhedron\<TPolygonalFace3D\>, DiGi\.Geometry\.Spatial\.Classes\.Polyhedron\<TPolygonalFace3D\>, bool, bool, double\)\.inlcudePolyhedron\_2'):
+setting either to `false` excludes faces whose internal point lies on or inside the corresponding polyhedron volume.
+When both flags are `true`, all faces from the boolean result are returned without additional filtering overhead.
+
+The method returns early for trivial cases without executing the CSG pipeline:
+- Intersection with disjoint bounding boxes or either polyhedron having no faces returns an empty list.
+- Difference with disjoint bounding boxes or an empty second polyhedron returns the faces of the first polyhedron (subject to include flags).
+- Union with disjoint bounding boxes returns the faces of both polyhedrons (subject to include flags).
+
 <a name='DiGi.Geometry.Spatial.Query.Project(thisDiGi.Geometry.Spatial.Classes.Plane,DiGi.Geometry.Spatial.Classes.Point3D)'></a>
 
 ## Query\.Project\(this Plane, Point3D\) Method
@@ -6166,6 +6919,51 @@ The distance [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/syste
 [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')  
 A [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean') value indicating whether the operation was successful\.
 
+<a name='DiGi.Geometry.Spatial.Query.TrySplit(thisDiGi.Geometry.Spatial.Classes.Plane,DiGi.Geometry.Spatial.Classes.Mesh3D,System.Collections.Generic.List_DiGi.Geometry.Spatial.Classes.Mesh3D_,System.Collections.Generic.List_DiGi.Geometry.Spatial.Classes.Mesh3D_,double)'></a>
+
+## Query\.TrySplit\(this Plane, Mesh3D, List\<Mesh3D\>, List\<Mesh3D\>, double\) Method
+
+Attempts to split a mesh by the specified plane, separating triangles into above and below connected components\.
+
+```csharp
+public static bool TrySplit(this DiGi.Geometry.Spatial.Classes.Plane? plane, DiGi.Geometry.Spatial.Classes.Mesh3D? mesh3D, out System.Collections.Generic.List<DiGi.Geometry.Spatial.Classes.Mesh3D>? mesh3Ds_Above, out System.Collections.Generic.List<DiGi.Geometry.Spatial.Classes.Mesh3D>? mesh3Ds_Below, double tolerance=1E-06);
+```
+#### Parameters
+
+<a name='DiGi.Geometry.Spatial.Query.TrySplit(thisDiGi.Geometry.Spatial.Classes.Plane,DiGi.Geometry.Spatial.Classes.Mesh3D,System.Collections.Generic.List_DiGi.Geometry.Spatial.Classes.Mesh3D_,System.Collections.Generic.List_DiGi.Geometry.Spatial.Classes.Mesh3D_,double).plane'></a>
+
+`plane` [Plane](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.Plane 'DiGi\.Geometry\.Spatial\.Classes\.Plane')
+
+The [Plane](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.Plane 'DiGi\.Geometry\.Spatial\.Classes\.Plane') used as the splitting surface\.
+
+<a name='DiGi.Geometry.Spatial.Query.TrySplit(thisDiGi.Geometry.Spatial.Classes.Plane,DiGi.Geometry.Spatial.Classes.Mesh3D,System.Collections.Generic.List_DiGi.Geometry.Spatial.Classes.Mesh3D_,System.Collections.Generic.List_DiGi.Geometry.Spatial.Classes.Mesh3D_,double).mesh3D'></a>
+
+`mesh3D` [Mesh3D](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.Mesh3D 'DiGi\.Geometry\.Spatial\.Classes\.Mesh3D')
+
+The [Mesh3D](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.Mesh3D 'DiGi\.Geometry\.Spatial\.Classes\.Mesh3D') to split\.
+
+<a name='DiGi.Geometry.Spatial.Query.TrySplit(thisDiGi.Geometry.Spatial.Classes.Plane,DiGi.Geometry.Spatial.Classes.Mesh3D,System.Collections.Generic.List_DiGi.Geometry.Spatial.Classes.Mesh3D_,System.Collections.Generic.List_DiGi.Geometry.Spatial.Classes.Mesh3D_,double).mesh3Ds_Above'></a>
+
+`mesh3Ds_Above` [System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[Mesh3D](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.Mesh3D 'DiGi\.Geometry\.Spatial\.Classes\.Mesh3D')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')
+
+When this method returns, contains a [System\.Collections\.Generic\.List&lt;&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1') of connected components above the plane, or null\.
+
+<a name='DiGi.Geometry.Spatial.Query.TrySplit(thisDiGi.Geometry.Spatial.Classes.Plane,DiGi.Geometry.Spatial.Classes.Mesh3D,System.Collections.Generic.List_DiGi.Geometry.Spatial.Classes.Mesh3D_,System.Collections.Generic.List_DiGi.Geometry.Spatial.Classes.Mesh3D_,double).mesh3Ds_Below'></a>
+
+`mesh3Ds_Below` [System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[Mesh3D](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.Mesh3D 'DiGi\.Geometry\.Spatial\.Classes\.Mesh3D')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')
+
+When this method returns, contains a [System\.Collections\.Generic\.List&lt;&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1') of connected components below the plane, or null\.
+
+<a name='DiGi.Geometry.Spatial.Query.TrySplit(thisDiGi.Geometry.Spatial.Classes.Plane,DiGi.Geometry.Spatial.Classes.Mesh3D,System.Collections.Generic.List_DiGi.Geometry.Spatial.Classes.Mesh3D_,System.Collections.Generic.List_DiGi.Geometry.Spatial.Classes.Mesh3D_,double).tolerance'></a>
+
+`tolerance` [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')
+
+The [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double') distance tolerance for classification and intersection calculations\.
+
+#### Returns
+[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')  
+A [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean') value indicating whether the split was successful\.
+
 <a name='DiGi.Geometry.Spatial.Query.TrySplit(thisDiGi.Geometry.Spatial.Classes.Plane,DiGi.Geometry.Spatial.Interfaces.IPolygonalFace3D,System.Collections.Generic.List_DiGi.Geometry.Spatial.Classes.PolygonalFace3D_,double)'></a>
 
 ## Query\.TrySplit\(this Plane, IPolygonalFace3D, List\<PolygonalFace3D\>, double\) Method
@@ -6370,3 +7168,55 @@ The [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 
 #### Returns
 [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')  
 A [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean') value indicating whether the split was successful\.
+### Structs
+
+<a name='DiGi.Geometry.Spatial.Create.BooleanOperationCandidate'></a>
+
+## Create\.BooleanOperationCandidate Struct
+
+Candidate boundary fragment produced by the face\-splitting stage of a 3D boolean operation\.
+Value type \- avoids the per\-candidate heap allocations a Tuple\-based candidate list would incur\.
+
+```csharp
+private readonly struct Create.BooleanOperationCandidate
+```
+### Fields
+
+<a name='DiGi.Geometry.Spatial.Create.BooleanOperationCandidate.FromFirst'></a>
+
+## Create\.BooleanOperationCandidate\.FromFirst Field
+
+True when the fragment originates from the first polyhedron; false for the second polyhedron\.
+
+```csharp
+public readonly bool FromFirst;
+```
+
+#### Field Value
+[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+<a name='DiGi.Geometry.Spatial.Create.BooleanOperationCandidate.ParentIndex'></a>
+
+## Create\.BooleanOperationCandidate\.ParentIndex Field
+
+The index of the parent face in the source polyhedron the fragment originates from\.
+
+```csharp
+public readonly int ParentIndex;
+```
+
+#### Field Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.Geometry.Spatial.Create.BooleanOperationCandidate.PolygonalFace3D'></a>
+
+## Create\.BooleanOperationCandidate\.PolygonalFace3D Field
+
+The candidate face fragment\.
+
+```csharp
+public readonly IPolygonalFace3D PolygonalFace3D;
+```
+
+#### Field Value
+[DiGi\.Geometry\.Spatial\.Interfaces\.IPolygonalFace3D](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.spatial.interfaces.ipolygonalface3d 'DiGi\.Geometry\.Spatial\.Interfaces\.IPolygonalFace3D')

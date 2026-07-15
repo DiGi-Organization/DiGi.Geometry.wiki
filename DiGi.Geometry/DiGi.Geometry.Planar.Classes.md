@@ -1,7 +1,229 @@
-#### [DiGi\.Geometry](index.md 'index')
+#### [DiGi\.Geometry](DiGi.Geometry.Overview.md 'DiGi\.Geometry\.Overview')
 
 ## DiGi\.Geometry\.Planar\.Classes Namespace
 ### Classes
+
+<a name='DiGi.Geometry.Planar.Classes.BooleanOperationResult2D'></a>
+
+## BooleanOperationResult2D Class
+
+Represents the abstract base class for a 2D boolean operation result\.
+
+```csharp
+public abstract class BooleanOperationResult2D : DiGi.Core.Classes.SerializableObject, DiGi.Geometry.Planar.Interfaces.IBooleanOperationResult2D, DiGi.Core.Interfaces.ISerializableResult, DiGi.Core.Interfaces.IResult, DiGi.Core.Interfaces.IObject, DiGi.Core.Interfaces.ISerializableObject, DiGi.Core.Interfaces.ICloneableObject<DiGi.Core.Interfaces.ISerializableObject>, DiGi.Core.Interfaces.ICloneableObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → BooleanOperationResult2D
+
+Derived  
+↳ [DifferenceResult2D](DiGi.Geometry.Planar.Classes.md#DiGi.Geometry.Planar.Classes.DifferenceResult2D 'DiGi\.Geometry\.Planar\.Classes\.DifferenceResult2D')  
+↳ [IntersectionResult2D](DiGi.Geometry.Planar.Classes.md#DiGi.Geometry.Planar.Classes.IntersectionResult2D 'DiGi\.Geometry\.Planar\.Classes\.IntersectionResult2D')  
+↳ [UnionResult2D](DiGi.Geometry.Planar.Classes.md#DiGi.Geometry.Planar.Classes.UnionResult2D 'DiGi\.Geometry\.Planar\.Classes\.UnionResult2D')
+
+Implements [IBooleanOperationResult2D](DiGi.Geometry.Planar.Interfaces.md#DiGi.Geometry.Planar.Interfaces.IBooleanOperationResult2D 'DiGi\.Geometry\.Planar\.Interfaces\.IBooleanOperationResult2D'), [DiGi\.Core\.Interfaces\.ISerializableResult](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableresult 'DiGi\.Core\.Interfaces\.ISerializableResult'), [DiGi\.Core\.Interfaces\.IResult](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iresult 'DiGi\.Core\.Interfaces\.IResult'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject')
+### Constructors
+
+<a name='DiGi.Geometry.Planar.Classes.BooleanOperationResult2D.BooleanOperationResult2D()'></a>
+
+## BooleanOperationResult2D\(\) Constructor
+
+Initializes a new instance of the [BooleanOperationResult2D](DiGi.Geometry.Planar.Classes.md#DiGi.Geometry.Planar.Classes.BooleanOperationResult2D 'DiGi\.Geometry\.Planar\.Classes\.BooleanOperationResult2D') class\.
+
+```csharp
+protected BooleanOperationResult2D();
+```
+
+<a name='DiGi.Geometry.Planar.Classes.BooleanOperationResult2D.BooleanOperationResult2D(DiGi.Geometry.Planar.Classes.BooleanOperationResult2D)'></a>
+
+## BooleanOperationResult2D\(BooleanOperationResult2D\) Constructor
+
+Initializes a new instance of the [BooleanOperationResult2D](DiGi.Geometry.Planar.Classes.md#DiGi.Geometry.Planar.Classes.BooleanOperationResult2D 'DiGi\.Geometry\.Planar\.Classes\.BooleanOperationResult2D') class using another instance\.
+
+```csharp
+protected BooleanOperationResult2D(DiGi.Geometry.Planar.Classes.BooleanOperationResult2D? booleanOperationResult2D);
+```
+#### Parameters
+
+<a name='DiGi.Geometry.Planar.Classes.BooleanOperationResult2D.BooleanOperationResult2D(DiGi.Geometry.Planar.Classes.BooleanOperationResult2D).booleanOperationResult2D'></a>
+
+`booleanOperationResult2D` [BooleanOperationResult2D](DiGi.Geometry.Planar.Classes.md#DiGi.Geometry.Planar.Classes.BooleanOperationResult2D 'DiGi\.Geometry\.Planar\.Classes\.BooleanOperationResult2D')
+
+The instance to copy from\.
+
+<a name='DiGi.Geometry.Planar.Classes.BooleanOperationResult2D.BooleanOperationResult2D(System.Collections.Generic.IEnumerable_DiGi.Geometry.Planar.Interfaces.IGeometry2D_)'></a>
+
+## BooleanOperationResult2D\(IEnumerable\<IGeometry2D\>\) Constructor
+
+Initializes a new instance of the [BooleanOperationResult2D](DiGi.Geometry.Planar.Classes.md#DiGi.Geometry.Planar.Classes.BooleanOperationResult2D 'DiGi\.Geometry\.Planar\.Classes\.BooleanOperationResult2D') class with the specified geometries\.
+
+```csharp
+protected BooleanOperationResult2D(System.Collections.Generic.IEnumerable<DiGi.Geometry.Planar.Interfaces.IGeometry2D>? geometry2Ds);
+```
+#### Parameters
+
+<a name='DiGi.Geometry.Planar.Classes.BooleanOperationResult2D.BooleanOperationResult2D(System.Collections.Generic.IEnumerable_DiGi.Geometry.Planar.Interfaces.IGeometry2D_).geometry2Ds'></a>
+
+`geometry2Ds` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[DiGi\.Geometry\.Planar\.Interfaces\.IGeometry2D](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.planar.interfaces.igeometry2d 'DiGi\.Geometry\.Planar\.Interfaces\.IGeometry2D')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+The geometries to store in the result\.
+
+<a name='DiGi.Geometry.Planar.Classes.BooleanOperationResult2D.BooleanOperationResult2D(System.Collections.Generic.List_DiGi.Geometry.Planar.Interfaces.IGeometry2D_,bool)'></a>
+
+## BooleanOperationResult2D\(List\<IGeometry2D\>, bool\) Constructor
+
+Initializes a new instance of the [BooleanOperationResult2D](DiGi.Geometry.Planar.Classes.md#DiGi.Geometry.Planar.Classes.BooleanOperationResult2D 'DiGi\.Geometry\.Planar\.Classes\.BooleanOperationResult2D') class from a prebuilt list of geometries\.
+
+```csharp
+protected BooleanOperationResult2D(System.Collections.Generic.List<DiGi.Geometry.Planar.Interfaces.IGeometry2D>? geometry2Ds, bool clone);
+```
+#### Parameters
+
+<a name='DiGi.Geometry.Planar.Classes.BooleanOperationResult2D.BooleanOperationResult2D(System.Collections.Generic.List_DiGi.Geometry.Planar.Interfaces.IGeometry2D_,bool).geometry2Ds'></a>
+
+`geometry2Ds` [System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[DiGi\.Geometry\.Planar\.Interfaces\.IGeometry2D](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.planar.interfaces.igeometry2d 'DiGi\.Geometry\.Planar\.Interfaces\.IGeometry2D')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')
+
+The list of geometries to store in the result\.
+
+<a name='DiGi.Geometry.Planar.Classes.BooleanOperationResult2D.BooleanOperationResult2D(System.Collections.Generic.List_DiGi.Geometry.Planar.Interfaces.IGeometry2D_,bool).clone'></a>
+
+`clone` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+When [true](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/bool 'https://docs\.microsoft\.com/en\-us/dotnet/csharp/language\-reference/builtin\-types/bool'), each geometry is cloned defensively; when [false](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/bool 'https://docs\.microsoft\.com/en\-us/dotnet/csharp/language\-reference/builtin\-types/bool'), the supplied list is adopted directly without cloning\. Use [false](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/bool 'https://docs\.microsoft\.com/en\-us/dotnet/csharp/language\-reference/builtin\-types/bool') only when the caller owns freshly created geometries that are not shared\.
+
+<a name='DiGi.Geometry.Planar.Classes.BooleanOperationResult2D.BooleanOperationResult2D(System.Text.Json.Nodes.JsonObject)'></a>
+
+## BooleanOperationResult2D\(JsonObject\) Constructor
+
+Initializes a new instance of the [BooleanOperationResult2D](DiGi.Geometry.Planar.Classes.md#DiGi.Geometry.Planar.Classes.BooleanOperationResult2D 'DiGi\.Geometry\.Planar\.Classes\.BooleanOperationResult2D') class using the specified [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')\.
+
+```csharp
+protected BooleanOperationResult2D(System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.Geometry.Planar.Classes.BooleanOperationResult2D.BooleanOperationResult2D(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject') used to initialize the instance\.
+### Properties
+
+<a name='DiGi.Geometry.Planar.Classes.BooleanOperationResult2D.BooleanOpertaionType'></a>
+
+## BooleanOperationResult2D\.BooleanOpertaionType Property
+
+Gets the type of the boolean operation\.
+
+```csharp
+public abstract DiGi.Geometry.Core.Enums.BooleanOpertaionType BooleanOpertaionType { get; }
+```
+
+Implements [BooleanOpertaionType](DiGi.Geometry.Planar.Interfaces.md#DiGi.Geometry.Planar.Interfaces.IBooleanOperationResult2D.BooleanOpertaionType 'DiGi\.Geometry\.Planar\.Interfaces\.IBooleanOperationResult2D\.BooleanOpertaionType')
+
+#### Property Value
+[BooleanOpertaionType](DiGi.Geometry.Core.Enums.md#DiGi.Geometry.Core.Enums.BooleanOpertaionType 'DiGi\.Geometry\.Core\.Enums\.BooleanOpertaionType')
+
+<a name='DiGi.Geometry.Planar.Classes.BooleanOperationResult2D.Count'></a>
+
+## BooleanOperationResult2D\.Count Property
+
+Gets the total number of [DiGi\.Geometry\.Planar\.Interfaces\.IGeometry2D](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.planar.interfaces.igeometry2d 'DiGi\.Geometry\.Planar\.Interfaces\.IGeometry2D') elements\.
+
+```csharp
+public int Count { get; }
+```
+
+Implements [Count](DiGi.Geometry.Planar.Interfaces.md#DiGi.Geometry.Planar.Interfaces.IBooleanOperationResult2D.Count 'DiGi\.Geometry\.Planar\.Interfaces\.IBooleanOperationResult2D\.Count')
+
+#### Property Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.Geometry.Planar.Classes.BooleanOperationResult2D.this[int]'></a>
+
+## BooleanOperationResult2D\.this\[int\] Property
+
+Gets the 2D geometry at the specified index\.
+
+```csharp
+public DiGi.Geometry.Planar.Interfaces.IGeometry2D? this[int index] { get; }
+```
+#### Parameters
+
+<a name='DiGi.Geometry.Planar.Classes.BooleanOperationResult2D.this[int].index'></a>
+
+`index` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The zero\-based index of the geometry to retrieve\.
+
+Implements [this\[int\]](DiGi.Geometry.Planar.Interfaces.md#DiGi.Geometry.Planar.Interfaces.IBooleanOperationResult2D.this[int] 'DiGi\.Geometry\.Planar\.Interfaces\.IBooleanOperationResult2D\.this\[int\]')
+
+#### Property Value
+[DiGi\.Geometry\.Planar\.Interfaces\.IGeometry2D](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.planar.interfaces.igeometry2d 'DiGi\.Geometry\.Planar\.Interfaces\.IGeometry2D')
+### Methods
+
+<a name='DiGi.Geometry.Planar.Classes.BooleanOperationResult2D.Any()'></a>
+
+## BooleanOperationResult2D\.Any\(\) Method
+
+Determines whether there are any 2D geometries present\.
+
+```csharp
+public bool Any();
+```
+
+Implements [Any\(\)](DiGi.Geometry.Planar.Interfaces.md#DiGi.Geometry.Planar.Interfaces.IBooleanOperationResult2D.Any() 'DiGi\.Geometry\.Planar\.Interfaces\.IBooleanOperationResult2D\.Any\(\)')
+
+#### Returns
+[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')  
+`true` if any geometries are present; otherwise, `false`\.
+
+<a name='DiGi.Geometry.Planar.Classes.BooleanOperationResult2D.Contains_T_()'></a>
+
+## BooleanOperationResult2D\.Contains\<T\>\(\) Method
+
+Determines whether the collection contains any object of the specified type [T](DiGi.Geometry.Planar.Classes.md#DiGi.Geometry.Planar.Classes.BooleanOperationResult2D.Contains_T_().T 'DiGi\.Geometry\.Planar\.Classes\.BooleanOperationResult2D\.Contains\<T\>\(\)\.T')\.
+
+```csharp
+public bool Contains<T>()
+    where T : DiGi.Geometry.Planar.Interfaces.IGeometry2D;
+```
+#### Type parameters
+
+<a name='DiGi.Geometry.Planar.Classes.BooleanOperationResult2D.Contains_T_().T'></a>
+
+`T`
+
+The type of geometry to search for\.
+
+Implements [Contains&lt;T&gt;\(\)](DiGi.Geometry.Planar.Interfaces.md#DiGi.Geometry.Planar.Interfaces.IBooleanOperationResult2D.Contains_T_() 'DiGi\.Geometry\.Planar\.Interfaces\.IBooleanOperationResult2D\.Contains\<T\>\(\)')
+
+#### Returns
+[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')  
+`true` if an object of type [T](DiGi.Geometry.Planar.Classes.md#DiGi.Geometry.Planar.Classes.BooleanOperationResult2D.Contains_T_().T 'DiGi\.Geometry\.Planar\.Classes\.BooleanOperationResult2D\.Contains\<T\>\(\)\.T') is present; otherwise, `false`\.
+
+<a name='DiGi.Geometry.Planar.Classes.BooleanOperationResult2D.GetGeometry2Ds_T_()'></a>
+
+## BooleanOperationResult2D\.GetGeometry2Ds\<T\>\(\) Method
+
+Retrieves a list of 2D geometries of the specified type [T](DiGi.Geometry.Planar.Classes.md#DiGi.Geometry.Planar.Classes.BooleanOperationResult2D.GetGeometry2Ds_T_().T 'DiGi\.Geometry\.Planar\.Classes\.BooleanOperationResult2D\.GetGeometry2Ds\<T\>\(\)\.T')\.
+
+```csharp
+public System.Collections.Generic.List<T>? GetGeometry2Ds<T>()
+    where T : DiGi.Geometry.Planar.Interfaces.IGeometry2D;
+```
+#### Type parameters
+
+<a name='DiGi.Geometry.Planar.Classes.BooleanOperationResult2D.GetGeometry2Ds_T_().T'></a>
+
+`T`
+
+The type of geometry to retrieve, which must implement the [DiGi\.Geometry\.Planar\.Interfaces\.IGeometry2D](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.planar.interfaces.igeometry2d 'DiGi\.Geometry\.Planar\.Interfaces\.IGeometry2D') interface\.
+
+Implements [GetGeometry2Ds&lt;T&gt;\(\)](DiGi.Geometry.Planar.Interfaces.md#DiGi.Geometry.Planar.Interfaces.IBooleanOperationResult2D.GetGeometry2Ds_T_() 'DiGi\.Geometry\.Planar\.Interfaces\.IBooleanOperationResult2D\.GetGeometry2Ds\<T\>\(\)')
+
+#### Returns
+[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[T](DiGi.Geometry.Planar.Classes.md#DiGi.Geometry.Planar.Classes.BooleanOperationResult2D.GetGeometry2Ds_T_().T 'DiGi\.Geometry\.Planar\.Classes\.BooleanOperationResult2D\.GetGeometry2Ds\<T\>\(\)\.T')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')  
+A list of matching geometries, or [null](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/null 'https://docs\.microsoft\.com/en\-us/dotnet/csharp/language\-reference/keywords/null') if no geometries are present\.
 
 <a name='DiGi.Geometry.Planar.Classes.BoundingBox2D'></a>
 
@@ -115,6 +337,47 @@ The width of the bounding box\.
 `height` [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')
 
 The height of the bounding box\.
+
+<a name='DiGi.Geometry.Planar.Classes.BoundingBox2D.BoundingBox2D(double,double,double,double,bool)'></a>
+
+## BoundingBox2D\(double, double, double, double, bool\) Constructor
+
+Initializes a new instance of the [BoundingBox2D](DiGi.Geometry.Planar.Classes.md#DiGi.Geometry.Planar.Classes.BoundingBox2D 'DiGi\.Geometry\.Planar\.Classes\.BoundingBox2D') class directly from corner coordinates, without intermediate allocations\.
+
+```csharp
+internal BoundingBox2D(double x_1, double y_1, double x_2, double y_2, bool sorted);
+```
+#### Parameters
+
+<a name='DiGi.Geometry.Planar.Classes.BoundingBox2D.BoundingBox2D(double,double,double,double,bool).x_1'></a>
+
+`x_1` [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')
+
+The X coordinate of the first corner\.
+
+<a name='DiGi.Geometry.Planar.Classes.BoundingBox2D.BoundingBox2D(double,double,double,double,bool).y_1'></a>
+
+`y_1` [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')
+
+The Y coordinate of the first corner\.
+
+<a name='DiGi.Geometry.Planar.Classes.BoundingBox2D.BoundingBox2D(double,double,double,double,bool).x_2'></a>
+
+`x_2` [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')
+
+The X coordinate of the second corner\.
+
+<a name='DiGi.Geometry.Planar.Classes.BoundingBox2D.BoundingBox2D(double,double,double,double,bool).y_2'></a>
+
+`y_2` [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')
+
+The Y coordinate of the second corner\.
+
+<a name='DiGi.Geometry.Planar.Classes.BoundingBox2D.BoundingBox2D(double,double,double,double,bool).sorted'></a>
+
+`sorted` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+When [true](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/bool 'https://docs\.microsoft\.com/en\-us/dotnet/csharp/language\-reference/builtin\-types/bool'), the caller guarantees the first corner is the minimum and the second the maximum; when [false](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/bool 'https://docs\.microsoft\.com/en\-us/dotnet/csharp/language\-reference/builtin\-types/bool'), the coordinates are normalized\.
 
 <a name='DiGi.Geometry.Planar.Classes.BoundingBox2D.BoundingBox2D(System.Collections.Generic.IEnumerable_DiGi.Geometry.Planar.Classes.BoundingBox2D_)'></a>
 
@@ -1725,6 +1988,155 @@ The transformation to apply\.
 [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')  
 True if the transformation was successful\.
 
+<a name='DiGi.Geometry.Planar.Classes.DifferenceResult2D'></a>
+
+## DifferenceResult2D Class
+
+Represents the result of a 2D difference operation\.
+
+```csharp
+public class DifferenceResult2D : DiGi.Geometry.Planar.Classes.BooleanOperationResult2D, DiGi.Geometry.Planar.Interfaces.IDifferenceResult2D, DiGi.Geometry.Planar.Interfaces.IBooleanOperationResult2D, DiGi.Core.Interfaces.ISerializableResult, DiGi.Core.Interfaces.IResult, DiGi.Core.Interfaces.IObject, DiGi.Core.Interfaces.ISerializableObject, DiGi.Core.Interfaces.ICloneableObject<DiGi.Core.Interfaces.ISerializableObject>, DiGi.Core.Interfaces.ICloneableObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → [BooleanOperationResult2D](DiGi.Geometry.Planar.Classes.md#DiGi.Geometry.Planar.Classes.BooleanOperationResult2D 'DiGi\.Geometry\.Planar\.Classes\.BooleanOperationResult2D') → DifferenceResult2D
+
+Implements [IDifferenceResult2D](DiGi.Geometry.Planar.Interfaces.md#DiGi.Geometry.Planar.Interfaces.IDifferenceResult2D 'DiGi\.Geometry\.Planar\.Interfaces\.IDifferenceResult2D'), [IBooleanOperationResult2D](DiGi.Geometry.Planar.Interfaces.md#DiGi.Geometry.Planar.Interfaces.IBooleanOperationResult2D 'DiGi\.Geometry\.Planar\.Interfaces\.IBooleanOperationResult2D'), [DiGi\.Core\.Interfaces\.ISerializableResult](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableresult 'DiGi\.Core\.Interfaces\.ISerializableResult'), [DiGi\.Core\.Interfaces\.IResult](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iresult 'DiGi\.Core\.Interfaces\.IResult'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject')
+### Constructors
+
+<a name='DiGi.Geometry.Planar.Classes.DifferenceResult2D.DifferenceResult2D()'></a>
+
+## DifferenceResult2D\(\) Constructor
+
+Initializes a new instance of the [DifferenceResult2D](DiGi.Geometry.Planar.Classes.md#DiGi.Geometry.Planar.Classes.DifferenceResult2D 'DiGi\.Geometry\.Planar\.Classes\.DifferenceResult2D') class\.
+
+```csharp
+public DifferenceResult2D();
+```
+
+<a name='DiGi.Geometry.Planar.Classes.DifferenceResult2D.DifferenceResult2D(DiGi.Geometry.Planar.Classes.DifferenceResult2D)'></a>
+
+## DifferenceResult2D\(DifferenceResult2D\) Constructor
+
+Initializes a new instance of the [DifferenceResult2D](DiGi.Geometry.Planar.Classes.md#DiGi.Geometry.Planar.Classes.DifferenceResult2D 'DiGi\.Geometry\.Planar\.Classes\.DifferenceResult2D') class using another [DifferenceResult2D](DiGi.Geometry.Planar.Classes.md#DiGi.Geometry.Planar.Classes.DifferenceResult2D 'DiGi\.Geometry\.Planar\.Classes\.DifferenceResult2D') instance\.
+
+```csharp
+public DifferenceResult2D(DiGi.Geometry.Planar.Classes.DifferenceResult2D? differenceResult2D);
+```
+#### Parameters
+
+<a name='DiGi.Geometry.Planar.Classes.DifferenceResult2D.DifferenceResult2D(DiGi.Geometry.Planar.Classes.DifferenceResult2D).differenceResult2D'></a>
+
+`differenceResult2D` [DifferenceResult2D](DiGi.Geometry.Planar.Classes.md#DiGi.Geometry.Planar.Classes.DifferenceResult2D 'DiGi\.Geometry\.Planar\.Classes\.DifferenceResult2D')
+
+The [DifferenceResult2D](DiGi.Geometry.Planar.Classes.md#DiGi.Geometry.Planar.Classes.DifferenceResult2D 'DiGi\.Geometry\.Planar\.Classes\.DifferenceResult2D') instance to copy from\.
+
+<a name='DiGi.Geometry.Planar.Classes.DifferenceResult2D.DifferenceResult2D(DiGi.Geometry.Planar.Interfaces.IGeometry2D)'></a>
+
+## DifferenceResult2D\(IGeometry2D\) Constructor
+
+Initializes a new instance of the [DifferenceResult2D](DiGi.Geometry.Planar.Classes.md#DiGi.Geometry.Planar.Classes.DifferenceResult2D 'DiGi\.Geometry\.Planar\.Classes\.DifferenceResult2D') class with the specified [DiGi\.Geometry\.Planar\.Interfaces\.IGeometry2D](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.planar.interfaces.igeometry2d 'DiGi\.Geometry\.Planar\.Interfaces\.IGeometry2D')\.
+
+```csharp
+public DifferenceResult2D(DiGi.Geometry.Planar.Interfaces.IGeometry2D? geometry2D);
+```
+#### Parameters
+
+<a name='DiGi.Geometry.Planar.Classes.DifferenceResult2D.DifferenceResult2D(DiGi.Geometry.Planar.Interfaces.IGeometry2D).geometry2D'></a>
+
+`geometry2D` [DiGi\.Geometry\.Planar\.Interfaces\.IGeometry2D](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.planar.interfaces.igeometry2d 'DiGi\.Geometry\.Planar\.Interfaces\.IGeometry2D')
+
+The [DiGi\.Geometry\.Planar\.Interfaces\.IGeometry2D](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.planar.interfaces.igeometry2d 'DiGi\.Geometry\.Planar\.Interfaces\.IGeometry2D') to initialize the result with\. This value can be null\.
+
+<a name='DiGi.Geometry.Planar.Classes.DifferenceResult2D.DifferenceResult2D(System.Collections.Generic.IEnumerable_DiGi.Geometry.Planar.Interfaces.IGeometry2D_)'></a>
+
+## DifferenceResult2D\(IEnumerable\<IGeometry2D\>\) Constructor
+
+Initializes a new instance of the [DifferenceResult2D](DiGi.Geometry.Planar.Classes.md#DiGi.Geometry.Planar.Classes.DifferenceResult2D 'DiGi\.Geometry\.Planar\.Classes\.DifferenceResult2D') class\.
+
+```csharp
+public DifferenceResult2D(System.Collections.Generic.IEnumerable<DiGi.Geometry.Planar.Interfaces.IGeometry2D>? geometry2Ds);
+```
+#### Parameters
+
+<a name='DiGi.Geometry.Planar.Classes.DifferenceResult2D.DifferenceResult2D(System.Collections.Generic.IEnumerable_DiGi.Geometry.Planar.Interfaces.IGeometry2D_).geometry2Ds'></a>
+
+`geometry2Ds` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[DiGi\.Geometry\.Planar\.Interfaces\.IGeometry2D](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.planar.interfaces.igeometry2d 'DiGi\.Geometry\.Planar\.Interfaces\.IGeometry2D')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+An optional collection of [DiGi\.Geometry\.Planar\.Interfaces\.IGeometry2D](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.planar.interfaces.igeometry2d 'DiGi\.Geometry\.Planar\.Interfaces\.IGeometry2D') objects to be cloned and stored in the result\.
+
+<a name='DiGi.Geometry.Planar.Classes.DifferenceResult2D.DifferenceResult2D(System.Collections.Generic.List_DiGi.Geometry.Planar.Interfaces.IGeometry2D_,bool)'></a>
+
+## DifferenceResult2D\(List\<IGeometry2D\>, bool\) Constructor
+
+Initializes a new instance of the [DifferenceResult2D](DiGi.Geometry.Planar.Classes.md#DiGi.Geometry.Planar.Classes.DifferenceResult2D 'DiGi\.Geometry\.Planar\.Classes\.DifferenceResult2D') class from a prebuilt list of geometries\.
+
+```csharp
+internal DifferenceResult2D(System.Collections.Generic.List<DiGi.Geometry.Planar.Interfaces.IGeometry2D>? geometry2Ds, bool clone);
+```
+#### Parameters
+
+<a name='DiGi.Geometry.Planar.Classes.DifferenceResult2D.DifferenceResult2D(System.Collections.Generic.List_DiGi.Geometry.Planar.Interfaces.IGeometry2D_,bool).geometry2Ds'></a>
+
+`geometry2Ds` [System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[DiGi\.Geometry\.Planar\.Interfaces\.IGeometry2D](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.planar.interfaces.igeometry2d 'DiGi\.Geometry\.Planar\.Interfaces\.IGeometry2D')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')
+
+The list of geometries resulting from the difference\.
+
+<a name='DiGi.Geometry.Planar.Classes.DifferenceResult2D.DifferenceResult2D(System.Collections.Generic.List_DiGi.Geometry.Planar.Interfaces.IGeometry2D_,bool).clone'></a>
+
+`clone` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+When [true](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/bool 'https://docs\.microsoft\.com/en\-us/dotnet/csharp/language\-reference/builtin\-types/bool'), each geometry is cloned defensively; when [false](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/bool 'https://docs\.microsoft\.com/en\-us/dotnet/csharp/language\-reference/builtin\-types/bool'), the supplied list is adopted directly without cloning\. Use [false](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/bool 'https://docs\.microsoft\.com/en\-us/dotnet/csharp/language\-reference/builtin\-types/bool') only when the caller owns freshly created geometries that are not shared\.
+
+<a name='DiGi.Geometry.Planar.Classes.DifferenceResult2D.DifferenceResult2D(System.Text.Json.Nodes.JsonObject)'></a>
+
+## DifferenceResult2D\(JsonObject\) Constructor
+
+Initializes a new instance of the [DifferenceResult2D](DiGi.Geometry.Planar.Classes.md#DiGi.Geometry.Planar.Classes.DifferenceResult2D 'DiGi\.Geometry\.Planar\.Classes\.DifferenceResult2D') class using the specified [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')\.
+
+```csharp
+public DifferenceResult2D(System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.Geometry.Planar.Classes.DifferenceResult2D.DifferenceResult2D(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject') used to initialize the instance\.
+### Properties
+
+<a name='DiGi.Geometry.Planar.Classes.DifferenceResult2D.BooleanOpertaionType'></a>
+
+## DifferenceResult2D\.BooleanOpertaionType Property
+
+Gets the type of the boolean operation, which is [Difference](DiGi.Geometry.Core.Enums.md#DiGi.Geometry.Core.Enums.BooleanOpertaionType.Difference 'DiGi\.Geometry\.Core\.Enums\.BooleanOpertaionType\.Difference')\.
+
+```csharp
+public override DiGi.Geometry.Core.Enums.BooleanOpertaionType BooleanOpertaionType { get; }
+```
+
+Implements [BooleanOpertaionType](DiGi.Geometry.Planar.Interfaces.md#DiGi.Geometry.Planar.Interfaces.IBooleanOperationResult2D.BooleanOpertaionType 'DiGi\.Geometry\.Planar\.Interfaces\.IBooleanOperationResult2D\.BooleanOpertaionType')
+
+#### Property Value
+[BooleanOpertaionType](DiGi.Geometry.Core.Enums.md#DiGi.Geometry.Core.Enums.BooleanOpertaionType 'DiGi\.Geometry\.Core\.Enums\.BooleanOpertaionType')
+### Methods
+
+<a name='DiGi.Geometry.Planar.Classes.DifferenceResult2D.Clone()'></a>
+
+## DifferenceResult2D\.Clone\(\) Method
+
+Creates a copy of the current [DifferenceResult2D](DiGi.Geometry.Planar.Classes.md#DiGi.Geometry.Planar.Classes.DifferenceResult2D 'DiGi\.Geometry\.Planar\.Classes\.DifferenceResult2D') instance\.
+
+```csharp
+public override DiGi.Core.Interfaces.ISerializableObject? Clone();
+```
+
+Implements [Clone\(\)](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1.clone 'DiGi\.Core\.Interfaces\.ICloneableObject\`1\.Clone')
+
+#### Returns
+[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')  
+A new [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject') instance that is a clone of the current object\.
+
 <a name='DiGi.Geometry.Planar.Classes.DouglasPeuckerUpdater'></a>
 
 ## DouglasPeuckerUpdater Class
@@ -2949,15 +3361,15 @@ True if the transformation was successful\.
 
 ## IntersectionResult2D Class
 
-Represents the result of a two\-dimensional intersection operation\.
+Represents the result of a 2D intersection operation\.
 
 ```csharp
-public class IntersectionResult2D : DiGi.Core.Classes.SerializableObject, DiGi.Geometry.Core.Interfaces.IIntersectionResult, DiGi.Core.Interfaces.ISerializableResult, DiGi.Core.Interfaces.IResult, DiGi.Core.Interfaces.IObject, DiGi.Core.Interfaces.ISerializableObject, DiGi.Core.Interfaces.ICloneableObject<DiGi.Core.Interfaces.ISerializableObject>, DiGi.Core.Interfaces.ICloneableObject
+public class IntersectionResult2D : DiGi.Geometry.Planar.Classes.BooleanOperationResult2D, DiGi.Geometry.Planar.Interfaces.IIntersectionResult2D, DiGi.Geometry.Core.Interfaces.IIntersectionResult, DiGi.Geometry.Core.Interfaces.IBooleanOperationResult, DiGi.Core.Interfaces.ISerializableResult, DiGi.Core.Interfaces.IResult, DiGi.Core.Interfaces.IObject, DiGi.Core.Interfaces.ISerializableObject, DiGi.Core.Interfaces.ICloneableObject<DiGi.Core.Interfaces.ISerializableObject>, DiGi.Core.Interfaces.ICloneableObject
 ```
 
-Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → IntersectionResult2D
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → [BooleanOperationResult2D](DiGi.Geometry.Planar.Classes.md#DiGi.Geometry.Planar.Classes.BooleanOperationResult2D 'DiGi\.Geometry\.Planar\.Classes\.BooleanOperationResult2D') → IntersectionResult2D
 
-Implements [DiGi\.Geometry\.Core\.Interfaces\.IIntersectionResult](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.core.interfaces.iintersectionresult 'DiGi\.Geometry\.Core\.Interfaces\.IIntersectionResult'), [DiGi\.Core\.Interfaces\.ISerializableResult](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableresult 'DiGi\.Core\.Interfaces\.ISerializableResult'), [DiGi\.Core\.Interfaces\.IResult](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iresult 'DiGi\.Core\.Interfaces\.IResult'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject')
+Implements [IIntersectionResult2D](DiGi.Geometry.Planar.Interfaces.md#DiGi.Geometry.Planar.Interfaces.IIntersectionResult2D 'DiGi\.Geometry\.Planar\.Interfaces\.IIntersectionResult2D'), [DiGi\.Geometry\.Core\.Interfaces\.IIntersectionResult](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.core.interfaces.iintersectionresult 'DiGi\.Geometry\.Core\.Interfaces\.IIntersectionResult'), [IBooleanOperationResult](DiGi.Geometry.Core.Interfaces.md#DiGi.Geometry.Core.Interfaces.IBooleanOperationResult 'DiGi\.Geometry\.Core\.Interfaces\.IBooleanOperationResult'), [DiGi\.Core\.Interfaces\.ISerializableResult](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableresult 'DiGi\.Core\.Interfaces\.ISerializableResult'), [DiGi\.Core\.Interfaces\.IResult](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iresult 'DiGi\.Core\.Interfaces\.IResult'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject')
 ### Constructors
 
 <a name='DiGi.Geometry.Planar.Classes.IntersectionResult2D.IntersectionResult2D()'></a>
@@ -2974,7 +3386,7 @@ public IntersectionResult2D();
 
 ## IntersectionResult2D\(IntersectionResult2D\) Constructor
 
-Initializes a new instance of the [IntersectionResult2D](DiGi.Geometry.Planar.Classes.md#DiGi.Geometry.Planar.Classes.IntersectionResult2D 'DiGi\.Geometry\.Planar\.Classes\.IntersectionResult2D') class by cloning an existing intersection result\.
+Initializes a new instance of the [IntersectionResult2D](DiGi.Geometry.Planar.Classes.md#DiGi.Geometry.Planar.Classes.IntersectionResult2D 'DiGi\.Geometry\.Planar\.Classes\.IntersectionResult2D') class using another [IntersectionResult2D](DiGi.Geometry.Planar.Classes.md#DiGi.Geometry.Planar.Classes.IntersectionResult2D 'DiGi\.Geometry\.Planar\.Classes\.IntersectionResult2D') instance\.
 
 ```csharp
 public IntersectionResult2D(DiGi.Geometry.Planar.Classes.IntersectionResult2D? intersectionResult2D);
@@ -2985,16 +3397,16 @@ public IntersectionResult2D(DiGi.Geometry.Planar.Classes.IntersectionResult2D? i
 
 `intersectionResult2D` [IntersectionResult2D](DiGi.Geometry.Planar.Classes.md#DiGi.Geometry.Planar.Classes.IntersectionResult2D 'DiGi\.Geometry\.Planar\.Classes\.IntersectionResult2D')
 
-The source intersection result to clone\.
+The [IntersectionResult2D](DiGi.Geometry.Planar.Classes.md#DiGi.Geometry.Planar.Classes.IntersectionResult2D 'DiGi\.Geometry\.Planar\.Classes\.IntersectionResult2D') instance to copy from\.
 
 <a name='DiGi.Geometry.Planar.Classes.IntersectionResult2D.IntersectionResult2D(DiGi.Geometry.Planar.Interfaces.IGeometry2D)'></a>
 
 ## IntersectionResult2D\(IGeometry2D\) Constructor
 
-Initializes a new instance of the [IntersectionResult2D](DiGi.Geometry.Planar.Classes.md#DiGi.Geometry.Planar.Classes.IntersectionResult2D 'DiGi\.Geometry\.Planar\.Classes\.IntersectionResult2D') class containing a single geometry\.
+Initializes a new instance of the [IntersectionResult2D](DiGi.Geometry.Planar.Classes.md#DiGi.Geometry.Planar.Classes.IntersectionResult2D 'DiGi\.Geometry\.Planar\.Classes\.IntersectionResult2D') class with the specified [DiGi\.Geometry\.Planar\.Interfaces\.IGeometry2D](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.planar.interfaces.igeometry2d 'DiGi\.Geometry\.Planar\.Interfaces\.IGeometry2D')\.
 
 ```csharp
-internal IntersectionResult2D(DiGi.Geometry.Planar.Interfaces.IGeometry2D? geometry2D);
+public IntersectionResult2D(DiGi.Geometry.Planar.Interfaces.IGeometry2D? geometry2D);
 ```
 #### Parameters
 
@@ -3002,16 +3414,16 @@ internal IntersectionResult2D(DiGi.Geometry.Planar.Interfaces.IGeometry2D? geome
 
 `geometry2D` [DiGi\.Geometry\.Planar\.Interfaces\.IGeometry2D](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.planar.interfaces.igeometry2d 'DiGi\.Geometry\.Planar\.Interfaces\.IGeometry2D')
 
-The geometry resulting from the intersection\.
+The [DiGi\.Geometry\.Planar\.Interfaces\.IGeometry2D](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.planar.interfaces.igeometry2d 'DiGi\.Geometry\.Planar\.Interfaces\.IGeometry2D') to initialize the result with\. This value can be null\.
 
 <a name='DiGi.Geometry.Planar.Classes.IntersectionResult2D.IntersectionResult2D(System.Collections.Generic.IEnumerable_DiGi.Geometry.Planar.Interfaces.IGeometry2D_)'></a>
 
 ## IntersectionResult2D\(IEnumerable\<IGeometry2D\>\) Constructor
 
-Initializes a new instance of the [IntersectionResult2D](DiGi.Geometry.Planar.Classes.md#DiGi.Geometry.Planar.Classes.IntersectionResult2D 'DiGi\.Geometry\.Planar\.Classes\.IntersectionResult2D') class containing multiple geometries\.
+Initializes a new instance of the [IntersectionResult2D](DiGi.Geometry.Planar.Classes.md#DiGi.Geometry.Planar.Classes.IntersectionResult2D 'DiGi\.Geometry\.Planar\.Classes\.IntersectionResult2D') class\.
 
 ```csharp
-internal IntersectionResult2D(System.Collections.Generic.IEnumerable<DiGi.Geometry.Planar.Interfaces.IGeometry2D>? geometry2Ds);
+public IntersectionResult2D(System.Collections.Generic.IEnumerable<DiGi.Geometry.Planar.Interfaces.IGeometry2D>? geometry2Ds);
 ```
 #### Parameters
 
@@ -3019,7 +3431,7 @@ internal IntersectionResult2D(System.Collections.Generic.IEnumerable<DiGi.Geomet
 
 `geometry2Ds` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[DiGi\.Geometry\.Planar\.Interfaces\.IGeometry2D](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.planar.interfaces.igeometry2d 'DiGi\.Geometry\.Planar\.Interfaces\.IGeometry2D')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
 
-The collection of geometries resulting from the intersection\.
+An optional collection of [DiGi\.Geometry\.Planar\.Interfaces\.IGeometry2D](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.planar.interfaces.igeometry2d 'DiGi\.Geometry\.Planar\.Interfaces\.IGeometry2D') objects to be cloned and stored in the result\.
 
 <a name='DiGi.Geometry.Planar.Classes.IntersectionResult2D.IntersectionResult2D(System.Collections.Generic.List_DiGi.Geometry.Planar.Interfaces.IGeometry2D_,bool)'></a>
 
@@ -3048,7 +3460,7 @@ When [true](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/bu
 
 ## IntersectionResult2D\(JsonObject\) Constructor
 
-Initializes a new instance of the [IntersectionResult2D](DiGi.Geometry.Planar.Classes.md#DiGi.Geometry.Planar.Classes.IntersectionResult2D 'DiGi\.Geometry\.Planar\.Classes\.IntersectionResult2D') class from a JSON object\.
+Initializes a new instance of the [IntersectionResult2D](DiGi.Geometry.Planar.Classes.md#DiGi.Geometry.Planar.Classes.IntersectionResult2D 'DiGi\.Geometry\.Planar\.Classes\.IntersectionResult2D') class using the specified [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')\.
 
 ```csharp
 public IntersectionResult2D(System.Text.Json.Nodes.JsonObject? jsonObject);
@@ -3059,63 +3471,30 @@ public IntersectionResult2D(System.Text.Json.Nodes.JsonObject? jsonObject);
 
 `jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
 
-The JSON object containing intersection result data\.
+The [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject') used to initialize the instance\.
 ### Properties
 
-<a name='DiGi.Geometry.Planar.Classes.IntersectionResult2D.Count'></a>
+<a name='DiGi.Geometry.Planar.Classes.IntersectionResult2D.BooleanOpertaionType'></a>
 
-## IntersectionResult2D\.Count Property
+## IntersectionResult2D\.BooleanOpertaionType Property
 
-Gets the number of geometries in the intersection result\.
-
-```csharp
-public int Count { get; }
-```
-
-#### Property Value
-[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
-
-<a name='DiGi.Geometry.Planar.Classes.IntersectionResult2D.Intersect'></a>
-
-## IntersectionResult2D\.Intersect Property
-
-Gets a value indicating whether an intersection occurred\.
+Gets the type of the boolean operation, which is [Intersection](DiGi.Geometry.Core.Enums.md#DiGi.Geometry.Core.Enums.BooleanOpertaionType.Intersection 'DiGi\.Geometry\.Core\.Enums\.BooleanOpertaionType\.Intersection')\.
 
 ```csharp
-public bool Intersect { get; }
+public override DiGi.Geometry.Core.Enums.BooleanOpertaionType BooleanOpertaionType { get; }
 ```
 
-Implements [Intersect](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.core.interfaces.iintersectionresult.intersect 'DiGi\.Geometry\.Core\.Interfaces\.IIntersectionResult\.Intersect')
+Implements [BooleanOpertaionType](DiGi.Geometry.Planar.Interfaces.md#DiGi.Geometry.Planar.Interfaces.IBooleanOperationResult2D.BooleanOpertaionType 'DiGi\.Geometry\.Planar\.Interfaces\.IBooleanOperationResult2D\.BooleanOpertaionType')
 
 #### Property Value
-[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
-
-<a name='DiGi.Geometry.Planar.Classes.IntersectionResult2D.this[int]'></a>
-
-## IntersectionResult2D\.this\[int\] Property
-
-Gets the geometry at the specified index\.
-
-```csharp
-public DiGi.Geometry.Planar.Interfaces.IGeometry2D? this[int index] { get; }
-```
-#### Parameters
-
-<a name='DiGi.Geometry.Planar.Classes.IntersectionResult2D.this[int].index'></a>
-
-`index` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
-
-The zero\-based index of the geometry to get\.
-
-#### Property Value
-[DiGi\.Geometry\.Planar\.Interfaces\.IGeometry2D](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.planar.interfaces.igeometry2d 'DiGi\.Geometry\.Planar\.Interfaces\.IGeometry2D')
+[BooleanOpertaionType](DiGi.Geometry.Core.Enums.md#DiGi.Geometry.Core.Enums.BooleanOpertaionType 'DiGi\.Geometry\.Core\.Enums\.BooleanOpertaionType')
 ### Methods
 
 <a name='DiGi.Geometry.Planar.Classes.IntersectionResult2D.Clone()'></a>
 
 ## IntersectionResult2D\.Clone\(\) Method
 
-Creates a clone of the current intersection result\.
+Creates a copy of the current [IntersectionResult2D](DiGi.Geometry.Planar.Classes.md#DiGi.Geometry.Planar.Classes.IntersectionResult2D 'DiGi\.Geometry\.Planar\.Classes\.IntersectionResult2D') instance\.
 
 ```csharp
 public override DiGi.Core.Interfaces.ISerializableObject? Clone();
@@ -3125,51 +3504,7 @@ Implements [Clone\(\)](https://learn.microsoft.com/en-us/dotnet/api/digi.core.in
 
 #### Returns
 [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')  
-A cloned instance of the intersection result\.
-
-<a name='DiGi.Geometry.Planar.Classes.IntersectionResult2D.Contains_T_()'></a>
-
-## IntersectionResult2D\.Contains\<T\>\(\) Method
-
-Checks if the intersection result contains at least one geometry of the specified type\.
-
-```csharp
-public bool Contains<T>()
-    where T : DiGi.Geometry.Planar.Interfaces.IGeometry2D;
-```
-#### Type parameters
-
-<a name='DiGi.Geometry.Planar.Classes.IntersectionResult2D.Contains_T_().T'></a>
-
-`T`
-
-The type of geometry to look for\.
-
-#### Returns
-[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')  
-True if a geometry of the specified type is found; otherwise, false\.
-
-<a name='DiGi.Geometry.Planar.Classes.IntersectionResult2D.GetGeometry2Ds_T_()'></a>
-
-## IntersectionResult2D\.GetGeometry2Ds\<T\>\(\) Method
-
-Retrieves all geometries of the specified type from the intersection result\.
-
-```csharp
-public System.Collections.Generic.List<T>? GetGeometry2Ds<T>()
-    where T : DiGi.Geometry.Planar.Interfaces.IGeometry2D;
-```
-#### Type parameters
-
-<a name='DiGi.Geometry.Planar.Classes.IntersectionResult2D.GetGeometry2Ds_T_().T'></a>
-
-`T`
-
-The type of geometry to retrieve\.
-
-#### Returns
-[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[T](DiGi.Geometry.Planar.Classes.md#DiGi.Geometry.Planar.Classes.IntersectionResult2D.GetGeometry2Ds_T_().T 'DiGi\.Geometry\.Planar\.Classes\.IntersectionResult2D\.GetGeometry2Ds\<T\>\(\)\.T')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')  
-A list of geometries of the specified type, or null if none are found\.
+A new [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject') instance that is a clone of the current object\.
 
 <a name='DiGi.Geometry.Planar.Classes.Line2D'></a>
 
@@ -3500,6 +3835,39 @@ Implements [On\(Point2D, double\)](DiGi.Geometry.Planar.Interfaces.md#DiGi.Geome
 [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')  
 True if the point is on the line; otherwise, false\.
 
+<a name='DiGi.Geometry.Planar.Classes.Line2D.On(double,double,double)'></a>
+
+## Line2D\.On\(double, double, double\) Method
+
+Checks if the point given by its coordinates lies on the line within the specified tolerance, without allocating\.
+
+```csharp
+internal bool On(double x, double y, double tolerance);
+```
+#### Parameters
+
+<a name='DiGi.Geometry.Planar.Classes.Line2D.On(double,double,double).x'></a>
+
+`x` [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')
+
+The X coordinate of the point to check\.
+
+<a name='DiGi.Geometry.Planar.Classes.Line2D.On(double,double,double).y'></a>
+
+`y` [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')
+
+The Y coordinate of the point to check\.
+
+<a name='DiGi.Geometry.Planar.Classes.Line2D.On(double,double,double).tolerance'></a>
+
+`tolerance` [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')
+
+The distance tolerance for the check\.
+
+#### Returns
+[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')  
+True if the point is on the line; otherwise, false\.
+
 <a name='DiGi.Geometry.Planar.Classes.Line2D.Project(DiGi.Geometry.Planar.Classes.Point2D)'></a>
 
 ## Line2D\.Project\(Point2D\) Method
@@ -3543,6 +3911,45 @@ The transformation to apply\.
 #### Returns
 [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')  
 True if the transformation was successful\.
+
+<a name='DiGi.Geometry.Planar.Classes.Line2D.TryGetCoordinates(double,double,double,double)'></a>
+
+## Line2D\.TryGetCoordinates\(double, double, double, double\) Method
+
+Gets the origin and direction coordinates of the line without allocating intermediate objects\.
+
+```csharp
+internal bool TryGetCoordinates(out double x_Origin, out double y_Origin, out double x_Direction, out double y_Direction);
+```
+#### Parameters
+
+<a name='DiGi.Geometry.Planar.Classes.Line2D.TryGetCoordinates(double,double,double,double).x_Origin'></a>
+
+`x_Origin` [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')
+
+When this method returns true, the X coordinate of the origin point\.
+
+<a name='DiGi.Geometry.Planar.Classes.Line2D.TryGetCoordinates(double,double,double,double).y_Origin'></a>
+
+`y_Origin` [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')
+
+When this method returns true, the Y coordinate of the origin point\.
+
+<a name='DiGi.Geometry.Planar.Classes.Line2D.TryGetCoordinates(double,double,double,double).x_Direction'></a>
+
+`x_Direction` [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')
+
+When this method returns true, the X component of the direction vector\.
+
+<a name='DiGi.Geometry.Planar.Classes.Line2D.TryGetCoordinates(double,double,double,double).y_Direction'></a>
+
+`y_Direction` [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')
+
+When this method returns true, the Y component of the direction vector\.
+
+#### Returns
+[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')  
+True if the line has a valid origin and direction; otherwise, false\.
 ### Operators
 
 <a name='DiGi.Geometry.Planar.Classes.Line2D.op_Equality(DiGi.Geometry.Planar.Classes.Line2D,DiGi.Geometry.Planar.Classes.Line2D)'></a>
@@ -3675,6 +4082,35 @@ The collection of vertices\.
 
 The index arrays defining triangles\.
 
+<a name='DiGi.Geometry.Planar.Classes.Mesh2D.Mesh2D(System.Collections.Generic.List_DiGi.Geometry.Planar.Classes.Point2D_,System.Collections.Generic.List_int[]_,bool)'></a>
+
+## Mesh2D\(List\<Point2D\>, List\<int\[\]\>, bool\) Constructor
+
+Initializes a new instance of the [Mesh2D](DiGi.Geometry.Planar.Classes.md#DiGi.Geometry.Planar.Classes.Mesh2D 'DiGi\.Geometry\.Planar\.Classes\.Mesh2D') class from prebuilt lists\.
+
+```csharp
+internal Mesh2D(System.Collections.Generic.List<DiGi.Geometry.Planar.Classes.Point2D>? point2Ds, System.Collections.Generic.List<int[]>? indexes, bool clone);
+```
+#### Parameters
+
+<a name='DiGi.Geometry.Planar.Classes.Mesh2D.Mesh2D(System.Collections.Generic.List_DiGi.Geometry.Planar.Classes.Point2D_,System.Collections.Generic.List_int[]_,bool).point2Ds'></a>
+
+`point2Ds` [System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[Point2D](DiGi.Geometry.Planar.Classes.md#DiGi.Geometry.Planar.Classes.Point2D 'DiGi\.Geometry\.Planar\.Classes\.Point2D')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')
+
+The [System\.Collections\.Generic\.List&lt;&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1') containing the vertices of the mesh\.
+
+<a name='DiGi.Geometry.Planar.Classes.Mesh2D.Mesh2D(System.Collections.Generic.List_DiGi.Geometry.Planar.Classes.Point2D_,System.Collections.Generic.List_int[]_,bool).indexes'></a>
+
+`indexes` [System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[\[\]](https://learn.microsoft.com/en-us/dotnet/api/system.array 'System\.Array')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')
+
+The [System\.Collections\.Generic\.List&lt;&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1') of `int[]` defining the triangle indices of the mesh\.
+
+<a name='DiGi.Geometry.Planar.Classes.Mesh2D.Mesh2D(System.Collections.Generic.List_DiGi.Geometry.Planar.Classes.Point2D_,System.Collections.Generic.List_int[]_,bool).clone'></a>
+
+`clone` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+When [true](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/bool 'https://docs\.microsoft\.com/en\-us/dotnet/csharp/language\-reference/builtin\-types/bool'), the inputs are defensively copied and validated; when [false](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/bool 'https://docs\.microsoft\.com/en\-us/dotnet/csharp/language\-reference/builtin\-types/bool'), the supplied lists are adopted directly without cloning\. Use [false](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/bool 'https://docs\.microsoft\.com/en\-us/dotnet/csharp/language\-reference/builtin\-types/bool') only when the caller owns freshly created, valid data that is not shared\.
+
 <a name='DiGi.Geometry.Planar.Classes.Mesh2D.Mesh2D(System.Text.Json.Nodes.JsonObject)'></a>
 
 ## Mesh2D\(JsonObject\) Constructor
@@ -3708,6 +4144,22 @@ Implements [Clone\(\)](https://learn.microsoft.com/en-us/dotnet/api/digi.core.in
 #### Returns
 [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')  
 A cloned instance of the mesh\.
+
+<a name='DiGi.Geometry.Planar.Classes.Mesh2D.GetArea()'></a>
+
+## Mesh2D\.GetArea\(\) Method
+
+Calculates the total area of the mesh as the sum of the areas of its triangles\.
+
+Uses scalar coordinate arithmetic only, without allocating intermediate objects.
+
+```csharp
+public double GetArea();
+```
+
+#### Returns
+[System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')  
+A [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double') representing the total area, or [System\.Double\.NaN](https://learn.microsoft.com/en-us/dotnet/api/system.double.nan 'System\.Double\.NaN') if the points or indexes are unavailable\.
 
 <a name='DiGi.Geometry.Planar.Classes.Mesh2D.GetAuxiliarySegments()'></a>
 
@@ -3774,14 +4226,14 @@ Implements [GetBoundingBox\(\)](DiGi.Geometry.Planar.Interfaces.md#DiGi.Geometry
 [BoundingBox2D](DiGi.Geometry.Planar.Classes.md#DiGi.Geometry.Planar.Classes.BoundingBox2D 'DiGi\.Geometry\.Planar\.Classes\.BoundingBox2D')  
 The bounding box encompassing all points in the mesh\.
 
-<a name='DiGi.Geometry.Planar.Classes.Mesh2D.GetSegements()'></a>
+<a name='DiGi.Geometry.Planar.Classes.Mesh2D.GetSegments()'></a>
 
-## Mesh2D\.GetSegements\(\) Method
+## Mesh2D\.GetSegments\(\) Method
 
 Retrieves all unique segments \(edges\) of the mesh\.
 
 ```csharp
-public System.Collections.Generic.List<DiGi.Geometry.Planar.Classes.Segment2D>? GetSegements();
+public System.Collections.Generic.List<DiGi.Geometry.Planar.Classes.Segment2D>? GetSegments();
 ```
 
 #### Returns
@@ -4214,6 +4666,29 @@ public Polygon2D(System.Collections.Generic.IEnumerable<DiGi.Geometry.Planar.Cla
 `point2Ds` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[Point2D](DiGi.Geometry.Planar.Classes.md#DiGi.Geometry.Planar.Classes.Point2D 'DiGi\.Geometry\.Planar\.Classes\.Point2D')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
 
 The vertices of the polygon\.
+
+<a name='DiGi.Geometry.Planar.Classes.Polygon2D.Polygon2D(System.Collections.Generic.List_DiGi.Geometry.Planar.Classes.Point2D_,bool)'></a>
+
+## Polygon2D\(List\<Point2D\>, bool\) Constructor
+
+Initializes a new instance of the [Polygon2D](DiGi.Geometry.Planar.Classes.md#DiGi.Geometry.Planar.Classes.Polygon2D 'DiGi\.Geometry\.Planar\.Classes\.Polygon2D') class from a prebuilt list of points\.
+
+```csharp
+internal Polygon2D(System.Collections.Generic.List<DiGi.Geometry.Planar.Classes.Point2D>? point2Ds, bool clone);
+```
+#### Parameters
+
+<a name='DiGi.Geometry.Planar.Classes.Polygon2D.Polygon2D(System.Collections.Generic.List_DiGi.Geometry.Planar.Classes.Point2D_,bool).point2Ds'></a>
+
+`point2Ds` [System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[Point2D](DiGi.Geometry.Planar.Classes.md#DiGi.Geometry.Planar.Classes.Point2D 'DiGi\.Geometry\.Planar\.Classes\.Point2D')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')
+
+The vertices of the polygon\.
+
+<a name='DiGi.Geometry.Planar.Classes.Polygon2D.Polygon2D(System.Collections.Generic.List_DiGi.Geometry.Planar.Classes.Point2D_,bool).clone'></a>
+
+`clone` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+When [true](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/bool 'https://docs\.microsoft\.com/en\-us/dotnet/csharp/language\-reference/builtin\-types/bool'), the points are defensively cloned; when [false](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/bool 'https://docs\.microsoft\.com/en\-us/dotnet/csharp/language\-reference/builtin\-types/bool'), the supplied list is adopted directly without cloning\. Use [false](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/bool 'https://docs\.microsoft\.com/en\-us/dotnet/csharp/language\-reference/builtin\-types/bool') only when the caller owns freshly created points that are not shared\.
 
 <a name='DiGi.Geometry.Planar.Classes.Polygon2D.Polygon2D(System.Text.Json.Nodes.JsonObject)'></a>
 
@@ -4739,6 +5214,35 @@ The outer boundary of the face\.
 `internalEdges` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[IPolygonal2D](DiGi.Geometry.Planar.Interfaces.md#DiGi.Geometry.Planar.Interfaces.IPolygonal2D 'DiGi\.Geometry\.Planar\.Interfaces\.IPolygonal2D')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
 
 The inner boundaries \(holes\) of the face\.
+
+<a name='DiGi.Geometry.Planar.Classes.PolygonalFace2D.PolygonalFace2D(DiGi.Geometry.Planar.Interfaces.IPolygonal2D,System.Collections.Generic.List_DiGi.Geometry.Planar.Interfaces.IPolygonal2D_,bool)'></a>
+
+## PolygonalFace2D\(IPolygonal2D, List\<IPolygonal2D\>, bool\) Constructor
+
+Initializes a new instance of the [PolygonalFace2D](DiGi.Geometry.Planar.Classes.md#DiGi.Geometry.Planar.Classes.PolygonalFace2D 'DiGi\.Geometry\.Planar\.Classes\.PolygonalFace2D') class from prebuilt edges\.
+
+```csharp
+internal PolygonalFace2D(DiGi.Geometry.Planar.Interfaces.IPolygonal2D? externalEdge, System.Collections.Generic.List<DiGi.Geometry.Planar.Interfaces.IPolygonal2D>? internalEdges, bool clone);
+```
+#### Parameters
+
+<a name='DiGi.Geometry.Planar.Classes.PolygonalFace2D.PolygonalFace2D(DiGi.Geometry.Planar.Interfaces.IPolygonal2D,System.Collections.Generic.List_DiGi.Geometry.Planar.Interfaces.IPolygonal2D_,bool).externalEdge'></a>
+
+`externalEdge` [IPolygonal2D](DiGi.Geometry.Planar.Interfaces.md#DiGi.Geometry.Planar.Interfaces.IPolygonal2D 'DiGi\.Geometry\.Planar\.Interfaces\.IPolygonal2D')
+
+The outer boundary of the face\.
+
+<a name='DiGi.Geometry.Planar.Classes.PolygonalFace2D.PolygonalFace2D(DiGi.Geometry.Planar.Interfaces.IPolygonal2D,System.Collections.Generic.List_DiGi.Geometry.Planar.Interfaces.IPolygonal2D_,bool).internalEdges'></a>
+
+`internalEdges` [System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[IPolygonal2D](DiGi.Geometry.Planar.Interfaces.md#DiGi.Geometry.Planar.Interfaces.IPolygonal2D 'DiGi\.Geometry\.Planar\.Interfaces\.IPolygonal2D')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')
+
+The inner boundaries \(holes\) of the face\.
+
+<a name='DiGi.Geometry.Planar.Classes.PolygonalFace2D.PolygonalFace2D(DiGi.Geometry.Planar.Interfaces.IPolygonal2D,System.Collections.Generic.List_DiGi.Geometry.Planar.Interfaces.IPolygonal2D_,bool).clone'></a>
+
+`clone` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+When [true](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/bool 'https://docs\.microsoft\.com/en\-us/dotnet/csharp/language\-reference/builtin\-types/bool'), the edges are defensively cloned; when [false](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/bool 'https://docs\.microsoft\.com/en\-us/dotnet/csharp/language\-reference/builtin\-types/bool'), the supplied edges are adopted directly without cloning\. Use [false](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/bool 'https://docs\.microsoft\.com/en\-us/dotnet/csharp/language\-reference/builtin\-types/bool') only when the caller owns freshly created edges that are not shared\.
 
 <a name='DiGi.Geometry.Planar.Classes.PolygonalFace2D.PolygonalFace2D(System.Text.Json.Nodes.JsonObject)'></a>
 
@@ -7113,6 +7617,39 @@ Implements [On\(Point2D, double\)](DiGi.Geometry.Planar.Interfaces.md#DiGi.Geome
 [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')  
 True if the point is on the segment; otherwise, false\.
 
+<a name='DiGi.Geometry.Planar.Classes.Segment2D.On(double,double,double)'></a>
+
+## Segment2D\.On\(double, double, double\) Method
+
+Checks if the point given by its coordinates lies on the segment within a given tolerance, without allocating\.
+
+```csharp
+internal bool On(double x, double y, double tolerance);
+```
+#### Parameters
+
+<a name='DiGi.Geometry.Planar.Classes.Segment2D.On(double,double,double).x'></a>
+
+`x` [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')
+
+The X coordinate of the target point\.
+
+<a name='DiGi.Geometry.Planar.Classes.Segment2D.On(double,double,double).y'></a>
+
+`y` [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')
+
+The Y coordinate of the target point\.
+
+<a name='DiGi.Geometry.Planar.Classes.Segment2D.On(double,double,double).tolerance'></a>
+
+`tolerance` [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')
+
+The distance tolerance for the check\.
+
+#### Returns
+[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')  
+True if the point is on the segment; otherwise, false\.
+
 <a name='DiGi.Geometry.Planar.Classes.Segment2D.Project(DiGi.Geometry.Planar.Classes.Point2D)'></a>
 
 ## Segment2D\.Project\(Point2D\) Method
@@ -7156,6 +7693,45 @@ The transform to apply\.
 #### Returns
 [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')  
 True if transformation was successful; otherwise, false\.
+
+<a name='DiGi.Geometry.Planar.Classes.Segment2D.TryGetCoordinates(double,double,double,double)'></a>
+
+## Segment2D\.TryGetCoordinates\(double, double, double, double\) Method
+
+Gets the endpoint coordinates of the segment without allocating intermediate points\.
+
+```csharp
+internal bool TryGetCoordinates(out double x_Start, out double y_Start, out double x_End, out double y_End);
+```
+#### Parameters
+
+<a name='DiGi.Geometry.Planar.Classes.Segment2D.TryGetCoordinates(double,double,double,double).x_Start'></a>
+
+`x_Start` [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')
+
+When this method returns true, the X coordinate of the start point\.
+
+<a name='DiGi.Geometry.Planar.Classes.Segment2D.TryGetCoordinates(double,double,double,double).y_Start'></a>
+
+`y_Start` [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')
+
+When this method returns true, the Y coordinate of the start point\.
+
+<a name='DiGi.Geometry.Planar.Classes.Segment2D.TryGetCoordinates(double,double,double,double).x_End'></a>
+
+`x_End` [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')
+
+When this method returns true, the X coordinate of the end point\.
+
+<a name='DiGi.Geometry.Planar.Classes.Segment2D.TryGetCoordinates(double,double,double,double).y_End'></a>
+
+`y_End` [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')
+
+When this method returns true, the Y coordinate of the end point\.
+
+#### Returns
+[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')  
+True if the segment has a valid start point and vector; otherwise, false\.
 ### Operators
 
 <a name='DiGi.Geometry.Planar.Classes.Segment2D.op_Equality(DiGi.Geometry.Planar.Classes.Segment2D,DiGi.Geometry.Planar.Classes.Segment2D)'></a>
@@ -7275,6 +7851,29 @@ public Segmentable2D(System.Collections.Generic.IEnumerable<DiGi.Geometry.Planar
 
 The vertices of the geometry\.
 
+<a name='DiGi.Geometry.Planar.Classes.Segmentable2D.Segmentable2D(System.Collections.Generic.List_DiGi.Geometry.Planar.Classes.Point2D_,bool)'></a>
+
+## Segmentable2D\(List\<Point2D\>, bool\) Constructor
+
+Initializes a new instance of the [Segmentable2D](DiGi.Geometry.Planar.Classes.md#DiGi.Geometry.Planar.Classes.Segmentable2D 'DiGi\.Geometry\.Planar\.Classes\.Segmentable2D') class from a prebuilt list of points\.
+
+```csharp
+internal Segmentable2D(System.Collections.Generic.List<DiGi.Geometry.Planar.Classes.Point2D>? point2Ds, bool clone);
+```
+#### Parameters
+
+<a name='DiGi.Geometry.Planar.Classes.Segmentable2D.Segmentable2D(System.Collections.Generic.List_DiGi.Geometry.Planar.Classes.Point2D_,bool).point2Ds'></a>
+
+`point2Ds` [System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[Point2D](DiGi.Geometry.Planar.Classes.md#DiGi.Geometry.Planar.Classes.Point2D 'DiGi\.Geometry\.Planar\.Classes\.Point2D')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')
+
+The vertices of the geometry\.
+
+<a name='DiGi.Geometry.Planar.Classes.Segmentable2D.Segmentable2D(System.Collections.Generic.List_DiGi.Geometry.Planar.Classes.Point2D_,bool).clone'></a>
+
+`clone` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+When [true](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/bool 'https://docs\.microsoft\.com/en\-us/dotnet/csharp/language\-reference/builtin\-types/bool'), the points are defensively cloned; when [false](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/bool 'https://docs\.microsoft\.com/en\-us/dotnet/csharp/language\-reference/builtin\-types/bool'), the supplied list is adopted directly without cloning\. Use [false](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/bool 'https://docs\.microsoft\.com/en\-us/dotnet/csharp/language\-reference/builtin\-types/bool') only when the caller owns freshly created points that are not shared\.
+
 <a name='DiGi.Geometry.Planar.Classes.Segmentable2D.Segmentable2D(System.Text.Json.Nodes.JsonObject)'></a>
 
 ## Segmentable2D\(JsonObject\) Constructor
@@ -7382,6 +7981,27 @@ Implements [GetPoints\(\)](https://learn.microsoft.com/en-us/dotnet/api/digi.geo
 #### Returns
 [System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[Point2D](DiGi.Geometry.Planar.Classes.md#DiGi.Geometry.Planar.Classes.Point2D 'DiGi\.Geometry\.Planar\.Classes\.Point2D')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')  
 A cloned list of vertices, or null if none exist\.
+
+<a name='DiGi.Geometry.Planar.Classes.Segmentable2D.GetPoints(bool)'></a>
+
+## Segmentable2D\.GetPoints\(bool\) Method
+
+Gets the collection of points that define the geometry\.
+
+```csharp
+public System.Collections.Generic.List<DiGi.Geometry.Planar.Classes.Point2D>? GetPoints(bool clone);
+```
+#### Parameters
+
+<a name='DiGi.Geometry.Planar.Classes.Segmentable2D.GetPoints(bool).clone'></a>
+
+`clone` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+When [true](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/bool 'https://docs\.microsoft\.com/en\-us/dotnet/csharp/language\-reference/builtin\-types/bool'), the returned list contains cloned points; when [false](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/bool 'https://docs\.microsoft\.com/en\-us/dotnet/csharp/language\-reference/builtin\-types/bool'), the internal list is returned directly without cloning and must not be mutated by the caller\.
+
+#### Returns
+[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[Point2D](DiGi.Geometry.Planar.Classes.md#DiGi.Geometry.Planar.Classes.Point2D 'DiGi\.Geometry\.Planar\.Classes\.Point2D')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')  
+The vertices of the geometry, or null if none exist\.
 
 <a name='DiGi.Geometry.Planar.Classes.Segmentable2D.GetSegments()'></a>
 
@@ -8120,6 +8740,155 @@ Implements [Triangulate\(double\)](DiGi.Geometry.Planar.Interfaces.md#DiGi.Geome
 #### Returns
 [System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[Triangle2D](DiGi.Geometry.Planar.Classes.md#DiGi.Geometry.Planar.Classes.Triangle2D 'DiGi\.Geometry\.Planar\.Classes\.Triangle2D')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')  
 A `List<Triangle2D>` containing the resulting triangles, or null if the object cannot be triangulated\.
+
+<a name='DiGi.Geometry.Planar.Classes.UnionResult2D'></a>
+
+## UnionResult2D Class
+
+Represents the result of a 2D union operation\.
+
+```csharp
+public class UnionResult2D : DiGi.Geometry.Planar.Classes.BooleanOperationResult2D, DiGi.Geometry.Planar.Interfaces.IUnionResult2D, DiGi.Geometry.Planar.Interfaces.IBooleanOperationResult2D, DiGi.Core.Interfaces.ISerializableResult, DiGi.Core.Interfaces.IResult, DiGi.Core.Interfaces.IObject, DiGi.Core.Interfaces.ISerializableObject, DiGi.Core.Interfaces.ICloneableObject<DiGi.Core.Interfaces.ISerializableObject>, DiGi.Core.Interfaces.ICloneableObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → [BooleanOperationResult2D](DiGi.Geometry.Planar.Classes.md#DiGi.Geometry.Planar.Classes.BooleanOperationResult2D 'DiGi\.Geometry\.Planar\.Classes\.BooleanOperationResult2D') → UnionResult2D
+
+Implements [IUnionResult2D](DiGi.Geometry.Planar.Interfaces.md#DiGi.Geometry.Planar.Interfaces.IUnionResult2D 'DiGi\.Geometry\.Planar\.Interfaces\.IUnionResult2D'), [IBooleanOperationResult2D](DiGi.Geometry.Planar.Interfaces.md#DiGi.Geometry.Planar.Interfaces.IBooleanOperationResult2D 'DiGi\.Geometry\.Planar\.Interfaces\.IBooleanOperationResult2D'), [DiGi\.Core\.Interfaces\.ISerializableResult](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableresult 'DiGi\.Core\.Interfaces\.ISerializableResult'), [DiGi\.Core\.Interfaces\.IResult](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iresult 'DiGi\.Core\.Interfaces\.IResult'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject')
+### Constructors
+
+<a name='DiGi.Geometry.Planar.Classes.UnionResult2D.UnionResult2D()'></a>
+
+## UnionResult2D\(\) Constructor
+
+Initializes a new instance of the [UnionResult2D](DiGi.Geometry.Planar.Classes.md#DiGi.Geometry.Planar.Classes.UnionResult2D 'DiGi\.Geometry\.Planar\.Classes\.UnionResult2D') class\.
+
+```csharp
+public UnionResult2D();
+```
+
+<a name='DiGi.Geometry.Planar.Classes.UnionResult2D.UnionResult2D(DiGi.Geometry.Planar.Classes.UnionResult2D)'></a>
+
+## UnionResult2D\(UnionResult2D\) Constructor
+
+Initializes a new instance of the [UnionResult2D](DiGi.Geometry.Planar.Classes.md#DiGi.Geometry.Planar.Classes.UnionResult2D 'DiGi\.Geometry\.Planar\.Classes\.UnionResult2D') class using another [UnionResult2D](DiGi.Geometry.Planar.Classes.md#DiGi.Geometry.Planar.Classes.UnionResult2D 'DiGi\.Geometry\.Planar\.Classes\.UnionResult2D') instance\.
+
+```csharp
+public UnionResult2D(DiGi.Geometry.Planar.Classes.UnionResult2D? unionResult2D);
+```
+#### Parameters
+
+<a name='DiGi.Geometry.Planar.Classes.UnionResult2D.UnionResult2D(DiGi.Geometry.Planar.Classes.UnionResult2D).unionResult2D'></a>
+
+`unionResult2D` [UnionResult2D](DiGi.Geometry.Planar.Classes.md#DiGi.Geometry.Planar.Classes.UnionResult2D 'DiGi\.Geometry\.Planar\.Classes\.UnionResult2D')
+
+The [UnionResult2D](DiGi.Geometry.Planar.Classes.md#DiGi.Geometry.Planar.Classes.UnionResult2D 'DiGi\.Geometry\.Planar\.Classes\.UnionResult2D') instance to copy from\.
+
+<a name='DiGi.Geometry.Planar.Classes.UnionResult2D.UnionResult2D(DiGi.Geometry.Planar.Interfaces.IGeometry2D)'></a>
+
+## UnionResult2D\(IGeometry2D\) Constructor
+
+Initializes a new instance of the [UnionResult2D](DiGi.Geometry.Planar.Classes.md#DiGi.Geometry.Planar.Classes.UnionResult2D 'DiGi\.Geometry\.Planar\.Classes\.UnionResult2D') class with the specified [DiGi\.Geometry\.Planar\.Interfaces\.IGeometry2D](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.planar.interfaces.igeometry2d 'DiGi\.Geometry\.Planar\.Interfaces\.IGeometry2D')\.
+
+```csharp
+public UnionResult2D(DiGi.Geometry.Planar.Interfaces.IGeometry2D? geometry2D);
+```
+#### Parameters
+
+<a name='DiGi.Geometry.Planar.Classes.UnionResult2D.UnionResult2D(DiGi.Geometry.Planar.Interfaces.IGeometry2D).geometry2D'></a>
+
+`geometry2D` [DiGi\.Geometry\.Planar\.Interfaces\.IGeometry2D](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.planar.interfaces.igeometry2d 'DiGi\.Geometry\.Planar\.Interfaces\.IGeometry2D')
+
+The [DiGi\.Geometry\.Planar\.Interfaces\.IGeometry2D](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.planar.interfaces.igeometry2d 'DiGi\.Geometry\.Planar\.Interfaces\.IGeometry2D') to initialize the result with\. This value can be null\.
+
+<a name='DiGi.Geometry.Planar.Classes.UnionResult2D.UnionResult2D(System.Collections.Generic.IEnumerable_DiGi.Geometry.Planar.Interfaces.IGeometry2D_)'></a>
+
+## UnionResult2D\(IEnumerable\<IGeometry2D\>\) Constructor
+
+Initializes a new instance of the [UnionResult2D](DiGi.Geometry.Planar.Classes.md#DiGi.Geometry.Planar.Classes.UnionResult2D 'DiGi\.Geometry\.Planar\.Classes\.UnionResult2D') class\.
+
+```csharp
+public UnionResult2D(System.Collections.Generic.IEnumerable<DiGi.Geometry.Planar.Interfaces.IGeometry2D>? geometry2Ds);
+```
+#### Parameters
+
+<a name='DiGi.Geometry.Planar.Classes.UnionResult2D.UnionResult2D(System.Collections.Generic.IEnumerable_DiGi.Geometry.Planar.Interfaces.IGeometry2D_).geometry2Ds'></a>
+
+`geometry2Ds` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[DiGi\.Geometry\.Planar\.Interfaces\.IGeometry2D](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.planar.interfaces.igeometry2d 'DiGi\.Geometry\.Planar\.Interfaces\.IGeometry2D')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+An optional collection of [DiGi\.Geometry\.Planar\.Interfaces\.IGeometry2D](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.planar.interfaces.igeometry2d 'DiGi\.Geometry\.Planar\.Interfaces\.IGeometry2D') objects to be cloned and stored in the result\.
+
+<a name='DiGi.Geometry.Planar.Classes.UnionResult2D.UnionResult2D(System.Collections.Generic.List_DiGi.Geometry.Planar.Interfaces.IGeometry2D_,bool)'></a>
+
+## UnionResult2D\(List\<IGeometry2D\>, bool\) Constructor
+
+Initializes a new instance of the [UnionResult2D](DiGi.Geometry.Planar.Classes.md#DiGi.Geometry.Planar.Classes.UnionResult2D 'DiGi\.Geometry\.Planar\.Classes\.UnionResult2D') class from a prebuilt list of geometries\.
+
+```csharp
+internal UnionResult2D(System.Collections.Generic.List<DiGi.Geometry.Planar.Interfaces.IGeometry2D>? geometry2Ds, bool clone);
+```
+#### Parameters
+
+<a name='DiGi.Geometry.Planar.Classes.UnionResult2D.UnionResult2D(System.Collections.Generic.List_DiGi.Geometry.Planar.Interfaces.IGeometry2D_,bool).geometry2Ds'></a>
+
+`geometry2Ds` [System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[DiGi\.Geometry\.Planar\.Interfaces\.IGeometry2D](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.planar.interfaces.igeometry2d 'DiGi\.Geometry\.Planar\.Interfaces\.IGeometry2D')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')
+
+The list of geometries resulting from the union\.
+
+<a name='DiGi.Geometry.Planar.Classes.UnionResult2D.UnionResult2D(System.Collections.Generic.List_DiGi.Geometry.Planar.Interfaces.IGeometry2D_,bool).clone'></a>
+
+`clone` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+When [true](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/bool 'https://docs\.microsoft\.com/en\-us/dotnet/csharp/language\-reference/builtin\-types/bool'), each geometry is cloned defensively; when [false](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/bool 'https://docs\.microsoft\.com/en\-us/dotnet/csharp/language\-reference/builtin\-types/bool'), the supplied list is adopted directly without cloning\. Use [false](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/bool 'https://docs\.microsoft\.com/en\-us/dotnet/csharp/language\-reference/builtin\-types/bool') only when the caller owns freshly created geometries that are not shared\.
+
+<a name='DiGi.Geometry.Planar.Classes.UnionResult2D.UnionResult2D(System.Text.Json.Nodes.JsonObject)'></a>
+
+## UnionResult2D\(JsonObject\) Constructor
+
+Initializes a new instance of the [UnionResult2D](DiGi.Geometry.Planar.Classes.md#DiGi.Geometry.Planar.Classes.UnionResult2D 'DiGi\.Geometry\.Planar\.Classes\.UnionResult2D') class using the specified [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')\.
+
+```csharp
+public UnionResult2D(System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.Geometry.Planar.Classes.UnionResult2D.UnionResult2D(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject') used to initialize the instance\.
+### Properties
+
+<a name='DiGi.Geometry.Planar.Classes.UnionResult2D.BooleanOpertaionType'></a>
+
+## UnionResult2D\.BooleanOpertaionType Property
+
+Gets the type of the boolean operation, which is [Union](DiGi.Geometry.Core.Enums.md#DiGi.Geometry.Core.Enums.BooleanOpertaionType.Union 'DiGi\.Geometry\.Core\.Enums\.BooleanOpertaionType\.Union')\.
+
+```csharp
+public override DiGi.Geometry.Core.Enums.BooleanOpertaionType BooleanOpertaionType { get; }
+```
+
+Implements [BooleanOpertaionType](DiGi.Geometry.Planar.Interfaces.md#DiGi.Geometry.Planar.Interfaces.IBooleanOperationResult2D.BooleanOpertaionType 'DiGi\.Geometry\.Planar\.Interfaces\.IBooleanOperationResult2D\.BooleanOpertaionType')
+
+#### Property Value
+[BooleanOpertaionType](DiGi.Geometry.Core.Enums.md#DiGi.Geometry.Core.Enums.BooleanOpertaionType 'DiGi\.Geometry\.Core\.Enums\.BooleanOpertaionType')
+### Methods
+
+<a name='DiGi.Geometry.Planar.Classes.UnionResult2D.Clone()'></a>
+
+## UnionResult2D\.Clone\(\) Method
+
+Creates a copy of the current [UnionResult2D](DiGi.Geometry.Planar.Classes.md#DiGi.Geometry.Planar.Classes.UnionResult2D 'DiGi\.Geometry\.Planar\.Classes\.UnionResult2D') instance\.
+
+```csharp
+public override DiGi.Core.Interfaces.ISerializableObject? Clone();
+```
+
+Implements [Clone\(\)](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1.clone 'DiGi\.Core\.Interfaces\.ICloneableObject\`1\.Clone')
+
+#### Returns
+[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')  
+A new [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject') instance that is a clone of the current object\.
 
 <a name='DiGi.Geometry.Planar.Classes.Vector2D'></a>
 

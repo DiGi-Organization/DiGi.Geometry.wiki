@@ -1,7 +1,206 @@
-#### [DiGi\.Geometry](index.md 'index')
+#### [DiGi\.Geometry](DiGi.Geometry.Overview.md 'DiGi\.Geometry\.Overview')
 
 ## DiGi\.Geometry\.Spatial\.Classes Namespace
 ### Classes
+
+<a name='DiGi.Geometry.Spatial.Classes.BooleanOperationResult3D'></a>
+
+## BooleanOperationResult3D Class
+
+Represents the abstract base class for a 3D boolean operation result\.
+
+```csharp
+public abstract class BooleanOperationResult3D : DiGi.Core.Classes.SerializableObject, DiGi.Geometry.Spatial.Interfaces.IBooleanOperationResult3D, DiGi.Core.Interfaces.ISerializableResult, DiGi.Core.Interfaces.IResult, DiGi.Core.Interfaces.IObject, DiGi.Core.Interfaces.ISerializableObject, DiGi.Core.Interfaces.ICloneableObject<DiGi.Core.Interfaces.ISerializableObject>, DiGi.Core.Interfaces.ICloneableObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → BooleanOperationResult3D
+
+Derived  
+↳ [DifferenceResult3D](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.DifferenceResult3D 'DiGi\.Geometry\.Spatial\.Classes\.DifferenceResult3D')  
+↳ [IntersectionResult3D](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.IntersectionResult3D 'DiGi\.Geometry\.Spatial\.Classes\.IntersectionResult3D')  
+↳ [UnionResult3D](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.UnionResult3D 'DiGi\.Geometry\.Spatial\.Classes\.UnionResult3D')
+
+Implements [IBooleanOperationResult3D](DiGi.Geometry.Spatial.Interfaces.md#DiGi.Geometry.Spatial.Interfaces.IBooleanOperationResult3D 'DiGi\.Geometry\.Spatial\.Interfaces\.IBooleanOperationResult3D'), [DiGi\.Core\.Interfaces\.ISerializableResult](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableresult 'DiGi\.Core\.Interfaces\.ISerializableResult'), [DiGi\.Core\.Interfaces\.IResult](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iresult 'DiGi\.Core\.Interfaces\.IResult'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject')
+### Constructors
+
+<a name='DiGi.Geometry.Spatial.Classes.BooleanOperationResult3D.BooleanOperationResult3D()'></a>
+
+## BooleanOperationResult3D\(\) Constructor
+
+Initializes a new instance of the [BooleanOperationResult3D](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.BooleanOperationResult3D 'DiGi\.Geometry\.Spatial\.Classes\.BooleanOperationResult3D') class\.
+
+```csharp
+protected BooleanOperationResult3D();
+```
+
+<a name='DiGi.Geometry.Spatial.Classes.BooleanOperationResult3D.BooleanOperationResult3D(DiGi.Geometry.Spatial.Classes.BooleanOperationResult3D)'></a>
+
+## BooleanOperationResult3D\(BooleanOperationResult3D\) Constructor
+
+Initializes a new instance of the [BooleanOperationResult3D](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.BooleanOperationResult3D 'DiGi\.Geometry\.Spatial\.Classes\.BooleanOperationResult3D') class using another instance\.
+
+```csharp
+protected BooleanOperationResult3D(DiGi.Geometry.Spatial.Classes.BooleanOperationResult3D? booleanOperationResult3D);
+```
+#### Parameters
+
+<a name='DiGi.Geometry.Spatial.Classes.BooleanOperationResult3D.BooleanOperationResult3D(DiGi.Geometry.Spatial.Classes.BooleanOperationResult3D).booleanOperationResult3D'></a>
+
+`booleanOperationResult3D` [BooleanOperationResult3D](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.BooleanOperationResult3D 'DiGi\.Geometry\.Spatial\.Classes\.BooleanOperationResult3D')
+
+The instance to copy from\.
+
+<a name='DiGi.Geometry.Spatial.Classes.BooleanOperationResult3D.BooleanOperationResult3D(System.Collections.Generic.IEnumerable_DiGi.Geometry.Spatial.Interfaces.IGeometry3D_)'></a>
+
+## BooleanOperationResult3D\(IEnumerable\<IGeometry3D\>\) Constructor
+
+Initializes a new instance of the [BooleanOperationResult3D](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.BooleanOperationResult3D 'DiGi\.Geometry\.Spatial\.Classes\.BooleanOperationResult3D') class with the specified geometries\.
+
+```csharp
+protected BooleanOperationResult3D(System.Collections.Generic.IEnumerable<DiGi.Geometry.Spatial.Interfaces.IGeometry3D>? geometry3Ds);
+```
+#### Parameters
+
+<a name='DiGi.Geometry.Spatial.Classes.BooleanOperationResult3D.BooleanOperationResult3D(System.Collections.Generic.IEnumerable_DiGi.Geometry.Spatial.Interfaces.IGeometry3D_).geometry3Ds'></a>
+
+`geometry3Ds` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[DiGi\.Geometry\.Spatial\.Interfaces\.IGeometry3D](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.spatial.interfaces.igeometry3d 'DiGi\.Geometry\.Spatial\.Interfaces\.IGeometry3D')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+The geometries to store in the result\.
+
+<a name='DiGi.Geometry.Spatial.Classes.BooleanOperationResult3D.BooleanOperationResult3D(System.Text.Json.Nodes.JsonObject)'></a>
+
+## BooleanOperationResult3D\(JsonObject\) Constructor
+
+Initializes a new instance of the [BooleanOperationResult3D](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.BooleanOperationResult3D 'DiGi\.Geometry\.Spatial\.Classes\.BooleanOperationResult3D') class using the specified [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')\.
+
+```csharp
+protected BooleanOperationResult3D(System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.Geometry.Spatial.Classes.BooleanOperationResult3D.BooleanOperationResult3D(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject') used to initialize the instance\.
+### Properties
+
+<a name='DiGi.Geometry.Spatial.Classes.BooleanOperationResult3D.BooleanOpertaionType'></a>
+
+## BooleanOperationResult3D\.BooleanOpertaionType Property
+
+Gets the type of the boolean operation\.
+
+```csharp
+public abstract DiGi.Geometry.Core.Enums.BooleanOpertaionType BooleanOpertaionType { get; }
+```
+
+Implements [BooleanOpertaionType](DiGi.Geometry.Spatial.Interfaces.md#DiGi.Geometry.Spatial.Interfaces.IBooleanOperationResult3D.BooleanOpertaionType 'DiGi\.Geometry\.Spatial\.Interfaces\.IBooleanOperationResult3D\.BooleanOpertaionType')
+
+#### Property Value
+[BooleanOpertaionType](DiGi.Geometry.Core.Enums.md#DiGi.Geometry.Core.Enums.BooleanOpertaionType 'DiGi\.Geometry\.Core\.Enums\.BooleanOpertaionType')
+
+<a name='DiGi.Geometry.Spatial.Classes.BooleanOperationResult3D.Count'></a>
+
+## BooleanOperationResult3D\.Count Property
+
+Gets the total number of [DiGi\.Geometry\.Spatial\.Interfaces\.IGeometry3D](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.spatial.interfaces.igeometry3d 'DiGi\.Geometry\.Spatial\.Interfaces\.IGeometry3D') elements\.
+
+```csharp
+public int Count { get; }
+```
+
+Implements [Count](DiGi.Geometry.Spatial.Interfaces.md#DiGi.Geometry.Spatial.Interfaces.IBooleanOperationResult3D.Count 'DiGi\.Geometry\.Spatial\.Interfaces\.IBooleanOperationResult3D\.Count')
+
+#### Property Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.Geometry.Spatial.Classes.BooleanOperationResult3D.this[int]'></a>
+
+## BooleanOperationResult3D\.this\[int\] Property
+
+Gets the 3D geometry at the specified index\.
+
+```csharp
+public DiGi.Geometry.Spatial.Interfaces.IGeometry3D? this[int index] { get; }
+```
+#### Parameters
+
+<a name='DiGi.Geometry.Spatial.Classes.BooleanOperationResult3D.this[int].index'></a>
+
+`index` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The zero\-based index of the geometry to retrieve\.
+
+Implements [this\[int\]](DiGi.Geometry.Spatial.Interfaces.md#DiGi.Geometry.Spatial.Interfaces.IBooleanOperationResult3D.this[int] 'DiGi\.Geometry\.Spatial\.Interfaces\.IBooleanOperationResult3D\.this\[int\]')
+
+#### Property Value
+[DiGi\.Geometry\.Spatial\.Interfaces\.IGeometry3D](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.spatial.interfaces.igeometry3d 'DiGi\.Geometry\.Spatial\.Interfaces\.IGeometry3D')
+### Methods
+
+<a name='DiGi.Geometry.Spatial.Classes.BooleanOperationResult3D.Any()'></a>
+
+## BooleanOperationResult3D\.Any\(\) Method
+
+Determines whether there are any 3D geometries present\.
+
+```csharp
+public bool Any();
+```
+
+Implements [Any\(\)](DiGi.Geometry.Spatial.Interfaces.md#DiGi.Geometry.Spatial.Interfaces.IBooleanOperationResult3D.Any() 'DiGi\.Geometry\.Spatial\.Interfaces\.IBooleanOperationResult3D\.Any\(\)')
+
+#### Returns
+[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')  
+`true` if any geometries are present; otherwise, `false`\.
+
+<a name='DiGi.Geometry.Spatial.Classes.BooleanOperationResult3D.Contains_T_()'></a>
+
+## BooleanOperationResult3D\.Contains\<T\>\(\) Method
+
+Determines whether the collection contains any object of the specified type [T](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.BooleanOperationResult3D.Contains_T_().T 'DiGi\.Geometry\.Spatial\.Classes\.BooleanOperationResult3D\.Contains\<T\>\(\)\.T')\.
+
+```csharp
+public bool Contains<T>()
+    where T : DiGi.Geometry.Spatial.Interfaces.IGeometry3D;
+```
+#### Type parameters
+
+<a name='DiGi.Geometry.Spatial.Classes.BooleanOperationResult3D.Contains_T_().T'></a>
+
+`T`
+
+The type of geometry to search for\.
+
+Implements [Contains&lt;T&gt;\(\)](DiGi.Geometry.Spatial.Interfaces.md#DiGi.Geometry.Spatial.Interfaces.IBooleanOperationResult3D.Contains_T_() 'DiGi\.Geometry\.Spatial\.Interfaces\.IBooleanOperationResult3D\.Contains\<T\>\(\)')
+
+#### Returns
+[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')  
+`true` if an object of type [T](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.BooleanOperationResult3D.Contains_T_().T 'DiGi\.Geometry\.Spatial\.Classes\.BooleanOperationResult3D\.Contains\<T\>\(\)\.T') is present; otherwise, `false`\.
+
+<a name='DiGi.Geometry.Spatial.Classes.BooleanOperationResult3D.GetGeometry3Ds_T_()'></a>
+
+## BooleanOperationResult3D\.GetGeometry3Ds\<T\>\(\) Method
+
+Retrieves a list of 3D geometries of the specified type [T](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.BooleanOperationResult3D.GetGeometry3Ds_T_().T 'DiGi\.Geometry\.Spatial\.Classes\.BooleanOperationResult3D\.GetGeometry3Ds\<T\>\(\)\.T')\.
+
+```csharp
+public System.Collections.Generic.List<T>? GetGeometry3Ds<T>()
+    where T : DiGi.Geometry.Spatial.Interfaces.IGeometry3D;
+```
+#### Type parameters
+
+<a name='DiGi.Geometry.Spatial.Classes.BooleanOperationResult3D.GetGeometry3Ds_T_().T'></a>
+
+`T`
+
+The type of geometry to retrieve, which must implement the [DiGi\.Geometry\.Spatial\.Interfaces\.IGeometry3D](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.spatial.interfaces.igeometry3d 'DiGi\.Geometry\.Spatial\.Interfaces\.IGeometry3D') interface\.
+
+Implements [GetGeometry3Ds&lt;T&gt;\(\)](DiGi.Geometry.Spatial.Interfaces.md#DiGi.Geometry.Spatial.Interfaces.IBooleanOperationResult3D.GetGeometry3Ds_T_() 'DiGi\.Geometry\.Spatial\.Interfaces\.IBooleanOperationResult3D\.GetGeometry3Ds\<T\>\(\)')
+
+#### Returns
+[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[T](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.BooleanOperationResult3D.GetGeometry3Ds_T_().T 'DiGi\.Geometry\.Spatial\.Classes\.BooleanOperationResult3D\.GetGeometry3Ds\<T\>\(\)\.T')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')  
+A list of matching geometries, or [null](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/null 'https://docs\.microsoft\.com/en\-us/dotnet/csharp/language\-reference/keywords/null') if no geometries are present\.
 
 <a name='DiGi.Geometry.Spatial.Classes.BoundingBox3D'></a>
 
@@ -644,6 +843,361 @@ The [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 
 [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')  
 A [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean') value indicating whether the point is on the entity\.
 
+<a name='DiGi.Geometry.Spatial.Classes.BVHNode'></a>
+
+## BVHNode Class
+
+Represents a concrete, non\-generic split\-axis Bounding Volume Hierarchy \(BVH\) node
+that stores [DiGi\.Geometry\.Spatial\.Interfaces\.IPolygonalFace3D](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.spatial.interfaces.ipolygonalface3d 'DiGi\.Geometry\.Spatial\.Interfaces\.IPolygonalFace3D') elements\.
+
+```csharp
+public class BVHNode : DiGi.Geometry.Spatial.Classes.BVHNode<DiGi.Geometry.Spatial.Interfaces.IPolygonalFace3D>
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → [DiGi\.Geometry\.Spatial\.Classes\.BVHNode&lt;](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.BVHNode_TPolygonalFace3D_ 'DiGi\.Geometry\.Spatial\.Classes\.BVHNode\<TPolygonalFace3D\>')[DiGi\.Geometry\.Spatial\.Interfaces\.IPolygonalFace3D](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.spatial.interfaces.ipolygonalface3d 'DiGi\.Geometry\.Spatial\.Interfaces\.IPolygonalFace3D')[&gt;](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.BVHNode_TPolygonalFace3D_ 'DiGi\.Geometry\.Spatial\.Classes\.BVHNode\<TPolygonalFace3D\>') → BVHNode
+### Constructors
+
+<a name='DiGi.Geometry.Spatial.Classes.BVHNode.BVHNode(DiGi.Geometry.Spatial.Classes.BVHNode)'></a>
+
+## BVHNode\(BVHNode\) Constructor
+
+Initializes a new instance of the [BVHNode](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.BVHNode 'DiGi\.Geometry\.Spatial\.Classes\.BVHNode') class by copying from another node\.
+
+```csharp
+public BVHNode(DiGi.Geometry.Spatial.Classes.BVHNode? other);
+```
+#### Parameters
+
+<a name='DiGi.Geometry.Spatial.Classes.BVHNode.BVHNode(DiGi.Geometry.Spatial.Classes.BVHNode).other'></a>
+
+`other` [BVHNode](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.BVHNode 'DiGi\.Geometry\.Spatial\.Classes\.BVHNode')
+
+The source node to copy from\.
+
+<a name='DiGi.Geometry.Spatial.Classes.BVHNode.BVHNode(System.Collections.Generic.List_DiGi.Geometry.Spatial.Interfaces.IPolygonalFace3D_)'></a>
+
+## BVHNode\(List\<IPolygonalFace3D\>\) Constructor
+
+Initializes a new instance of the [BVHNode](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.BVHNode 'DiGi\.Geometry\.Spatial\.Classes\.BVHNode') class by partitioning the input list of faces\.
+
+```csharp
+public BVHNode(System.Collections.Generic.List<DiGi.Geometry.Spatial.Interfaces.IPolygonalFace3D>? polygonalFace3Ds);
+```
+#### Parameters
+
+<a name='DiGi.Geometry.Spatial.Classes.BVHNode.BVHNode(System.Collections.Generic.List_DiGi.Geometry.Spatial.Interfaces.IPolygonalFace3D_).polygonalFace3Ds'></a>
+
+`polygonalFace3Ds` [System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[DiGi\.Geometry\.Spatial\.Interfaces\.IPolygonalFace3D](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.spatial.interfaces.ipolygonalface3d 'DiGi\.Geometry\.Spatial\.Interfaces\.IPolygonalFace3D')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')
+
+The list of polygonal faces to partition\.
+
+<a name='DiGi.Geometry.Spatial.Classes.BVHNode.BVHNode(System.Text.Json.Nodes.JsonObject)'></a>
+
+## BVHNode\(JsonObject\) Constructor
+
+Initializes a new instance of the [BVHNode](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.BVHNode 'DiGi\.Geometry\.Spatial\.Classes\.BVHNode') class using the specified [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')\.
+
+```csharp
+public BVHNode(System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.Geometry.Spatial.Classes.BVHNode.BVHNode(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The JSON object containing the data to deserialize\.
+### Methods
+
+<a name='DiGi.Geometry.Spatial.Classes.BVHNode.Clone()'></a>
+
+## BVHNode\.Clone\(\) Method
+
+Deep copies the current BVH tree\.
+
+```csharp
+public override DiGi.Core.Interfaces.ISerializableObject? Clone();
+```
+
+Implements [Clone\(\)](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1.clone 'DiGi\.Core\.Interfaces\.ICloneableObject\`1\.Clone')
+
+#### Returns
+[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')  
+A new [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject') that is a cloned copy of the current node\.
+
+<a name='DiGi.Geometry.Spatial.Classes.BVHNode.CreateNode(System.Collections.Generic.List_DiGi.Geometry.Spatial.Interfaces.IPolygonalFace3D_)'></a>
+
+## BVHNode\.CreateNode\(List\<IPolygonalFace3D\>\) Method
+
+Creates a concrete child node of type [BVHNode](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.BVHNode 'DiGi\.Geometry\.Spatial\.Classes\.BVHNode')\.
+
+```csharp
+protected override DiGi.Geometry.Spatial.Classes.BVHNode<DiGi.Geometry.Spatial.Interfaces.IPolygonalFace3D>? CreateNode(System.Collections.Generic.List<DiGi.Geometry.Spatial.Interfaces.IPolygonalFace3D> polygonalFace3Ds);
+```
+#### Parameters
+
+<a name='DiGi.Geometry.Spatial.Classes.BVHNode.CreateNode(System.Collections.Generic.List_DiGi.Geometry.Spatial.Interfaces.IPolygonalFace3D_).polygonalFace3Ds'></a>
+
+`polygonalFace3Ds` [System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[DiGi\.Geometry\.Spatial\.Interfaces\.IPolygonalFace3D](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.spatial.interfaces.ipolygonalface3d 'DiGi\.Geometry\.Spatial\.Interfaces\.IPolygonalFace3D')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')
+
+The list of polygonal faces to assign to the child node\.
+
+#### Returns
+[DiGi\.Geometry\.Spatial\.Classes\.BVHNode&lt;](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.BVHNode_TPolygonalFace3D_ 'DiGi\.Geometry\.Spatial\.Classes\.BVHNode\<TPolygonalFace3D\>')[DiGi\.Geometry\.Spatial\.Interfaces\.IPolygonalFace3D](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.spatial.interfaces.ipolygonalface3d 'DiGi\.Geometry\.Spatial\.Interfaces\.IPolygonalFace3D')[&gt;](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.BVHNode_TPolygonalFace3D_ 'DiGi\.Geometry\.Spatial\.Classes\.BVHNode\<TPolygonalFace3D\>')  
+A concrete child instance of [BVHNode](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.BVHNode 'DiGi\.Geometry\.Spatial\.Classes\.BVHNode')\.
+
+<a name='DiGi.Geometry.Spatial.Classes.BVHNode_TPolygonalFace3D_'></a>
+
+## BVHNode\<TPolygonalFace3D\> Class
+
+Represents an abstract, generic split\-axis Bounding Volume Hierarchy \(BVH\) node 
+designed to accelerate constructive solid geometry \(CSG\) queries on 3D polyhedra\.
+This structure partitions 3D polygonal faces hierarchically for fast spatial overlap culling
+during boolean operations such as Intersection, Union, and Difference\.
+
+```csharp
+public abstract class BVHNode<TPolygonalFace3D> : DiGi.Core.Classes.SerializableObject
+    where TPolygonalFace3D : DiGi.Geometry.Spatial.Interfaces.IPolygonalFace3D
+```
+#### Type parameters
+
+<a name='DiGi.Geometry.Spatial.Classes.BVHNode_TPolygonalFace3D_.TPolygonalFace3D'></a>
+
+`TPolygonalFace3D`
+
+The type of 3D polygonal face, implementing [DiGi\.Geometry\.Spatial\.Interfaces\.IPolygonalFace3D](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.spatial.interfaces.ipolygonalface3d 'DiGi\.Geometry\.Spatial\.Interfaces\.IPolygonalFace3D')\.
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → BVHNode\<TPolygonalFace3D\>
+
+Derived  
+↳ [BVHNode](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.BVHNode 'DiGi\.Geometry\.Spatial\.Classes\.BVHNode')
+### Constructors
+
+<a name='DiGi.Geometry.Spatial.Classes.BVHNode_TPolygonalFace3D_.BVHNode(DiGi.Geometry.Spatial.Classes.BVHNode_TPolygonalFace3D_)'></a>
+
+## BVHNode\(BVHNode\<TPolygonalFace3D\>\) Constructor
+
+Initializes a new instance of the [BVHNode&lt;TPolygonalFace3D&gt;](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.BVHNode_TPolygonalFace3D_ 'DiGi\.Geometry\.Spatial\.Classes\.BVHNode\<TPolygonalFace3D\>') class 
+by copying the properties from an existing node\.
+
+```csharp
+protected BVHNode(DiGi.Geometry.Spatial.Classes.BVHNode<TPolygonalFace3D>? other);
+```
+#### Parameters
+
+<a name='DiGi.Geometry.Spatial.Classes.BVHNode_TPolygonalFace3D_.BVHNode(DiGi.Geometry.Spatial.Classes.BVHNode_TPolygonalFace3D_).other'></a>
+
+`other` [DiGi\.Geometry\.Spatial\.Classes\.BVHNode&lt;](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.BVHNode_TPolygonalFace3D_ 'DiGi\.Geometry\.Spatial\.Classes\.BVHNode\<TPolygonalFace3D\>')[TPolygonalFace3D](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.BVHNode_TPolygonalFace3D_.TPolygonalFace3D 'DiGi\.Geometry\.Spatial\.Classes\.BVHNode\<TPolygonalFace3D\>\.TPolygonalFace3D')[&gt;](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.BVHNode_TPolygonalFace3D_ 'DiGi\.Geometry\.Spatial\.Classes\.BVHNode\<TPolygonalFace3D\>')
+
+The source node to copy values from\.
+
+<a name='DiGi.Geometry.Spatial.Classes.BVHNode_TPolygonalFace3D_.BVHNode(System.Collections.Generic.List_TPolygonalFace3D_)'></a>
+
+## BVHNode\(List\<TPolygonalFace3D\>\) Constructor
+
+Initializes a new instance of the [BVHNode&lt;TPolygonalFace3D&gt;](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.BVHNode_TPolygonalFace3D_ 'DiGi\.Geometry\.Spatial\.Classes\.BVHNode\<TPolygonalFace3D\>') class 
+by partitioning the input list of faces hierarchically\.
+
+```csharp
+protected BVHNode(System.Collections.Generic.List<TPolygonalFace3D>? polygonalFace3Ds);
+```
+#### Parameters
+
+<a name='DiGi.Geometry.Spatial.Classes.BVHNode_TPolygonalFace3D_.BVHNode(System.Collections.Generic.List_TPolygonalFace3D_).polygonalFace3Ds'></a>
+
+`polygonalFace3Ds` [System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[TPolygonalFace3D](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.BVHNode_TPolygonalFace3D_.TPolygonalFace3D 'DiGi\.Geometry\.Spatial\.Classes\.BVHNode\<TPolygonalFace3D\>\.TPolygonalFace3D')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')
+
+The list of polygonal faces to organize inside the spatial hierarchy\.
+
+<a name='DiGi.Geometry.Spatial.Classes.BVHNode_TPolygonalFace3D_.BVHNode(System.Text.Json.Nodes.JsonObject)'></a>
+
+## BVHNode\(JsonObject\) Constructor
+
+Initializes a new instance of the [BVHNode&lt;TPolygonalFace3D&gt;](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.BVHNode_TPolygonalFace3D_ 'DiGi\.Geometry\.Spatial\.Classes\.BVHNode\<TPolygonalFace3D\>') class using the specified [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')\.
+
+```csharp
+protected BVHNode(System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.Geometry.Spatial.Classes.BVHNode_TPolygonalFace3D_.BVHNode(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The JSON object containing the data to initialize the node\.
+### Properties
+
+<a name='DiGi.Geometry.Spatial.Classes.BVHNode_TPolygonalFace3D_.Box'></a>
+
+## BVHNode\<TPolygonalFace3D\>\.Box Property
+
+Gets the bounding box that encompasses all geometry in this node and its children\.
+
+```csharp
+public DiGi.Geometry.Spatial.Classes.BoundingBox3D? Box { get; }
+```
+
+#### Property Value
+[BoundingBox3D](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.BoundingBox3D 'DiGi\.Geometry\.Spatial\.Classes\.BoundingBox3D')
+
+<a name='DiGi.Geometry.Spatial.Classes.BVHNode_TPolygonalFace3D_.Faces'></a>
+
+## BVHNode\<TPolygonalFace3D\>\.Faces Property
+
+Gets the list of polygonal faces stored directly in this leaf node \(null or empty if this is an internal node\)\.
+
+```csharp
+public System.Collections.Generic.List<TPolygonalFace3D>? Faces { get; }
+```
+
+#### Property Value
+[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[TPolygonalFace3D](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.BVHNode_TPolygonalFace3D_.TPolygonalFace3D 'DiGi\.Geometry\.Spatial\.Classes\.BVHNode\<TPolygonalFace3D\>\.TPolygonalFace3D')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')
+
+<a name='DiGi.Geometry.Spatial.Classes.BVHNode_TPolygonalFace3D_.Left'></a>
+
+## BVHNode\<TPolygonalFace3D\>\.Left Property
+
+Gets the left child node in the spatial hierarchy\.
+
+```csharp
+public DiGi.Geometry.Spatial.Classes.BVHNode<TPolygonalFace3D>? Left { get; }
+```
+
+#### Property Value
+[DiGi\.Geometry\.Spatial\.Classes\.BVHNode&lt;](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.BVHNode_TPolygonalFace3D_ 'DiGi\.Geometry\.Spatial\.Classes\.BVHNode\<TPolygonalFace3D\>')[TPolygonalFace3D](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.BVHNode_TPolygonalFace3D_.TPolygonalFace3D 'DiGi\.Geometry\.Spatial\.Classes\.BVHNode\<TPolygonalFace3D\>\.TPolygonalFace3D')[&gt;](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.BVHNode_TPolygonalFace3D_ 'DiGi\.Geometry\.Spatial\.Classes\.BVHNode\<TPolygonalFace3D\>')
+
+<a name='DiGi.Geometry.Spatial.Classes.BVHNode_TPolygonalFace3D_.Right'></a>
+
+## BVHNode\<TPolygonalFace3D\>\.Right Property
+
+Gets the right child node in the spatial hierarchy\.
+
+```csharp
+public DiGi.Geometry.Spatial.Classes.BVHNode<TPolygonalFace3D>? Right { get; }
+```
+
+#### Property Value
+[DiGi\.Geometry\.Spatial\.Classes\.BVHNode&lt;](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.BVHNode_TPolygonalFace3D_ 'DiGi\.Geometry\.Spatial\.Classes\.BVHNode\<TPolygonalFace3D\>')[TPolygonalFace3D](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.BVHNode_TPolygonalFace3D_.TPolygonalFace3D 'DiGi\.Geometry\.Spatial\.Classes\.BVHNode\<TPolygonalFace3D\>\.TPolygonalFace3D')[&gt;](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.BVHNode_TPolygonalFace3D_ 'DiGi\.Geometry\.Spatial\.Classes\.BVHNode\<TPolygonalFace3D\>')
+### Methods
+
+<a name='DiGi.Geometry.Spatial.Classes.BVHNode_TPolygonalFace3D_.CreateNode(System.Collections.Generic.List_TPolygonalFace3D_)'></a>
+
+## BVHNode\<TPolygonalFace3D\>\.CreateNode\(List\<TPolygonalFace3D\>\) Method
+
+Creates a child node of the concrete hierarchy type\.
+
+```csharp
+protected abstract DiGi.Geometry.Spatial.Classes.BVHNode<TPolygonalFace3D>? CreateNode(System.Collections.Generic.List<TPolygonalFace3D> polygonalFace3Ds);
+```
+#### Parameters
+
+<a name='DiGi.Geometry.Spatial.Classes.BVHNode_TPolygonalFace3D_.CreateNode(System.Collections.Generic.List_TPolygonalFace3D_).polygonalFace3Ds'></a>
+
+`polygonalFace3Ds` [System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[TPolygonalFace3D](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.BVHNode_TPolygonalFace3D_.TPolygonalFace3D 'DiGi\.Geometry\.Spatial\.Classes\.BVHNode\<TPolygonalFace3D\>\.TPolygonalFace3D')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')
+
+The list of polygonal faces to assign to the child node\.
+
+#### Returns
+[DiGi\.Geometry\.Spatial\.Classes\.BVHNode&lt;](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.BVHNode_TPolygonalFace3D_ 'DiGi\.Geometry\.Spatial\.Classes\.BVHNode\<TPolygonalFace3D\>')[TPolygonalFace3D](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.BVHNode_TPolygonalFace3D_.TPolygonalFace3D 'DiGi\.Geometry\.Spatial\.Classes\.BVHNode\<TPolygonalFace3D\>\.TPolygonalFace3D')[&gt;](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.BVHNode_TPolygonalFace3D_ 'DiGi\.Geometry\.Spatial\.Classes\.BVHNode\<TPolygonalFace3D\>')  
+A concrete child instance of [BVHNode&lt;TPolygonalFace3D&gt;](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.BVHNode_TPolygonalFace3D_ 'DiGi\.Geometry\.Spatial\.Classes\.BVHNode\<TPolygonalFace3D\>')\.
+
+<a name='DiGi.Geometry.Spatial.Classes.BVHNodePointRelationSolver'></a>
+
+## BVHNodePointRelationSolver Class
+
+Classifies points against a closed polyhedron boundary as [Inside](DiGi.Geometry.Core.Enums.md#DiGi.Geometry.Core.Enums.PointRelation.Inside 'DiGi\.Geometry\.Core\.Enums\.PointRelation\.Inside'),
+[On](DiGi.Geometry.Core.Enums.md#DiGi.Geometry.Core.Enums.PointRelation.On 'DiGi\.Geometry\.Core\.Enums\.PointRelation\.On') or [Outside](DiGi.Geometry.Core.Enums.md#DiGi.Geometry.Core.Enums.PointRelation.Outside 'DiGi\.Geometry\.Core\.Enums\.PointRelation\.Outside') using a prebuilt
+Bounding Volume Hierarchy \(BVH\) for accelerated parity ray\-casting queries\.
+
+The solver is built once per polyhedron and reused for many point queries during constructive solid
+geometry (CSG) boolean operations: set [Input](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.BVHNodePointRelationSolver.Input 'DiGi\.Geometry\.Spatial\.Classes\.BVHNodePointRelationSolver\.Input') to the query point, call [Solve\(\)](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.BVHNodePointRelationSolver.Solve() 'DiGi\.Geometry\.Spatial\.Classes\.BVHNodePointRelationSolver\.Solve\(\)'),
+then read [Output](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.BVHNodePointRelationSolver.Output 'DiGi\.Geometry\.Spatial\.Classes\.BVHNodePointRelationSolver\.Output'). This avoids the repeated face extraction, face cloning and bounding box
+recomputation that the general purpose [Inside\(Point3D, double\)](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_.Inside(DiGi.Geometry.Spatial.Classes.Point3D,double) 'DiGi\.Geometry\.Spatial\.Classes\.Polyhedron\<TPolygonalFace3D\>\.Inside\(DiGi\.Geometry\.Spatial\.Classes\.Point3D, double\)') and
+[On\(Point3D, double\)](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_.On(DiGi.Geometry.Spatial.Classes.Point3D,double) 'DiGi\.Geometry\.Spatial\.Classes\.Polyhedron\<TPolygonalFace3D\>\.On\(DiGi\.Geometry\.Spatial\.Classes\.Point3D, double\)') methods incur on every call.
+
+Not thread-safe: instances keep an internal scratch buffer and are intended for single-threaded use
+within one boolean operation.
+
+```csharp
+internal class BVHNodePointRelationSolver : DiGi.Core.Interfaces.IOneToOneSolver<DiGi.Geometry.Spatial.Classes.Point3D, DiGi.Geometry.Core.Enums.PointRelation>, DiGi.Core.Interfaces.ISolver, DiGi.Core.Interfaces.IEvaluator
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → BVHNodePointRelationSolver
+
+Implements [DiGi\.Core\.Interfaces\.IOneToOneSolver&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.ionetoonesolver-2 'DiGi\.Core\.Interfaces\.IOneToOneSolver\`2')[Point3D](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.Point3D 'DiGi\.Geometry\.Spatial\.Classes\.Point3D')[,](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.ionetoonesolver-2 'DiGi\.Core\.Interfaces\.IOneToOneSolver\`2')[PointRelation](DiGi.Geometry.Core.Enums.md#DiGi.Geometry.Core.Enums.PointRelation 'DiGi\.Geometry\.Core\.Enums\.PointRelation')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.ionetoonesolver-2 'DiGi\.Core\.Interfaces\.IOneToOneSolver\`2'), [DiGi\.Core\.Interfaces\.ISolver](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.isolver 'DiGi\.Core\.Interfaces\.ISolver'), [DiGi\.Core\.Interfaces\.IEvaluator](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.ievaluator 'DiGi\.Core\.Interfaces\.IEvaluator')
+### Constructors
+
+<a name='DiGi.Geometry.Spatial.Classes.BVHNodePointRelationSolver.BVHNodePointRelationSolver(DiGi.Geometry.Spatial.Classes.BVHNode_DiGi.Geometry.Spatial.Interfaces.IPolygonalFace3D_,double)'></a>
+
+## BVHNodePointRelationSolver\(BVHNode\<IPolygonalFace3D\>, double\) Constructor
+
+Initializes a new instance of the [BVHNodePointRelationSolver](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.BVHNodePointRelationSolver 'DiGi\.Geometry\.Spatial\.Classes\.BVHNodePointRelationSolver') class\.
+
+```csharp
+internal BVHNodePointRelationSolver(DiGi.Geometry.Spatial.Classes.BVHNode<DiGi.Geometry.Spatial.Interfaces.IPolygonalFace3D> bVHNode, double tolerance);
+```
+#### Parameters
+
+<a name='DiGi.Geometry.Spatial.Classes.BVHNodePointRelationSolver.BVHNodePointRelationSolver(DiGi.Geometry.Spatial.Classes.BVHNode_DiGi.Geometry.Spatial.Interfaces.IPolygonalFace3D_,double).bVHNode'></a>
+
+`bVHNode` [DiGi\.Geometry\.Spatial\.Classes\.BVHNode&lt;](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.BVHNode_TPolygonalFace3D_ 'DiGi\.Geometry\.Spatial\.Classes\.BVHNode\<TPolygonalFace3D\>')[DiGi\.Geometry\.Spatial\.Interfaces\.IPolygonalFace3D](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.spatial.interfaces.ipolygonalface3d 'DiGi\.Geometry\.Spatial\.Interfaces\.IPolygonalFace3D')[&gt;](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.BVHNode_TPolygonalFace3D_ 'DiGi\.Geometry\.Spatial\.Classes\.BVHNode\<TPolygonalFace3D\>')
+
+The prebuilt Bounding Volume Hierarchy \(BVH\) of the polyhedron faces\. Its root box defines the query bounds\.
+
+<a name='DiGi.Geometry.Spatial.Classes.BVHNodePointRelationSolver.BVHNodePointRelationSolver(DiGi.Geometry.Spatial.Classes.BVHNode_DiGi.Geometry.Spatial.Interfaces.IPolygonalFace3D_,double).tolerance'></a>
+
+`tolerance` [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')
+
+The distance tolerance used for On\-boundary classification and crossing tests\.
+### Properties
+
+<a name='DiGi.Geometry.Spatial.Classes.BVHNodePointRelationSolver.Input'></a>
+
+## BVHNodePointRelationSolver\.Input Property
+
+Sets the query point to classify against the polyhedron boundary on the next [Solve\(\)](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.BVHNodePointRelationSolver.Solve() 'DiGi\.Geometry\.Spatial\.Classes\.BVHNodePointRelationSolver\.Solve\(\)') call\.
+
+```csharp
+public DiGi.Geometry.Spatial.Classes.Point3D? Input { set; }
+```
+
+Implements [Input](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.ionetoonesolver-2.input 'DiGi\.Core\.Interfaces\.IOneToOneSolver\`2\.Input')
+
+#### Property Value
+[Point3D](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.Point3D 'DiGi\.Geometry\.Spatial\.Classes\.Point3D')
+
+<a name='DiGi.Geometry.Spatial.Classes.BVHNodePointRelationSolver.Output'></a>
+
+## BVHNodePointRelationSolver\.Output Property
+
+Gets the spatial relation of the last solved point to the polyhedron boundary\.
+
+```csharp
+public DiGi.Geometry.Core.Enums.PointRelation Output { get; }
+```
+
+Implements [Output](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.ionetoonesolver-2.output 'DiGi\.Core\.Interfaces\.IOneToOneSolver\`2\.Output')
+
+#### Property Value
+[PointRelation](DiGi.Geometry.Core.Enums.md#DiGi.Geometry.Core.Enums.PointRelation 'DiGi\.Geometry\.Core\.Enums\.PointRelation')
+### Methods
+
+<a name='DiGi.Geometry.Spatial.Classes.BVHNodePointRelationSolver.Solve()'></a>
+
+## BVHNodePointRelationSolver\.Solve\(\) Method
+
+Classifies [Input](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.BVHNodePointRelationSolver.Input 'DiGi\.Geometry\.Spatial\.Classes\.BVHNodePointRelationSolver\.Input') against the polyhedron boundary and stores the result in [Output](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.BVHNodePointRelationSolver.Output 'DiGi\.Geometry\.Spatial\.Classes\.BVHNodePointRelationSolver\.Output')\.
+
+```csharp
+public bool Solve();
+```
+
+Implements [Solve\(\)](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.isolver.solve 'DiGi\.Core\.Interfaces\.ISolver\.Solve')
+
+#### Returns
+[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')  
+True if the point was classified; false if [Input](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.BVHNodePointRelationSolver.Input 'DiGi\.Geometry\.Spatial\.Classes\.BVHNodePointRelationSolver\.Input') is null or the solver has no bounding box\.
+
 <a name='DiGi.Geometry.Spatial.Classes.Coordinate3D'></a>
 
 ## Coordinate3D Class
@@ -1116,6 +1670,132 @@ Implements [Move\(Vector3D\)](https://learn.microsoft.com/en-us/dotnet/api/digi.
 #### Returns
 [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')  
 A bool indicating whether the move operation was successful\.
+
+<a name='DiGi.Geometry.Spatial.Classes.DifferenceResult3D'></a>
+
+## DifferenceResult3D Class
+
+Represents the result of a 3D difference operation\.
+
+```csharp
+public class DifferenceResult3D : DiGi.Geometry.Spatial.Classes.BooleanOperationResult3D, DiGi.Geometry.Spatial.Interfaces.IDifferenceResult3D, DiGi.Geometry.Spatial.Interfaces.IBooleanOperationResult3D, DiGi.Core.Interfaces.ISerializableResult, DiGi.Core.Interfaces.IResult, DiGi.Core.Interfaces.IObject, DiGi.Core.Interfaces.ISerializableObject, DiGi.Core.Interfaces.ICloneableObject<DiGi.Core.Interfaces.ISerializableObject>, DiGi.Core.Interfaces.ICloneableObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → [BooleanOperationResult3D](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.BooleanOperationResult3D 'DiGi\.Geometry\.Spatial\.Classes\.BooleanOperationResult3D') → DifferenceResult3D
+
+Implements [IDifferenceResult3D](DiGi.Geometry.Spatial.Interfaces.md#DiGi.Geometry.Spatial.Interfaces.IDifferenceResult3D 'DiGi\.Geometry\.Spatial\.Interfaces\.IDifferenceResult3D'), [IBooleanOperationResult3D](DiGi.Geometry.Spatial.Interfaces.md#DiGi.Geometry.Spatial.Interfaces.IBooleanOperationResult3D 'DiGi\.Geometry\.Spatial\.Interfaces\.IBooleanOperationResult3D'), [DiGi\.Core\.Interfaces\.ISerializableResult](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableresult 'DiGi\.Core\.Interfaces\.ISerializableResult'), [DiGi\.Core\.Interfaces\.IResult](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iresult 'DiGi\.Core\.Interfaces\.IResult'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject')
+### Constructors
+
+<a name='DiGi.Geometry.Spatial.Classes.DifferenceResult3D.DifferenceResult3D()'></a>
+
+## DifferenceResult3D\(\) Constructor
+
+Initializes a new instance of the [DifferenceResult3D](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.DifferenceResult3D 'DiGi\.Geometry\.Spatial\.Classes\.DifferenceResult3D') class\.
+
+```csharp
+public DifferenceResult3D();
+```
+
+<a name='DiGi.Geometry.Spatial.Classes.DifferenceResult3D.DifferenceResult3D(DiGi.Geometry.Spatial.Classes.DifferenceResult3D)'></a>
+
+## DifferenceResult3D\(DifferenceResult3D\) Constructor
+
+Initializes a new instance of the [DifferenceResult3D](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.DifferenceResult3D 'DiGi\.Geometry\.Spatial\.Classes\.DifferenceResult3D') class using another [DifferenceResult3D](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.DifferenceResult3D 'DiGi\.Geometry\.Spatial\.Classes\.DifferenceResult3D') instance\.
+
+```csharp
+public DifferenceResult3D(DiGi.Geometry.Spatial.Classes.DifferenceResult3D? differenceResult3D);
+```
+#### Parameters
+
+<a name='DiGi.Geometry.Spatial.Classes.DifferenceResult3D.DifferenceResult3D(DiGi.Geometry.Spatial.Classes.DifferenceResult3D).differenceResult3D'></a>
+
+`differenceResult3D` [DifferenceResult3D](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.DifferenceResult3D 'DiGi\.Geometry\.Spatial\.Classes\.DifferenceResult3D')
+
+The [DifferenceResult3D](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.DifferenceResult3D 'DiGi\.Geometry\.Spatial\.Classes\.DifferenceResult3D') instance to copy from\.
+
+<a name='DiGi.Geometry.Spatial.Classes.DifferenceResult3D.DifferenceResult3D(DiGi.Geometry.Spatial.Interfaces.IGeometry3D)'></a>
+
+## DifferenceResult3D\(IGeometry3D\) Constructor
+
+Initializes a new instance of the [DifferenceResult3D](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.DifferenceResult3D 'DiGi\.Geometry\.Spatial\.Classes\.DifferenceResult3D') class with the specified [DiGi\.Geometry\.Spatial\.Interfaces\.IGeometry3D](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.spatial.interfaces.igeometry3d 'DiGi\.Geometry\.Spatial\.Interfaces\.IGeometry3D')\.
+
+```csharp
+public DifferenceResult3D(DiGi.Geometry.Spatial.Interfaces.IGeometry3D? geometry3D);
+```
+#### Parameters
+
+<a name='DiGi.Geometry.Spatial.Classes.DifferenceResult3D.DifferenceResult3D(DiGi.Geometry.Spatial.Interfaces.IGeometry3D).geometry3D'></a>
+
+`geometry3D` [DiGi\.Geometry\.Spatial\.Interfaces\.IGeometry3D](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.spatial.interfaces.igeometry3d 'DiGi\.Geometry\.Spatial\.Interfaces\.IGeometry3D')
+
+The [DiGi\.Geometry\.Spatial\.Interfaces\.IGeometry3D](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.spatial.interfaces.igeometry3d 'DiGi\.Geometry\.Spatial\.Interfaces\.IGeometry3D') to initialize the result with\. This value can be null\.
+
+<a name='DiGi.Geometry.Spatial.Classes.DifferenceResult3D.DifferenceResult3D(System.Collections.Generic.IEnumerable_DiGi.Geometry.Spatial.Interfaces.IGeometry3D_)'></a>
+
+## DifferenceResult3D\(IEnumerable\<IGeometry3D\>\) Constructor
+
+Initializes a new instance of the [DifferenceResult3D](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.DifferenceResult3D 'DiGi\.Geometry\.Spatial\.Classes\.DifferenceResult3D') class\.
+
+```csharp
+public DifferenceResult3D(System.Collections.Generic.IEnumerable<DiGi.Geometry.Spatial.Interfaces.IGeometry3D>? geometry3Ds);
+```
+#### Parameters
+
+<a name='DiGi.Geometry.Spatial.Classes.DifferenceResult3D.DifferenceResult3D(System.Collections.Generic.IEnumerable_DiGi.Geometry.Spatial.Interfaces.IGeometry3D_).geometry3Ds'></a>
+
+`geometry3Ds` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[DiGi\.Geometry\.Spatial\.Interfaces\.IGeometry3D](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.spatial.interfaces.igeometry3d 'DiGi\.Geometry\.Spatial\.Interfaces\.IGeometry3D')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+An optional collection of [DiGi\.Geometry\.Spatial\.Interfaces\.IGeometry3D](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.spatial.interfaces.igeometry3d 'DiGi\.Geometry\.Spatial\.Interfaces\.IGeometry3D') objects to be cloned and stored in the result\.
+
+<a name='DiGi.Geometry.Spatial.Classes.DifferenceResult3D.DifferenceResult3D(System.Text.Json.Nodes.JsonObject)'></a>
+
+## DifferenceResult3D\(JsonObject\) Constructor
+
+Initializes a new instance of the [DifferenceResult3D](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.DifferenceResult3D 'DiGi\.Geometry\.Spatial\.Classes\.DifferenceResult3D') class using the specified [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')\.
+
+```csharp
+public DifferenceResult3D(System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.Geometry.Spatial.Classes.DifferenceResult3D.DifferenceResult3D(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject') used to initialize the instance\.
+### Properties
+
+<a name='DiGi.Geometry.Spatial.Classes.DifferenceResult3D.BooleanOpertaionType'></a>
+
+## DifferenceResult3D\.BooleanOpertaionType Property
+
+Gets the type of the boolean operation, which is [Difference](DiGi.Geometry.Core.Enums.md#DiGi.Geometry.Core.Enums.BooleanOpertaionType.Difference 'DiGi\.Geometry\.Core\.Enums\.BooleanOpertaionType\.Difference')\.
+
+```csharp
+public override DiGi.Geometry.Core.Enums.BooleanOpertaionType BooleanOpertaionType { get; }
+```
+
+Implements [BooleanOpertaionType](DiGi.Geometry.Spatial.Interfaces.md#DiGi.Geometry.Spatial.Interfaces.IBooleanOperationResult3D.BooleanOpertaionType 'DiGi\.Geometry\.Spatial\.Interfaces\.IBooleanOperationResult3D\.BooleanOpertaionType')
+
+#### Property Value
+[BooleanOpertaionType](DiGi.Geometry.Core.Enums.md#DiGi.Geometry.Core.Enums.BooleanOpertaionType 'DiGi\.Geometry\.Core\.Enums\.BooleanOpertaionType')
+### Methods
+
+<a name='DiGi.Geometry.Spatial.Classes.DifferenceResult3D.Clone()'></a>
+
+## DifferenceResult3D\.Clone\(\) Method
+
+Creates a copy of the current [DifferenceResult3D](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.DifferenceResult3D 'DiGi\.Geometry\.Spatial\.Classes\.DifferenceResult3D') instance\.
+
+```csharp
+public override DiGi.Core.Interfaces.ISerializableObject? Clone();
+```
+
+Implements [Clone\(\)](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1.clone 'DiGi\.Core\.Interfaces\.ICloneableObject\`1\.Clone')
+
+#### Returns
+[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')  
+A new [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject') instance that is a clone of the current object\.
 
 <a name='DiGi.Geometry.Spatial.Classes.Ellipse3D'></a>
 
@@ -2081,12 +2761,12 @@ A [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 
 Represents the result of a 3D intersection operation\.
 
 ```csharp
-public class IntersectionResult3D : DiGi.Core.Classes.SerializableObject, DiGi.Geometry.Spatial.Interfaces.IIntersectionResult3D, DiGi.Geometry.Core.Interfaces.IIntersectionResult, DiGi.Core.Interfaces.ISerializableResult, DiGi.Core.Interfaces.IResult, DiGi.Core.Interfaces.IObject, DiGi.Core.Interfaces.ISerializableObject, DiGi.Core.Interfaces.ICloneableObject<DiGi.Core.Interfaces.ISerializableObject>, DiGi.Core.Interfaces.ICloneableObject
+public class IntersectionResult3D : DiGi.Geometry.Spatial.Classes.BooleanOperationResult3D, DiGi.Geometry.Spatial.Interfaces.IIntersectionResult3D, DiGi.Geometry.Core.Interfaces.IIntersectionResult, DiGi.Geometry.Core.Interfaces.IBooleanOperationResult, DiGi.Core.Interfaces.ISerializableResult, DiGi.Core.Interfaces.IResult, DiGi.Core.Interfaces.IObject, DiGi.Core.Interfaces.ISerializableObject, DiGi.Core.Interfaces.ICloneableObject<DiGi.Core.Interfaces.ISerializableObject>, DiGi.Core.Interfaces.ICloneableObject
 ```
 
-Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → IntersectionResult3D
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → [BooleanOperationResult3D](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.BooleanOperationResult3D 'DiGi\.Geometry\.Spatial\.Classes\.BooleanOperationResult3D') → IntersectionResult3D
 
-Implements [DiGi\.Geometry\.Spatial\.Interfaces\.IIntersectionResult3D](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.spatial.interfaces.iintersectionresult3d 'DiGi\.Geometry\.Spatial\.Interfaces\.IIntersectionResult3D'), [DiGi\.Geometry\.Core\.Interfaces\.IIntersectionResult](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.core.interfaces.iintersectionresult 'DiGi\.Geometry\.Core\.Interfaces\.IIntersectionResult'), [DiGi\.Core\.Interfaces\.ISerializableResult](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableresult 'DiGi\.Core\.Interfaces\.ISerializableResult'), [DiGi\.Core\.Interfaces\.IResult](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iresult 'DiGi\.Core\.Interfaces\.IResult'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject')
+Implements [DiGi\.Geometry\.Spatial\.Interfaces\.IIntersectionResult3D](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.spatial.interfaces.iintersectionresult3d 'DiGi\.Geometry\.Spatial\.Interfaces\.IIntersectionResult3D'), [DiGi\.Geometry\.Core\.Interfaces\.IIntersectionResult](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.core.interfaces.iintersectionresult 'DiGi\.Geometry\.Core\.Interfaces\.IIntersectionResult'), [IBooleanOperationResult](DiGi.Geometry.Core.Interfaces.md#DiGi.Geometry.Core.Interfaces.IBooleanOperationResult 'DiGi\.Geometry\.Core\.Interfaces\.IBooleanOperationResult'), [DiGi\.Core\.Interfaces\.ISerializableResult](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableresult 'DiGi\.Core\.Interfaces\.ISerializableResult'), [DiGi\.Core\.Interfaces\.IResult](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iresult 'DiGi\.Core\.Interfaces\.IResult'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject')
 ### Constructors
 
 <a name='DiGi.Geometry.Spatial.Classes.IntersectionResult3D.IntersectionResult3D()'></a>
@@ -2168,53 +2848,20 @@ public IntersectionResult3D(System.Text.Json.Nodes.JsonObject? jsonObject);
 The [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject') used to initialize the instance\.
 ### Properties
 
-<a name='DiGi.Geometry.Spatial.Classes.IntersectionResult3D.Count'></a>
+<a name='DiGi.Geometry.Spatial.Classes.IntersectionResult3D.BooleanOpertaionType'></a>
 
-## IntersectionResult3D\.Count Property
+## IntersectionResult3D\.BooleanOpertaionType Property
 
-Gets the total number of [DiGi\.Geometry\.Spatial\.Interfaces\.IGeometry3D](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.spatial.interfaces.igeometry3d 'DiGi\.Geometry\.Spatial\.Interfaces\.IGeometry3D') elements contained in the collection\.
-
-```csharp
-public int Count { get; }
-```
-
-#### Property Value
-[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
-
-<a name='DiGi.Geometry.Spatial.Classes.IntersectionResult3D.Intersect'></a>
-
-## IntersectionResult3D\.Intersect Property
-
-Gets a value of type bool indicating whether there are any 3D geometries present\.
+Gets the type of the boolean operation, which is [Intersection](DiGi.Geometry.Core.Enums.md#DiGi.Geometry.Core.Enums.BooleanOpertaionType.Intersection 'DiGi\.Geometry\.Core\.Enums\.BooleanOpertaionType\.Intersection')\.
 
 ```csharp
-public bool Intersect { get; }
+public override DiGi.Geometry.Core.Enums.BooleanOpertaionType BooleanOpertaionType { get; }
 ```
 
-Implements [Intersect](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.core.interfaces.iintersectionresult.intersect 'DiGi\.Geometry\.Core\.Interfaces\.IIntersectionResult\.Intersect')
+Implements [BooleanOpertaionType](DiGi.Geometry.Spatial.Interfaces.md#DiGi.Geometry.Spatial.Interfaces.IBooleanOperationResult3D.BooleanOpertaionType 'DiGi\.Geometry\.Spatial\.Interfaces\.IBooleanOperationResult3D\.BooleanOpertaionType')
 
 #### Property Value
-[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
-
-<a name='DiGi.Geometry.Spatial.Classes.IntersectionResult3D.this[int]'></a>
-
-## IntersectionResult3D\.this\[int\] Property
-
-Gets the 3D geometry at the specified index\. The returned geometry is a clone of the original object to ensure encapsulation\.
-
-```csharp
-public DiGi.Geometry.Spatial.Interfaces.IGeometry3D? this[int index] { get; }
-```
-#### Parameters
-
-<a name='DiGi.Geometry.Spatial.Classes.IntersectionResult3D.this[int].index'></a>
-
-`index` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
-
-The zero\-based index of the geometry to retrieve\.
-
-#### Property Value
-[DiGi\.Geometry\.Spatial\.Interfaces\.IGeometry3D](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.spatial.interfaces.igeometry3d 'DiGi\.Geometry\.Spatial\.Interfaces\.IGeometry3D')
+[BooleanOpertaionType](DiGi.Geometry.Core.Enums.md#DiGi.Geometry.Core.Enums.BooleanOpertaionType 'DiGi\.Geometry\.Core\.Enums\.BooleanOpertaionType')
 ### Methods
 
 <a name='DiGi.Geometry.Spatial.Classes.IntersectionResult3D.Clone()'></a>
@@ -2232,52 +2879,6 @@ Implements [Clone\(\)](https://learn.microsoft.com/en-us/dotnet/api/digi.core.in
 #### Returns
 [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')  
 A new [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject') instance that is a clone of the current object\.
-
-<a name='DiGi.Geometry.Spatial.Classes.IntersectionResult3D.Contains_T_()'></a>
-
-## IntersectionResult3D\.Contains\<T\>\(\) Method
-
-Determines whether the collection contains any object of the specified type [T](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.IntersectionResult3D.Contains_T_().T 'DiGi\.Geometry\.Spatial\.Classes\.IntersectionResult3D\.Contains\<T\>\(\)\.T')\.
-
-```csharp
-public bool Contains<T>()
-    where T : DiGi.Geometry.Spatial.Interfaces.IGeometry3D;
-```
-#### Type parameters
-
-<a name='DiGi.Geometry.Spatial.Classes.IntersectionResult3D.Contains_T_().T'></a>
-
-`T`
-
-The type of geometry to search for, which must implement the [DiGi\.Geometry\.Spatial\.Interfaces\.IGeometry3D](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.spatial.interfaces.igeometry3d 'DiGi\.Geometry\.Spatial\.Interfaces\.IGeometry3D') interface\.
-
-#### Returns
-[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')  
-A [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean') value indicating whether an object of type [T](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.IntersectionResult3D.Contains_T_().T 'DiGi\.Geometry\.Spatial\.Classes\.IntersectionResult3D\.Contains\<T\>\(\)\.T') is present in the collection\.
-
-<a name='DiGi.Geometry.Spatial.Classes.IntersectionResult3D.GetGeometry3Ds_T_()'></a>
-
-## IntersectionResult3D\.GetGeometry3Ds\<T\>\(\) Method
-
-Retrieves a list of 3D geometries of the specified type [T](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.IntersectionResult3D.GetGeometry3Ds_T_().T 'DiGi\.Geometry\.Spatial\.Classes\.IntersectionResult3D\.GetGeometry3Ds\<T\>\(\)\.T')\. Each matching geometry is cloned before being added to the result list\.
-
-```csharp
-public System.Collections.Generic.List<T>? GetGeometry3Ds<T>()
-    where T : DiGi.Geometry.Spatial.Interfaces.IGeometry3D;
-```
-#### Type parameters
-
-<a name='DiGi.Geometry.Spatial.Classes.IntersectionResult3D.GetGeometry3Ds_T_().T'></a>
-
-`T`
-
-The type of geometry to retrieve, which must implement the [DiGi\.Geometry\.Spatial\.Interfaces\.IGeometry3D](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.spatial.interfaces.igeometry3d 'DiGi\.Geometry\.Spatial\.Interfaces\.IGeometry3D') interface\.
-
-Implements [GetGeometry3Ds&lt;T&gt;\(\)](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.spatial.interfaces.iintersectionresult3d.getgeometry3ds--1 'DiGi\.Geometry\.Spatial\.Interfaces\.IIntersectionResult3D\.GetGeometry3Ds\`\`1')
-
-#### Returns
-[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[T](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.IntersectionResult3D.GetGeometry3Ds_T_().T 'DiGi\.Geometry\.Spatial\.Classes\.IntersectionResult3D\.GetGeometry3Ds\<T\>\(\)\.T')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')  
-A [System\.Collections\.Generic\.List&lt;&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1') containing clones of the geometries of type [T](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.IntersectionResult3D.GetGeometry3Ds_T_().T 'DiGi\.Geometry\.Spatial\.Classes\.IntersectionResult3D\.GetGeometry3Ds\<T\>\(\)\.T'), or [null](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/null 'https://docs\.microsoft\.com/en\-us/dotnet/csharp/language\-reference/keywords/null') if the internal geometry collection is null\.
 
 <a name='DiGi.Geometry.Spatial.Classes.Line3D'></a>
 
@@ -2792,6 +3393,35 @@ An [System\.Collections\.Generic\.IEnumerable&lt;&gt;](https://learn.microsoft.c
 
 An [System\.Collections\.Generic\.IEnumerable&lt;&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1') of [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32') arrays representing the vertex indices for each face of the mesh\.
 
+<a name='DiGi.Geometry.Spatial.Classes.Mesh3D.Mesh3D(System.Collections.Generic.List_DiGi.Geometry.Spatial.Classes.Point3D_,System.Collections.Generic.List_int[]_,bool)'></a>
+
+## Mesh3D\(List\<Point3D\>, List\<int\[\]\>, bool\) Constructor
+
+Initializes a new instance of the [Mesh3D](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.Mesh3D 'DiGi\.Geometry\.Spatial\.Classes\.Mesh3D') class from prebuilt lists\.
+
+```csharp
+internal Mesh3D(System.Collections.Generic.List<DiGi.Geometry.Spatial.Classes.Point3D>? point3Ds, System.Collections.Generic.List<int[]>? indexes, bool clone);
+```
+#### Parameters
+
+<a name='DiGi.Geometry.Spatial.Classes.Mesh3D.Mesh3D(System.Collections.Generic.List_DiGi.Geometry.Spatial.Classes.Point3D_,System.Collections.Generic.List_int[]_,bool).point3Ds'></a>
+
+`point3Ds` [System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[Point3D](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.Point3D 'DiGi\.Geometry\.Spatial\.Classes\.Point3D')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')
+
+The [System\.Collections\.Generic\.List&lt;&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1') containing the vertices of the mesh\.
+
+<a name='DiGi.Geometry.Spatial.Classes.Mesh3D.Mesh3D(System.Collections.Generic.List_DiGi.Geometry.Spatial.Classes.Point3D_,System.Collections.Generic.List_int[]_,bool).indexes'></a>
+
+`indexes` [System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[\[\]](https://learn.microsoft.com/en-us/dotnet/api/system.array 'System\.Array')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')
+
+The [System\.Collections\.Generic\.List&lt;&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1') of `int[]` defining the triangle indices of the mesh\.
+
+<a name='DiGi.Geometry.Spatial.Classes.Mesh3D.Mesh3D(System.Collections.Generic.List_DiGi.Geometry.Spatial.Classes.Point3D_,System.Collections.Generic.List_int[]_,bool).clone'></a>
+
+`clone` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+When [true](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/bool 'https://docs\.microsoft\.com/en\-us/dotnet/csharp/language\-reference/builtin\-types/bool'), the inputs are defensively copied and validated; when [false](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/bool 'https://docs\.microsoft\.com/en\-us/dotnet/csharp/language\-reference/builtin\-types/bool'), the supplied lists are adopted directly without cloning\. Use [false](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/bool 'https://docs\.microsoft\.com/en\-us/dotnet/csharp/language\-reference/builtin\-types/bool') only when the caller owns freshly created, valid data that is not shared\.
+
 <a name='DiGi.Geometry.Spatial.Classes.Mesh3D.Mesh3D(System.Text.Json.Nodes.JsonObject)'></a>
 
 ## Mesh3D\(JsonObject\) Constructor
@@ -2825,6 +3455,22 @@ Implements [Clone\(\)](https://learn.microsoft.com/en-us/dotnet/api/digi.core.in
 #### Returns
 [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')  
 A new [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject') instance that is a clone of the current object, or [null](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/null 'https://docs\.microsoft\.com/en\-us/dotnet/csharp/language\-reference/keywords/null')\.
+
+<a name='DiGi.Geometry.Spatial.Classes.Mesh3D.GetArea()'></a>
+
+## Mesh3D\.GetArea\(\) Method
+
+Calculates the total surface area of the mesh as the sum of the areas of its triangles\.
+
+Uses scalar coordinate arithmetic only, without allocating intermediate vector objects.
+
+```csharp
+public double GetArea();
+```
+
+#### Returns
+[System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')  
+A [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double') representing the total surface area, or [System\.Double\.NaN](https://learn.microsoft.com/en-us/dotnet/api/system.double.nan 'System\.Double\.NaN') if the points or indexes are unavailable\.
 
 <a name='DiGi.Geometry.Spatial.Classes.Mesh3D.GetAuxiliarySegments()'></a>
 
@@ -2925,6 +3571,22 @@ public System.Collections.Generic.List<DiGi.Geometry.Spatial.Classes.Triangle3D>
 #### Returns
 [System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[Triangle3D](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.Triangle3D 'DiGi\.Geometry\.Spatial\.Classes\.Triangle3D')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')  
 A [System\.Collections\.Generic\.List&lt;&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1') containing the triangles if the data is valid; otherwise, null\.
+
+<a name='DiGi.Geometry.Spatial.Classes.Mesh3D.GetVolume()'></a>
+
+## Mesh3D\.GetVolume\(\) Method
+
+Calculates the enclosed volume of the mesh using the divergence theorem \(sum of signed tetrahedron volumes relative to the origin\)\.
+
+The result is only meaningful for a closed mesh with consistently oriented triangles; use [IsClosed\(\)](DiGi.Geometry.Core.Classes.md#DiGi.Geometry.Core.Classes.Mesh_TPoint_.IsClosed() 'DiGi\.Geometry\.Core\.Classes\.Mesh\<TPoint\>\.IsClosed\(\)') to verify closedness first.
+
+```csharp
+public double GetVolume();
+```
+
+#### Returns
+[System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')  
+A [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double') representing the absolute enclosed volume, or [System\.Double\.NaN](https://learn.microsoft.com/en-us/dotnet/api/system.double.nan 'System\.Double\.NaN') if the points or indexes are unavailable\.
 
 <a name='DiGi.Geometry.Spatial.Classes.Mesh3D.Move(DiGi.Geometry.Spatial.Classes.Vector3D)'></a>
 
@@ -3056,6 +3718,35 @@ The [Plane](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.Plana
 
 The 2D geometry of type \<typeparam ref="T" /\> to be associated with this instance\.
 
+<a name='DiGi.Geometry.Spatial.Classes.Planar_T_.Planar(DiGi.Geometry.Spatial.Classes.Plane,T,bool)'></a>
+
+## Planar\(Plane, T, bool\) Constructor
+
+Initializes a new instance of the [Planar&lt;T&gt;](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.Planar_T_ 'DiGi\.Geometry\.Spatial\.Classes\.Planar\<T\>') class from a prebuilt plane and 2D geometry\.
+
+```csharp
+internal Planar(DiGi.Geometry.Spatial.Classes.Plane? plane, T? geometry2D, bool clone);
+```
+#### Parameters
+
+<a name='DiGi.Geometry.Spatial.Classes.Planar_T_.Planar(DiGi.Geometry.Spatial.Classes.Plane,T,bool).plane'></a>
+
+`plane` [Plane](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.Plane 'DiGi\.Geometry\.Spatial\.Classes\.Plane')
+
+The [Plane](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.Planar_T_.Plane 'DiGi\.Geometry\.Spatial\.Classes\.Planar\<T\>\.Plane') that defines the planar surface\.
+
+<a name='DiGi.Geometry.Spatial.Classes.Planar_T_.Planar(DiGi.Geometry.Spatial.Classes.Plane,T,bool).geometry2D'></a>
+
+`geometry2D` [T](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.Planar_T_.T 'DiGi\.Geometry\.Spatial\.Classes\.Planar\<T\>\.T')
+
+The 2D geometry of type [T](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.Planar_T_.T 'DiGi\.Geometry\.Spatial\.Classes\.Planar\<T\>\.T') to be associated with this instance\.
+
+<a name='DiGi.Geometry.Spatial.Classes.Planar_T_.Planar(DiGi.Geometry.Spatial.Classes.Plane,T,bool).clone'></a>
+
+`clone` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+When [true](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/bool 'https://docs\.microsoft\.com/en\-us/dotnet/csharp/language\-reference/builtin\-types/bool'), the inputs are defensively cloned; when [false](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/bool 'https://docs\.microsoft\.com/en\-us/dotnet/csharp/language\-reference/builtin\-types/bool'), the supplied instances are adopted directly without cloning\. Use [false](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/bool 'https://docs\.microsoft\.com/en\-us/dotnet/csharp/language\-reference/builtin\-types/bool') only when the caller owns freshly created instances that are not shared\.
+
 <a name='DiGi.Geometry.Spatial.Classes.Planar_T_.Planar(System.Text.Json.Nodes.JsonObject)'></a>
 
 ## Planar\(JsonObject\) Constructor
@@ -3165,12 +3856,12 @@ A boolean value indicating whether the movement was successful\.
 Represents the result of a planar intersection operation in 3D space\.
 
 ```csharp
-public class PlanarIntersectionResult : DiGi.Geometry.Spatial.Classes.PlanarResult, DiGi.Geometry.Spatial.Interfaces.IIntersectionResult3D, DiGi.Geometry.Core.Interfaces.IIntersectionResult, DiGi.Core.Interfaces.ISerializableResult, DiGi.Core.Interfaces.IResult, DiGi.Core.Interfaces.IObject, DiGi.Core.Interfaces.ISerializableObject, DiGi.Core.Interfaces.ICloneableObject<DiGi.Core.Interfaces.ISerializableObject>, DiGi.Core.Interfaces.ICloneableObject
+public class PlanarIntersectionResult : DiGi.Geometry.Spatial.Classes.PlanarResult, DiGi.Geometry.Spatial.Interfaces.IIntersectionResult3D, DiGi.Geometry.Core.Interfaces.IIntersectionResult, DiGi.Geometry.Core.Interfaces.IBooleanOperationResult, DiGi.Core.Interfaces.ISerializableResult, DiGi.Core.Interfaces.IResult, DiGi.Core.Interfaces.IObject, DiGi.Core.Interfaces.ISerializableObject, DiGi.Core.Interfaces.ICloneableObject<DiGi.Core.Interfaces.ISerializableObject>, DiGi.Core.Interfaces.ICloneableObject
 ```
 
 Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → [PlanarResult](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.PlanarResult 'DiGi\.Geometry\.Spatial\.Classes\.PlanarResult') → PlanarIntersectionResult
 
-Implements [DiGi\.Geometry\.Spatial\.Interfaces\.IIntersectionResult3D](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.spatial.interfaces.iintersectionresult3d 'DiGi\.Geometry\.Spatial\.Interfaces\.IIntersectionResult3D'), [DiGi\.Geometry\.Core\.Interfaces\.IIntersectionResult](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.core.interfaces.iintersectionresult 'DiGi\.Geometry\.Core\.Interfaces\.IIntersectionResult'), [DiGi\.Core\.Interfaces\.ISerializableResult](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableresult 'DiGi\.Core\.Interfaces\.ISerializableResult'), [DiGi\.Core\.Interfaces\.IResult](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iresult 'DiGi\.Core\.Interfaces\.IResult'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject')
+Implements [DiGi\.Geometry\.Spatial\.Interfaces\.IIntersectionResult3D](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.spatial.interfaces.iintersectionresult3d 'DiGi\.Geometry\.Spatial\.Interfaces\.IIntersectionResult3D'), [DiGi\.Geometry\.Core\.Interfaces\.IIntersectionResult](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.core.interfaces.iintersectionresult 'DiGi\.Geometry\.Core\.Interfaces\.IIntersectionResult'), [IBooleanOperationResult](DiGi.Geometry.Core.Interfaces.md#DiGi.Geometry.Core.Interfaces.IBooleanOperationResult 'DiGi\.Geometry\.Core\.Interfaces\.IBooleanOperationResult'), [DiGi\.Core\.Interfaces\.ISerializableResult](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableresult 'DiGi\.Core\.Interfaces\.ISerializableResult'), [DiGi\.Core\.Interfaces\.IResult](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iresult 'DiGi\.Core\.Interfaces\.IResult'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject')
 ### Constructors
 
 <a name='DiGi.Geometry.Spatial.Classes.PlanarIntersectionResult.PlanarIntersectionResult()'></a>
@@ -3279,24 +3970,23 @@ public PlanarIntersectionResult(System.Text.Json.Nodes.JsonObject? jsonObject);
 `jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
 
 The [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject') used to initialize the current instance\.
-### Properties
+### Methods
 
-<a name='DiGi.Geometry.Spatial.Classes.PlanarIntersectionResult.Intersect'></a>
+<a name='DiGi.Geometry.Spatial.Classes.PlanarIntersectionResult.Any()'></a>
 
-## PlanarIntersectionResult\.Intersect Property
+## PlanarIntersectionResult\.Any\(\) Method
 
-Gets a value indicating whether an intersection exists\.
+Determines whether an intersection exists\.
 
 ```csharp
-public bool Intersect { get; }
+public bool Any();
 ```
 
-Implements [Intersect](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.core.interfaces.iintersectionresult.intersect 'DiGi\.Geometry\.Core\.Interfaces\.IIntersectionResult\.Intersect')
+Implements [Any\(\)](DiGi.Geometry.Core.Interfaces.md#DiGi.Geometry.Core.Interfaces.IBooleanOperationResult.Any() 'DiGi\.Geometry\.Core\.Interfaces\.IBooleanOperationResult\.Any\(\)')
 
-#### Property Value
+#### Returns
 [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')  
 A [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean') value that is true if the count of intersecting elements is greater than zero; otherwise, false\.
-### Methods
 
 <a name='DiGi.Geometry.Spatial.Classes.PlanarIntersectionResult.Clone()'></a>
 
@@ -4816,6 +5506,35 @@ The [Plane](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.Plane
 
 The [IPolygonalFace2D](DiGi.Geometry.Planar.Interfaces.md#DiGi.Geometry.Planar.Interfaces.IPolygonalFace2D 'DiGi\.Geometry\.Planar\.Interfaces\.IPolygonalFace2D') representation of the polygonal face in 2D space\.
 
+<a name='DiGi.Geometry.Spatial.Classes.PolygonalFace3D.PolygonalFace3D(DiGi.Geometry.Spatial.Classes.Plane,DiGi.Geometry.Planar.Interfaces.IPolygonalFace2D,bool)'></a>
+
+## PolygonalFace3D\(Plane, IPolygonalFace2D, bool\) Constructor
+
+Initializes a new instance of the [PolygonalFace3D](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.PolygonalFace3D 'DiGi\.Geometry\.Spatial\.Classes\.PolygonalFace3D') class from a prebuilt plane and 2D face\.
+
+```csharp
+internal PolygonalFace3D(DiGi.Geometry.Spatial.Classes.Plane? plane, DiGi.Geometry.Planar.Interfaces.IPolygonalFace2D? polygonalFace2D, bool clone);
+```
+#### Parameters
+
+<a name='DiGi.Geometry.Spatial.Classes.PolygonalFace3D.PolygonalFace3D(DiGi.Geometry.Spatial.Classes.Plane,DiGi.Geometry.Planar.Interfaces.IPolygonalFace2D,bool).plane'></a>
+
+`plane` [Plane](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.Plane 'DiGi\.Geometry\.Spatial\.Classes\.Plane')
+
+The [Plane](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.Plane 'DiGi\.Geometry\.Spatial\.Classes\.Plane') that defines the surface of the polygonal face\.
+
+<a name='DiGi.Geometry.Spatial.Classes.PolygonalFace3D.PolygonalFace3D(DiGi.Geometry.Spatial.Classes.Plane,DiGi.Geometry.Planar.Interfaces.IPolygonalFace2D,bool).polygonalFace2D'></a>
+
+`polygonalFace2D` [IPolygonalFace2D](DiGi.Geometry.Planar.Interfaces.md#DiGi.Geometry.Planar.Interfaces.IPolygonalFace2D 'DiGi\.Geometry\.Planar\.Interfaces\.IPolygonalFace2D')
+
+The [IPolygonalFace2D](DiGi.Geometry.Planar.Interfaces.md#DiGi.Geometry.Planar.Interfaces.IPolygonalFace2D 'DiGi\.Geometry\.Planar\.Interfaces\.IPolygonalFace2D') representation of the polygonal face in 2D space\.
+
+<a name='DiGi.Geometry.Spatial.Classes.PolygonalFace3D.PolygonalFace3D(DiGi.Geometry.Spatial.Classes.Plane,DiGi.Geometry.Planar.Interfaces.IPolygonalFace2D,bool).clone'></a>
+
+`clone` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+When [true](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/bool 'https://docs\.microsoft\.com/en\-us/dotnet/csharp/language\-reference/builtin\-types/bool'), the inputs are defensively cloned; when [false](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/bool 'https://docs\.microsoft\.com/en\-us/dotnet/csharp/language\-reference/builtin\-types/bool'), the supplied instances are adopted directly without cloning\. Use [false](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/bool 'https://docs\.microsoft\.com/en\-us/dotnet/csharp/language\-reference/builtin\-types/bool') only when the caller owns freshly created instances that are not shared\.
+
 <a name='DiGi.Geometry.Spatial.Classes.PolygonalFace3D.PolygonalFace3D(DiGi.Geometry.Spatial.Classes.PolygonalFace3D)'></a>
 
 ## PolygonalFace3D\(PolygonalFace3D\) Constructor
@@ -5488,6 +6207,29 @@ public Polyhedron(DiGi.Geometry.Spatial.Classes.Polyhedron? polyhedron);
 
 The [Polyhedron](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.Polyhedron 'DiGi\.Geometry\.Spatial\.Classes\.Polyhedron') object to copy from\.
 
+<a name='DiGi.Geometry.Spatial.Classes.Polyhedron.Polyhedron(System.Collections.Generic.List_DiGi.Geometry.Spatial.Interfaces.IPolygonalFace3D_,bool)'></a>
+
+## Polyhedron\(List\<IPolygonalFace3D\>, bool\) Constructor
+
+Initializes a new instance of the [Polyhedron](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.Polyhedron 'DiGi\.Geometry\.Spatial\.Classes\.Polyhedron') class from a prebuilt list of polygonal faces\.
+
+```csharp
+internal Polyhedron(System.Collections.Generic.List<DiGi.Geometry.Spatial.Interfaces.IPolygonalFace3D>? polygonalFaces, bool clone);
+```
+#### Parameters
+
+<a name='DiGi.Geometry.Spatial.Classes.Polyhedron.Polyhedron(System.Collections.Generic.List_DiGi.Geometry.Spatial.Interfaces.IPolygonalFace3D_,bool).polygonalFaces'></a>
+
+`polygonalFaces` [System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[DiGi\.Geometry\.Spatial\.Interfaces\.IPolygonalFace3D](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.spatial.interfaces.ipolygonalface3d 'DiGi\.Geometry\.Spatial\.Interfaces\.IPolygonalFace3D')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')
+
+The [System\.Collections\.Generic\.List&lt;&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1') containing the polygonal faces of the polyhedron\.
+
+<a name='DiGi.Geometry.Spatial.Classes.Polyhedron.Polyhedron(System.Collections.Generic.List_DiGi.Geometry.Spatial.Interfaces.IPolygonalFace3D_,bool).clone'></a>
+
+`clone` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+When [true](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/bool 'https://docs\.microsoft\.com/en\-us/dotnet/csharp/language\-reference/builtin\-types/bool'), the faces are defensively cloned; when [false](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/bool 'https://docs\.microsoft\.com/en\-us/dotnet/csharp/language\-reference/builtin\-types/bool'), the supplied list is adopted directly without cloning\. Use [false](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/bool 'https://docs\.microsoft\.com/en\-us/dotnet/csharp/language\-reference/builtin\-types/bool') only when the caller owns freshly created faces that are not shared\.
+
 <a name='DiGi.Geometry.Spatial.Classes.Polyhedron.Polyhedron(System.Text.Json.Nodes.JsonObject)'></a>
 
 ## Polyhedron\(JsonObject\) Constructor
@@ -5564,6 +6306,29 @@ public Polyhedron(DiGi.Geometry.Spatial.Classes.Polyhedron<TPolygonalFace3D>? po
 `polyhedron` [DiGi\.Geometry\.Spatial\.Classes\.Polyhedron&lt;](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_ 'DiGi\.Geometry\.Spatial\.Classes\.Polyhedron\<TPolygonalFace3D\>')[TPolygonalFace3D](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_.TPolygonalFace3D 'DiGi\.Geometry\.Spatial\.Classes\.Polyhedron\<TPolygonalFace3D\>\.TPolygonalFace3D')[&gt;](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_ 'DiGi\.Geometry\.Spatial\.Classes\.Polyhedron\<TPolygonalFace3D\>')
 
 The [Polyhedron&lt;TPolygonalFace3D&gt;](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_ 'DiGi\.Geometry\.Spatial\.Classes\.Polyhedron\<TPolygonalFace3D\>') instance to copy from\.
+
+<a name='DiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_.Polyhedron(System.Collections.Generic.List_TPolygonalFace3D_,bool)'></a>
+
+## Polyhedron\(List\<TPolygonalFace3D\>, bool\) Constructor
+
+Initializes a new instance of the [Polyhedron&lt;TPolygonalFace3D&gt;](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_ 'DiGi\.Geometry\.Spatial\.Classes\.Polyhedron\<TPolygonalFace3D\>') class from a prebuilt list of polygonal faces\.
+
+```csharp
+protected Polyhedron(System.Collections.Generic.List<TPolygonalFace3D>? polygonalFaces, bool clone);
+```
+#### Parameters
+
+<a name='DiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_.Polyhedron(System.Collections.Generic.List_TPolygonalFace3D_,bool).polygonalFaces'></a>
+
+`polygonalFaces` [System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[TPolygonalFace3D](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_.TPolygonalFace3D 'DiGi\.Geometry\.Spatial\.Classes\.Polyhedron\<TPolygonalFace3D\>\.TPolygonalFace3D')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')
+
+The [System\.Collections\.Generic\.List&lt;&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1') containing the polygonal faces of the polyhedron\.
+
+<a name='DiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_.Polyhedron(System.Collections.Generic.List_TPolygonalFace3D_,bool).clone'></a>
+
+`clone` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+When [true](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/bool 'https://docs\.microsoft\.com/en\-us/dotnet/csharp/language\-reference/builtin\-types/bool'), the faces are defensively cloned; when [false](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/bool 'https://docs\.microsoft\.com/en\-us/dotnet/csharp/language\-reference/builtin\-types/bool'), the supplied list is adopted directly without cloning\. Use [false](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/bool 'https://docs\.microsoft\.com/en\-us/dotnet/csharp/language\-reference/builtin\-types/bool') only when the caller owns freshly created faces that are not shared\.
 
 <a name='DiGi.Geometry.Spatial.Classes.Polyhedron_TPolygonalFace3D_.Polyhedron(System.Text.Json.Nodes.JsonObject)'></a>
 
@@ -10123,6 +10888,132 @@ Implements [Triangulate\(double\)](https://learn.microsoft.com/en-us/dotnet/api/
 #### Returns
 [System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[Triangle3D](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.Triangle3D 'DiGi\.Geometry\.Spatial\.Classes\.Triangle3D')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')  
 A [System\.Collections\.Generic\.List&lt;&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1') containing the generated triangles, or `null` if the object cannot be triangulated\.
+
+<a name='DiGi.Geometry.Spatial.Classes.UnionResult3D'></a>
+
+## UnionResult3D Class
+
+Represents the result of a 3D union operation\.
+
+```csharp
+public class UnionResult3D : DiGi.Geometry.Spatial.Classes.BooleanOperationResult3D, DiGi.Geometry.Spatial.Interfaces.IUnionResult3D, DiGi.Geometry.Spatial.Interfaces.IBooleanOperationResult3D, DiGi.Core.Interfaces.ISerializableResult, DiGi.Core.Interfaces.IResult, DiGi.Core.Interfaces.IObject, DiGi.Core.Interfaces.ISerializableObject, DiGi.Core.Interfaces.ICloneableObject<DiGi.Core.Interfaces.ISerializableObject>, DiGi.Core.Interfaces.ICloneableObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → [BooleanOperationResult3D](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.BooleanOperationResult3D 'DiGi\.Geometry\.Spatial\.Classes\.BooleanOperationResult3D') → UnionResult3D
+
+Implements [IUnionResult3D](DiGi.Geometry.Spatial.Interfaces.md#DiGi.Geometry.Spatial.Interfaces.IUnionResult3D 'DiGi\.Geometry\.Spatial\.Interfaces\.IUnionResult3D'), [IBooleanOperationResult3D](DiGi.Geometry.Spatial.Interfaces.md#DiGi.Geometry.Spatial.Interfaces.IBooleanOperationResult3D 'DiGi\.Geometry\.Spatial\.Interfaces\.IBooleanOperationResult3D'), [DiGi\.Core\.Interfaces\.ISerializableResult](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableresult 'DiGi\.Core\.Interfaces\.ISerializableResult'), [DiGi\.Core\.Interfaces\.IResult](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iresult 'DiGi\.Core\.Interfaces\.IResult'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject')
+### Constructors
+
+<a name='DiGi.Geometry.Spatial.Classes.UnionResult3D.UnionResult3D()'></a>
+
+## UnionResult3D\(\) Constructor
+
+Initializes a new instance of the [UnionResult3D](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.UnionResult3D 'DiGi\.Geometry\.Spatial\.Classes\.UnionResult3D') class\.
+
+```csharp
+public UnionResult3D();
+```
+
+<a name='DiGi.Geometry.Spatial.Classes.UnionResult3D.UnionResult3D(DiGi.Geometry.Spatial.Classes.UnionResult3D)'></a>
+
+## UnionResult3D\(UnionResult3D\) Constructor
+
+Initializes a new instance of the [UnionResult3D](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.UnionResult3D 'DiGi\.Geometry\.Spatial\.Classes\.UnionResult3D') class using another [UnionResult3D](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.UnionResult3D 'DiGi\.Geometry\.Spatial\.Classes\.UnionResult3D') instance\.
+
+```csharp
+public UnionResult3D(DiGi.Geometry.Spatial.Classes.UnionResult3D? unionResult3D);
+```
+#### Parameters
+
+<a name='DiGi.Geometry.Spatial.Classes.UnionResult3D.UnionResult3D(DiGi.Geometry.Spatial.Classes.UnionResult3D).unionResult3D'></a>
+
+`unionResult3D` [UnionResult3D](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.UnionResult3D 'DiGi\.Geometry\.Spatial\.Classes\.UnionResult3D')
+
+The [UnionResult3D](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.UnionResult3D 'DiGi\.Geometry\.Spatial\.Classes\.UnionResult3D') instance to copy from\.
+
+<a name='DiGi.Geometry.Spatial.Classes.UnionResult3D.UnionResult3D(DiGi.Geometry.Spatial.Interfaces.IGeometry3D)'></a>
+
+## UnionResult3D\(IGeometry3D\) Constructor
+
+Initializes a new instance of the [UnionResult3D](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.UnionResult3D 'DiGi\.Geometry\.Spatial\.Classes\.UnionResult3D') class with the specified [DiGi\.Geometry\.Spatial\.Interfaces\.IGeometry3D](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.spatial.interfaces.igeometry3d 'DiGi\.Geometry\.Spatial\.Interfaces\.IGeometry3D')\.
+
+```csharp
+public UnionResult3D(DiGi.Geometry.Spatial.Interfaces.IGeometry3D? geometry3D);
+```
+#### Parameters
+
+<a name='DiGi.Geometry.Spatial.Classes.UnionResult3D.UnionResult3D(DiGi.Geometry.Spatial.Interfaces.IGeometry3D).geometry3D'></a>
+
+`geometry3D` [DiGi\.Geometry\.Spatial\.Interfaces\.IGeometry3D](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.spatial.interfaces.igeometry3d 'DiGi\.Geometry\.Spatial\.Interfaces\.IGeometry3D')
+
+The [DiGi\.Geometry\.Spatial\.Interfaces\.IGeometry3D](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.spatial.interfaces.igeometry3d 'DiGi\.Geometry\.Spatial\.Interfaces\.IGeometry3D') to initialize the result with\. This value can be null\.
+
+<a name='DiGi.Geometry.Spatial.Classes.UnionResult3D.UnionResult3D(System.Collections.Generic.IEnumerable_DiGi.Geometry.Spatial.Interfaces.IGeometry3D_)'></a>
+
+## UnionResult3D\(IEnumerable\<IGeometry3D\>\) Constructor
+
+Initializes a new instance of the [UnionResult3D](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.UnionResult3D 'DiGi\.Geometry\.Spatial\.Classes\.UnionResult3D') class\.
+
+```csharp
+public UnionResult3D(System.Collections.Generic.IEnumerable<DiGi.Geometry.Spatial.Interfaces.IGeometry3D>? geometry3Ds);
+```
+#### Parameters
+
+<a name='DiGi.Geometry.Spatial.Classes.UnionResult3D.UnionResult3D(System.Collections.Generic.IEnumerable_DiGi.Geometry.Spatial.Interfaces.IGeometry3D_).geometry3Ds'></a>
+
+`geometry3Ds` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[DiGi\.Geometry\.Spatial\.Interfaces\.IGeometry3D](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.spatial.interfaces.igeometry3d 'DiGi\.Geometry\.Spatial\.Interfaces\.IGeometry3D')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+An optional collection of [DiGi\.Geometry\.Spatial\.Interfaces\.IGeometry3D](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.spatial.interfaces.igeometry3d 'DiGi\.Geometry\.Spatial\.Interfaces\.IGeometry3D') objects to be cloned and stored in the result\.
+
+<a name='DiGi.Geometry.Spatial.Classes.UnionResult3D.UnionResult3D(System.Text.Json.Nodes.JsonObject)'></a>
+
+## UnionResult3D\(JsonObject\) Constructor
+
+Initializes a new instance of the [UnionResult3D](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.UnionResult3D 'DiGi\.Geometry\.Spatial\.Classes\.UnionResult3D') class using the specified [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')\.
+
+```csharp
+public UnionResult3D(System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.Geometry.Spatial.Classes.UnionResult3D.UnionResult3D(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject') used to initialize the instance\.
+### Properties
+
+<a name='DiGi.Geometry.Spatial.Classes.UnionResult3D.BooleanOpertaionType'></a>
+
+## UnionResult3D\.BooleanOpertaionType Property
+
+Gets the type of the boolean operation, which is [Union](DiGi.Geometry.Core.Enums.md#DiGi.Geometry.Core.Enums.BooleanOpertaionType.Union 'DiGi\.Geometry\.Core\.Enums\.BooleanOpertaionType\.Union')\.
+
+```csharp
+public override DiGi.Geometry.Core.Enums.BooleanOpertaionType BooleanOpertaionType { get; }
+```
+
+Implements [BooleanOpertaionType](DiGi.Geometry.Spatial.Interfaces.md#DiGi.Geometry.Spatial.Interfaces.IBooleanOperationResult3D.BooleanOpertaionType 'DiGi\.Geometry\.Spatial\.Interfaces\.IBooleanOperationResult3D\.BooleanOpertaionType')
+
+#### Property Value
+[BooleanOpertaionType](DiGi.Geometry.Core.Enums.md#DiGi.Geometry.Core.Enums.BooleanOpertaionType 'DiGi\.Geometry\.Core\.Enums\.BooleanOpertaionType')
+### Methods
+
+<a name='DiGi.Geometry.Spatial.Classes.UnionResult3D.Clone()'></a>
+
+## UnionResult3D\.Clone\(\) Method
+
+Creates a copy of the current [UnionResult3D](DiGi.Geometry.Spatial.Classes.md#DiGi.Geometry.Spatial.Classes.UnionResult3D 'DiGi\.Geometry\.Spatial\.Classes\.UnionResult3D') instance\.
+
+```csharp
+public override DiGi.Core.Interfaces.ISerializableObject? Clone();
+```
+
+Implements [Clone\(\)](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1.clone 'DiGi\.Core\.Interfaces\.ICloneableObject\`1\.Clone')
+
+#### Returns
+[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')  
+A new [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject') instance that is a clone of the current object\.
 
 <a name='DiGi.Geometry.Spatial.Classes.Vector3D'></a>
 
