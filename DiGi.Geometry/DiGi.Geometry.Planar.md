@@ -1778,6 +1778,96 @@ An array of X and Y coordinates \(must have an even length\)\.
 [System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[Point2D](DiGi.Geometry.Planar.Classes.md#DiGi.Geometry.Planar.Classes.Point2D 'DiGi\.Geometry\.Planar\.Classes\.Point2D')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')  
 A list of Point2D objects, or null if the input is null or has an invalid length\.
 
+<a name='DiGi.Geometry.Planar.Create.Point2Ds(thisDiGi.Geometry.Planar.Classes.BoundingBox2D,DiGi.Geometry.Planar.Classes.Point2D,double,double,double)'></a>
+
+## Create\.Point2Ds\(this BoundingBox2D, Point2D, double, double, double\) Method
+
+Generates the nodes of a grid anchored at [origin](DiGi.Geometry.Planar.md#DiGi.Geometry.Planar.Create.Point2Ds(thisDiGi.Geometry.Planar.Classes.BoundingBox2D,DiGi.Geometry.Planar.Classes.Point2D,double,double,double).origin 'DiGi\.Geometry\.Planar\.Create\.Point2Ds\(this DiGi\.Geometry\.Planar\.Classes\.BoundingBox2D, DiGi\.Geometry\.Planar\.Classes\.Point2D, double, double, double\)\.origin') that fall within the specified bounding box\.
+
+Unlike [Point2Ds\(this BoundingBox2D, double, double, double\)](DiGi.Geometry.Planar.md#DiGi.Geometry.Planar.Create.Point2Ds(thisDiGi.Geometry.Planar.Classes.BoundingBox2D,double,double,double) 'DiGi\.Geometry\.Planar\.Create\.Point2Ds\(this DiGi\.Geometry\.Planar\.Classes\.BoundingBox2D, double, double, double\)'), which starts at the minimum corner of the box, this places every node at [origin](DiGi.Geometry.Planar.md#DiGi.Geometry.Planar.Create.Point2Ds(thisDiGi.Geometry.Planar.Classes.BoundingBox2D,DiGi.Geometry.Planar.Classes.Point2D,double,double,double).origin 'DiGi\.Geometry\.Planar\.Create\.Point2Ds\(this DiGi\.Geometry\.Planar\.Classes\.BoundingBox2D, DiGi\.Geometry\.Planar\.Classes\.Point2D, double, double, double\)\.origin') plus a whole number of steps. Boxes that are not aligned to each other therefore still yield nodes of one shared lattice, which is what lets separately generated areas be joined without a seam and lets the same area be regenerated without shifting.
+
+An [origin](DiGi.Geometry.Planar.md#DiGi.Geometry.Planar.Create.Point2Ds(thisDiGi.Geometry.Planar.Classes.BoundingBox2D,DiGi.Geometry.Planar.Classes.Point2D,double,double,double).origin 'DiGi\.Geometry\.Planar\.Create\.Point2Ds\(this DiGi\.Geometry\.Planar\.Classes\.BoundingBox2D, DiGi\.Geometry\.Planar\.Classes\.Point2D, double, double, double\)\.origin') of (0, 0) with a whole-number grid size puts every coordinate at a whole multiple of that size, which is exact in binary floating point over any coordinate range in practical use - two areas generated separately produce identical values for a shared node rather than merely close ones.
+
+```csharp
+public static System.Collections.Generic.List<DiGi.Geometry.Planar.Classes.Point2D>? Point2Ds(this DiGi.Geometry.Planar.Classes.BoundingBox2D? boundingBox2D, DiGi.Geometry.Planar.Classes.Point2D? origin, double gridSize_X, double gridSize_Y, double tolerance=1E-06);
+```
+#### Parameters
+
+<a name='DiGi.Geometry.Planar.Create.Point2Ds(thisDiGi.Geometry.Planar.Classes.BoundingBox2D,DiGi.Geometry.Planar.Classes.Point2D,double,double,double).boundingBox2D'></a>
+
+`boundingBox2D` [BoundingBox2D](DiGi.Geometry.Planar.Classes.md#DiGi.Geometry.Planar.Classes.BoundingBox2D 'DiGi\.Geometry\.Planar\.Classes\.BoundingBox2D')
+
+The bounding box the nodes have to fall within\.
+
+<a name='DiGi.Geometry.Planar.Create.Point2Ds(thisDiGi.Geometry.Planar.Classes.BoundingBox2D,DiGi.Geometry.Planar.Classes.Point2D,double,double,double).origin'></a>
+
+`origin` [Point2D](DiGi.Geometry.Planar.Classes.md#DiGi.Geometry.Planar.Classes.Point2D 'DiGi\.Geometry\.Planar\.Classes\.Point2D')
+
+The point the lattice is anchored at\. Null falls back to anchoring at the minimum corner of the bounding box\.
+
+<a name='DiGi.Geometry.Planar.Create.Point2Ds(thisDiGi.Geometry.Planar.Classes.BoundingBox2D,DiGi.Geometry.Planar.Classes.Point2D,double,double,double).gridSize_X'></a>
+
+`gridSize_X` [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')
+
+The grid spacing along the X axis; has to be greater than zero\.
+
+<a name='DiGi.Geometry.Planar.Create.Point2Ds(thisDiGi.Geometry.Planar.Classes.BoundingBox2D,DiGi.Geometry.Planar.Classes.Point2D,double,double,double).gridSize_Y'></a>
+
+`gridSize_Y` [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')
+
+The grid spacing along the Y axis; has to be greater than zero\.
+
+<a name='DiGi.Geometry.Planar.Create.Point2Ds(thisDiGi.Geometry.Planar.Classes.BoundingBox2D,DiGi.Geometry.Planar.Classes.Point2D,double,double,double).tolerance'></a>
+
+`tolerance` [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')
+
+The distance tolerance used when deciding whether a node lying on the boundary of the bounding box still falls within it\.
+
+#### Returns
+[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[Point2D](DiGi.Geometry.Planar.Classes.md#DiGi.Geometry.Planar.Classes.Point2D 'DiGi\.Geometry\.Planar\.Classes\.Point2D')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')  
+A list of Point2D objects ordered column by column, empty when the bounding box holds no node of the lattice, or null if the parameters are invalid or the grid does not fit in a single list\.
+
+<a name='DiGi.Geometry.Planar.Create.Point2Ds(thisDiGi.Geometry.Planar.Classes.BoundingBox2D,double,double,double)'></a>
+
+## Create\.Point2Ds\(this BoundingBox2D, double, double, double\) Method
+
+Generates a regular grid of points covering the specified bounding box\.
+
+The first point sits on the minimum corner of the bounding box and the grid steps by [gridSize\_X](DiGi.Geometry.Planar.md#DiGi.Geometry.Planar.Create.Point2Ds(thisDiGi.Geometry.Planar.Classes.BoundingBox2D,double,double,double).gridSize_X 'DiGi\.Geometry\.Planar\.Create\.Point2Ds\(this DiGi\.Geometry\.Planar\.Classes\.BoundingBox2D, double, double, double\)\.gridSize\_X') and [gridSize\_Y](DiGi.Geometry.Planar.md#DiGi.Geometry.Planar.Create.Point2Ds(thisDiGi.Geometry.Planar.Classes.BoundingBox2D,double,double,double).gridSize_Y 'DiGi\.Geometry\.Planar\.Create\.Point2Ds\(this DiGi\.Geometry\.Planar\.Classes\.BoundingBox2D, double, double, double\)\.gridSize\_Y') towards the maximum corner. A row or column landing on the maximum corner within [tolerance](DiGi.Geometry.Planar.md#DiGi.Geometry.Planar.Create.Point2Ds(thisDiGi.Geometry.Planar.Classes.BoundingBox2D,double,double,double).tolerance 'DiGi\.Geometry\.Planar\.Create\.Point2Ds\(this DiGi\.Geometry\.Planar\.Classes\.BoundingBox2D, double, double, double\)\.tolerance') is still included, so a bounding box whose extents are exact multiples of the grid size yields points on both corners.
+
+```csharp
+public static System.Collections.Generic.List<DiGi.Geometry.Planar.Classes.Point2D>? Point2Ds(this DiGi.Geometry.Planar.Classes.BoundingBox2D? boundingBox2D, double gridSize_X, double gridSize_Y, double tolerance=1E-06);
+```
+#### Parameters
+
+<a name='DiGi.Geometry.Planar.Create.Point2Ds(thisDiGi.Geometry.Planar.Classes.BoundingBox2D,double,double,double).boundingBox2D'></a>
+
+`boundingBox2D` [BoundingBox2D](DiGi.Geometry.Planar.Classes.md#DiGi.Geometry.Planar.Classes.BoundingBox2D 'DiGi\.Geometry\.Planar\.Classes\.BoundingBox2D')
+
+The bounding box defining the area\.
+
+<a name='DiGi.Geometry.Planar.Create.Point2Ds(thisDiGi.Geometry.Planar.Classes.BoundingBox2D,double,double,double).gridSize_X'></a>
+
+`gridSize_X` [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')
+
+The grid spacing along the X axis; has to be greater than zero\.
+
+<a name='DiGi.Geometry.Planar.Create.Point2Ds(thisDiGi.Geometry.Planar.Classes.BoundingBox2D,double,double,double).gridSize_Y'></a>
+
+`gridSize_Y` [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')
+
+The grid spacing along the Y axis; has to be greater than zero\.
+
+<a name='DiGi.Geometry.Planar.Create.Point2Ds(thisDiGi.Geometry.Planar.Classes.BoundingBox2D,double,double,double).tolerance'></a>
+
+`tolerance` [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')
+
+The distance tolerance used when deciding whether the last row or column still fits within the bounding box\.
+
+#### Returns
+[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[Point2D](DiGi.Geometry.Planar.Classes.md#DiGi.Geometry.Planar.Classes.Point2D 'DiGi\.Geometry\.Planar\.Classes\.Point2D')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')  
+A list of Point2D objects ordered column by column, or null if the parameters are invalid or the grid does not fit in a single list\.
+
 <a name='DiGi.Geometry.Planar.Create.Point2Ds(thisDiGi.Geometry.Planar.Classes.BoundingBox2D,int)'></a>
 
 ## Create\.Point2Ds\(this BoundingBox2D, int\) Method
@@ -1804,6 +1894,64 @@ The number of points to generate; \-1 returns null\.
 #### Returns
 [System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[Point2D](DiGi.Geometry.Planar.Classes.md#DiGi.Geometry.Planar.Classes.Point2D 'DiGi\.Geometry\.Planar\.Classes\.Point2D')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')  
 A list of random Point2D objects, or null if parameters are invalid\.
+
+<a name='DiGi.Geometry.Planar.Create.Polygon2D(thisDiGi.Geometry.Planar.Interfaces.IPolygonal2D,double)'></a>
+
+## Create\.Polygon2D\(this IPolygonal2D, double\) Method
+
+Creates a [Polygon2D](DiGi.Geometry.Planar.Classes.md#DiGi.Geometry.Planar.Classes.Polygon2D 'DiGi\.Geometry\.Planar\.Classes\.Polygon2D') from another polygonal geometry, dropping any point which repeats the one before it\.
+
+```csharp
+public static DiGi.Geometry.Planar.Classes.Polygon2D? Polygon2D(this DiGi.Geometry.Planar.Interfaces.IPolygonal2D? polygonal2D, double tolerance=1E-06);
+```
+#### Parameters
+
+<a name='DiGi.Geometry.Planar.Create.Polygon2D(thisDiGi.Geometry.Planar.Interfaces.IPolygonal2D,double).polygonal2D'></a>
+
+`polygonal2D` [IPolygonal2D](DiGi.Geometry.Planar.Interfaces.md#DiGi.Geometry.Planar.Interfaces.IPolygonal2D 'DiGi\.Geometry\.Planar\.Interfaces\.IPolygonal2D')
+
+The [IPolygonal2D](DiGi.Geometry.Planar.Interfaces.md#DiGi.Geometry.Planar.Interfaces.IPolygonal2D 'DiGi\.Geometry\.Planar\.Interfaces\.IPolygonal2D') whose points define the polygon\.
+
+<a name='DiGi.Geometry.Planar.Create.Polygon2D(thisDiGi.Geometry.Planar.Interfaces.IPolygonal2D,double).tolerance'></a>
+
+`tolerance` [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')
+
+The [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double') distance within which two points are treated as one\.
+
+#### Returns
+[Polygon2D](DiGi.Geometry.Planar.Classes.md#DiGi.Geometry.Planar.Classes.Polygon2D 'DiGi\.Geometry\.Planar\.Classes\.Polygon2D')  
+A [Polygon2D](DiGi.Geometry.Planar.Classes.md#DiGi.Geometry.Planar.Classes.Polygon2D 'DiGi\.Geometry\.Planar\.Classes\.Polygon2D') object if a valid polygon can be created; otherwise, null\.
+
+<a name='DiGi.Geometry.Planar.Create.Polygon2D(thisSystem.Collections.Generic.IEnumerable_DiGi.Geometry.Planar.Classes.Point2D_,double)'></a>
+
+## Create\.Polygon2D\(this IEnumerable\<Point2D\>, double\) Method
+
+Creates a [Polygon2D](DiGi.Geometry.Planar.Classes.md#DiGi.Geometry.Planar.Classes.Polygon2D 'DiGi\.Geometry\.Planar\.Classes\.Polygon2D') from a collection of [Point2D](DiGi.Geometry.Planar.Classes.md#DiGi.Geometry.Planar.Classes.Point2D 'DiGi\.Geometry\.Planar\.Classes\.Point2D') objects, dropping any point which repeats the one before it\.
+
+Use this rather than the constructor whenever the points come from outside the library - a file, a service, a user - and are not already known to form an open ring. A polygon holds its ring open, because [GetSegments\(\)](DiGi.Geometry.Planar.Classes.md#DiGi.Geometry.Planar.Classes.Polygon2D.GetSegments() 'DiGi\.Geometry\.Planar\.Classes\.Polygon2D\.GetSegments\(\)') adds the closing segment itself, so a ring which repeats its first point as its last would otherwise carry a segment of no length. Such a segment has no direction, makes the ring report as self intersecting, and pushes a triangle onto the four point branch of triangulation where it produces a second, degenerate triangle.
+
+The constructor stays a plain assignment and does none of this, so a caller who already holds clean points pays nothing.
+
+```csharp
+public static DiGi.Geometry.Planar.Classes.Polygon2D? Polygon2D(this System.Collections.Generic.IEnumerable<DiGi.Geometry.Planar.Classes.Point2D?>? point2Ds, double tolerance=1E-06);
+```
+#### Parameters
+
+<a name='DiGi.Geometry.Planar.Create.Polygon2D(thisSystem.Collections.Generic.IEnumerable_DiGi.Geometry.Planar.Classes.Point2D_,double).point2Ds'></a>
+
+`point2Ds` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[Point2D](DiGi.Geometry.Planar.Classes.md#DiGi.Geometry.Planar.Classes.Point2D 'DiGi\.Geometry\.Planar\.Classes\.Point2D')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+The [System\.Collections\.Generic\.IEnumerable&lt;&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1') of [Point2D](DiGi.Geometry.Planar.Classes.md#DiGi.Geometry.Planar.Classes.Point2D 'DiGi\.Geometry\.Planar\.Classes\.Point2D') objects used to define the polygon\.
+
+<a name='DiGi.Geometry.Planar.Create.Polygon2D(thisSystem.Collections.Generic.IEnumerable_DiGi.Geometry.Planar.Classes.Point2D_,double).tolerance'></a>
+
+`tolerance` [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')
+
+The [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double') distance within which two points are treated as one\.
+
+#### Returns
+[Polygon2D](DiGi.Geometry.Planar.Classes.md#DiGi.Geometry.Planar.Classes.Polygon2D 'DiGi\.Geometry\.Planar\.Classes\.Polygon2D')  
+A [Polygon2D](DiGi.Geometry.Planar.Classes.md#DiGi.Geometry.Planar.Classes.Polygon2D 'DiGi\.Geometry\.Planar\.Classes\.Polygon2D') object if a valid polygon can be created; otherwise, null\.
 
 <a name='DiGi.Geometry.Planar.Create.Polygon2Ds(thisDiGi.Geometry.Planar.Interfaces.ISegmentable2D,double)'></a>
 
@@ -3300,6 +3448,45 @@ A [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 
 #### Returns
 [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')  
 A [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean') value indicating whether the polygonal object was inverted to match the target orientation\.
+
+<a name='DiGi.Geometry.Planar.Modify.RemoveDuplicates(thisSystem.Collections.Generic.List_DiGi.Geometry.Planar.Classes.Point2D_,bool,double)'></a>
+
+## Modify\.RemoveDuplicates\(this List\<Point2D\>, bool, double\) Method
+
+Removes every point which coincides with the point before it, so the geometry holds no zero length segment\.
+
+A repeated point contributes a segment of no length, which has no direction and no meaning - it makes a ring report as self intersecting, pushes a triangle onto the four point branch of triangulation, and produces an invalid ring once the geometry is handed to NetTopologySuite.
+
+Set [closed](DiGi.Geometry.Planar.md#DiGi.Geometry.Planar.Modify.RemoveDuplicates(thisSystem.Collections.Generic.List_DiGi.Geometry.Planar.Classes.Point2D_,bool,double).closed 'DiGi\.Geometry\.Planar\.Modify\.RemoveDuplicates\(this System\.Collections\.Generic\.List\<DiGi\.Geometry\.Planar\.Classes\.Point2D\>, bool, double\)\.closed') for a ring, where the last point is the predecessor of the first. That is what strips the repeated closing position a gml:LinearRing carries.
+
+No floor is applied to how many points survive, so a ring which is nothing but repeats of one corner collapses to that single point. That is deliberate - the caller checks the count afterwards, and leaving a degenerate ring padded out to three points would let it pass a check for three corners while holding fewer.
+
+```csharp
+public static bool RemoveDuplicates(this System.Collections.Generic.List<DiGi.Geometry.Planar.Classes.Point2D>? point2Ds, bool closed, double tolerance=1E-06);
+```
+#### Parameters
+
+<a name='DiGi.Geometry.Planar.Modify.RemoveDuplicates(thisSystem.Collections.Generic.List_DiGi.Geometry.Planar.Classes.Point2D_,bool,double).point2Ds'></a>
+
+`point2Ds` [System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[Point2D](DiGi.Geometry.Planar.Classes.md#DiGi.Geometry.Planar.Classes.Point2D 'DiGi\.Geometry\.Planar\.Classes\.Point2D')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')
+
+The [System\.Collections\.Generic\.List&lt;&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1') to clean up in place\.
+
+<a name='DiGi.Geometry.Planar.Modify.RemoveDuplicates(thisSystem.Collections.Generic.List_DiGi.Geometry.Planar.Classes.Point2D_,bool,double).closed'></a>
+
+`closed` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+A [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean') value indicating whether the points form a closed ring, in which case the last point is compared against the first\.
+
+<a name='DiGi.Geometry.Planar.Modify.RemoveDuplicates(thisSystem.Collections.Generic.List_DiGi.Geometry.Planar.Classes.Point2D_,bool,double).tolerance'></a>
+
+`tolerance` [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')
+
+The [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double') distance within which two points are treated as one\.
+
+#### Returns
+[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')  
+A [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean') value indicating whether any point was removed\.
 
 <a name='DiGi.Geometry.Planar.Modify.PointIndex2D'></a>
 
@@ -6791,6 +6978,90 @@ The [IPolygonal2D](DiGi.Geometry.Planar.Interfaces.md#DiGi.Geometry.Planar.Inter
 [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')  
 The calculated isoperimetric ratio as a [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double'), or [System\.Double\.NaN](https://learn.microsoft.com/en-us/dotnet/api/system.double.nan 'System\.Double\.NaN') if the [IPolygonal2D](DiGi.Geometry.Planar.Interfaces.md#DiGi.Geometry.Planar.Interfaces.IPolygonal2D 'DiGi\.Geometry\.Planar\.Interfaces\.IPolygonal2D') object is null or if its area or perimeter is [System\.Double\.NaN](https://learn.microsoft.com/en-us/dotnet/api/system.double.nan 'System\.Double\.NaN')\.
 
+<a name='DiGi.Geometry.Planar.Query.IsValid(thisCoordinate)'></a>
+
+## Query\.IsValid\(this Coordinate\) Method
+
+Checks that a coordinate is non\-null and carries finite X and Y values\.
+
+```csharp
+public static bool IsValid(this Coordinate? coordinate);
+```
+#### Parameters
+
+<a name='DiGi.Geometry.Planar.Query.IsValid(thisCoordinate).coordinate'></a>
+
+`coordinate` [NetTopologySuite\.Geometries\.Coordinate](https://learn.microsoft.com/en-us/dotnet/api/nettopologysuite.geometries.coordinate 'NetTopologySuite\.Geometries\.Coordinate')
+
+The coordinate to check\.
+
+#### Returns
+[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')  
+[true](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/bool 'https://docs\.microsoft\.com/en\-us/dotnet/csharp/language\-reference/builtin\-types/bool') when the coordinate is non\-null and finite; otherwise, [false](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/bool 'https://docs\.microsoft\.com/en\-us/dotnet/csharp/language\-reference/builtin\-types/bool')\.
+
+<a name='DiGi.Geometry.Planar.Query.IsValid(thisDiGi.Geometry.Planar.Classes.Point2D)'></a>
+
+## Query\.IsValid\(this Point2D\) Method
+
+Checks that a point is non\-null and carries finite X and Y values\.
+
+```csharp
+public static bool IsValid(this DiGi.Geometry.Planar.Classes.Point2D? point2D);
+```
+#### Parameters
+
+<a name='DiGi.Geometry.Planar.Query.IsValid(thisDiGi.Geometry.Planar.Classes.Point2D).point2D'></a>
+
+`point2D` [Point2D](DiGi.Geometry.Planar.Classes.md#DiGi.Geometry.Planar.Classes.Point2D 'DiGi\.Geometry\.Planar\.Classes\.Point2D')
+
+The point to check\.
+
+#### Returns
+[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')  
+[true](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/bool 'https://docs\.microsoft\.com/en\-us/dotnet/csharp/language\-reference/builtin\-types/bool') when the point is non\-null and finite; otherwise, [false](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/bool 'https://docs\.microsoft\.com/en\-us/dotnet/csharp/language\-reference/builtin\-types/bool')\.
+
+<a name='DiGi.Geometry.Planar.Query.IsValid(thisSystem.Collections.Generic.IEnumerable_Coordinate_)'></a>
+
+## Query\.IsValid\(this IEnumerable\<Coordinate\>\) Method
+
+Checks that every coordinate in the collection is non\-null and carries finite X and Y values\.
+
+```csharp
+public static bool IsValid(this System.Collections.Generic.IEnumerable<Coordinate>? coordinates);
+```
+#### Parameters
+
+<a name='DiGi.Geometry.Planar.Query.IsValid(thisSystem.Collections.Generic.IEnumerable_Coordinate_).coordinates'></a>
+
+`coordinates` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[NetTopologySuite\.Geometries\.Coordinate](https://learn.microsoft.com/en-us/dotnet/api/nettopologysuite.geometries.coordinate 'NetTopologySuite\.Geometries\.Coordinate')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+The coordinates to be checked\.
+
+#### Returns
+[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')  
+[true](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/bool 'https://docs\.microsoft\.com/en\-us/dotnet/csharp/language\-reference/builtin\-types/bool') when all coordinates are valid; otherwise, [false](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/bool 'https://docs\.microsoft\.com/en\-us/dotnet/csharp/language\-reference/builtin\-types/bool')\.
+
+<a name='DiGi.Geometry.Planar.Query.IsValid(thisSystem.Collections.Generic.IEnumerable_DiGi.Geometry.Planar.Classes.Point2D_)'></a>
+
+## Query\.IsValid\(this IEnumerable\<Point2D\>\) Method
+
+Checks that every point in the collection is non\-null and carries finite X and Y values\.
+
+```csharp
+public static bool IsValid(this System.Collections.Generic.IEnumerable<DiGi.Geometry.Planar.Classes.Point2D>? point2Ds);
+```
+#### Parameters
+
+<a name='DiGi.Geometry.Planar.Query.IsValid(thisSystem.Collections.Generic.IEnumerable_DiGi.Geometry.Planar.Classes.Point2D_).point2Ds'></a>
+
+`point2Ds` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[Point2D](DiGi.Geometry.Planar.Classes.md#DiGi.Geometry.Planar.Classes.Point2D 'DiGi\.Geometry\.Planar\.Classes\.Point2D')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+The collection of points to check\.
+
+#### Returns
+[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')  
+[true](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/bool 'https://docs\.microsoft\.com/en\-us/dotnet/csharp/language\-reference/builtin\-types/bool') when all points are valid; otherwise, [false](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/bool 'https://docs\.microsoft\.com/en\-us/dotnet/csharp/language\-reference/builtin\-types/bool')\.
+
 <a name='DiGi.Geometry.Planar.Query.LongestPath(thisSystem.Collections.Generic.IEnumerable_DiGi.Geometry.Planar.Interfaces.ISegmentable2D_,DiGi.Geometry.Planar.Classes.Point2D,double)'></a>
 
 ## Query\.LongestPath\(this IEnumerable\<ISegmentable2D\>, Point2D, double\) Method
@@ -8741,6 +9012,67 @@ The distance tolerance used during conversion\.
 #### Returns
 [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')  
 `true` if the conversion was successful; otherwise, `false`\.
+
+<a name='DiGi.Geometry.Planar.Query.TryGetGridIndex(thisDiGi.Geometry.Planar.Classes.Point2D,DiGi.Geometry.Planar.Classes.Point2D,double,double,int,int,double)'></a>
+
+## Query\.TryGetGridIndex\(this Point2D, Point2D, double, double, int, int, double\) Method
+
+Determines whether a point is a node of the grid anchored at [origin](DiGi.Geometry.Planar.md#DiGi.Geometry.Planar.Query.TryGetGridIndex(thisDiGi.Geometry.Planar.Classes.Point2D,DiGi.Geometry.Planar.Classes.Point2D,double,double,int,int,double).origin 'DiGi\.Geometry\.Planar\.Query\.TryGetGridIndex\(this DiGi\.Geometry\.Planar\.Classes\.Point2D, DiGi\.Geometry\.Planar\.Classes\.Point2D, double, double, int, int, double\)\.origin'), and if it is, which node\.
+
+This is the counterpart of [Point2Ds\(this BoundingBox2D, Point2D, double, double, double\)](DiGi.Geometry.Planar.md#DiGi.Geometry.Planar.Create.Point2Ds(thisDiGi.Geometry.Planar.Classes.BoundingBox2D,DiGi.Geometry.Planar.Classes.Point2D,double,double,double) 'DiGi\.Geometry\.Planar\.Create\.Point2Ds\(this DiGi\.Geometry\.Planar\.Classes\.BoundingBox2D, DiGi\.Geometry\.Planar\.Classes\.Point2D, double, double, double\)'): every point that method produces is recognised here, and [origin](DiGi.Geometry.Planar.md#DiGi.Geometry.Planar.Query.TryGetGridIndex(thisDiGi.Geometry.Planar.Classes.Point2D,DiGi.Geometry.Planar.Classes.Point2D,double,double,int,int,double).origin 'DiGi\.Geometry\.Planar\.Query\.TryGetGridIndex\(this DiGi\.Geometry\.Planar\.Classes\.Point2D, DiGi\.Geometry\.Planar\.Classes\.Point2D, double, double, int, int, double\)\.origin') plus the returned indexes times the grid size gives that point back.
+
+A point that is merely near a node is rejected rather than snapped to it. That distinction matters wherever grid nodes share a store with points of other origins - rounding without the check would report an arbitrary point as a node that was never generated, and a point of a coarser or finer grid as a node of this one.
+
+```csharp
+public static bool TryGetGridIndex(this DiGi.Geometry.Planar.Classes.Point2D? point2D, DiGi.Geometry.Planar.Classes.Point2D? origin, double gridSize_X, double gridSize_Y, out int index_X, out int index_Y, double tolerance=1E-06);
+```
+#### Parameters
+
+<a name='DiGi.Geometry.Planar.Query.TryGetGridIndex(thisDiGi.Geometry.Planar.Classes.Point2D,DiGi.Geometry.Planar.Classes.Point2D,double,double,int,int,double).point2D'></a>
+
+`point2D` [Point2D](DiGi.Geometry.Planar.Classes.md#DiGi.Geometry.Planar.Classes.Point2D 'DiGi\.Geometry\.Planar\.Classes\.Point2D')
+
+The point to classify\.
+
+<a name='DiGi.Geometry.Planar.Query.TryGetGridIndex(thisDiGi.Geometry.Planar.Classes.Point2D,DiGi.Geometry.Planar.Classes.Point2D,double,double,int,int,double).origin'></a>
+
+`origin` [Point2D](DiGi.Geometry.Planar.Classes.md#DiGi.Geometry.Planar.Classes.Point2D 'DiGi\.Geometry\.Planar\.Classes\.Point2D')
+
+The point the lattice is anchored at\.
+
+<a name='DiGi.Geometry.Planar.Query.TryGetGridIndex(thisDiGi.Geometry.Planar.Classes.Point2D,DiGi.Geometry.Planar.Classes.Point2D,double,double,int,int,double).gridSize_X'></a>
+
+`gridSize_X` [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')
+
+The grid spacing along the X axis; has to be greater than zero\.
+
+<a name='DiGi.Geometry.Planar.Query.TryGetGridIndex(thisDiGi.Geometry.Planar.Classes.Point2D,DiGi.Geometry.Planar.Classes.Point2D,double,double,int,int,double).gridSize_Y'></a>
+
+`gridSize_Y` [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')
+
+The grid spacing along the Y axis; has to be greater than zero\.
+
+<a name='DiGi.Geometry.Planar.Query.TryGetGridIndex(thisDiGi.Geometry.Planar.Classes.Point2D,DiGi.Geometry.Planar.Classes.Point2D,double,double,int,int,double).index_X'></a>
+
+`index_X` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The number of steps along the X axis from the origin to the point; zero when the point is not a node\.
+
+<a name='DiGi.Geometry.Planar.Query.TryGetGridIndex(thisDiGi.Geometry.Planar.Classes.Point2D,DiGi.Geometry.Planar.Classes.Point2D,double,double,int,int,double).index_Y'></a>
+
+`index_Y` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The number of steps along the Y axis from the origin to the point; zero when the point is not a node\.
+
+<a name='DiGi.Geometry.Planar.Query.TryGetGridIndex(thisDiGi.Geometry.Planar.Classes.Point2D,DiGi.Geometry.Planar.Classes.Point2D,double,double,int,int,double).tolerance'></a>
+
+`tolerance` [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')
+
+The distance the point may lie from a node and still be counted as that node\.
+
+#### Returns
+[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')  
+True when the point lies on a node of the lattice within the tolerance; otherwise false\.
 
 <a name='DiGi.Geometry.Planar.Query.Union(thisDiGi.Geometry.Planar.Classes.Polygon2D,DiGi.Geometry.Planar.Classes.Polygon2D)'></a>
 

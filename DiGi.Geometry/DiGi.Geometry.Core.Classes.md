@@ -56,6 +56,23 @@ public Coordinate(params double[]? values);
 
 An optional array of [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double') values to initialize the coordinate\.
 
+<a name='DiGi.Geometry.Core.Classes.Coordinate.Coordinate(int)'></a>
+
+## Coordinate\(int\) Constructor
+
+Initializes a new instance of the [Coordinate](DiGi.Geometry.Core.Classes.md#DiGi.Geometry.Core.Classes.Coordinate 'DiGi\.Geometry\.Core\.Classes\.Coordinate') class with the specified internal values array length\.
+
+```csharp
+protected Coordinate(int length);
+```
+#### Parameters
+
+<a name='DiGi.Geometry.Core.Classes.Coordinate.Coordinate(int).length'></a>
+
+`length` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The length of the values array\.
+
 <a name='DiGi.Geometry.Core.Classes.Coordinate.Coordinate(System.Text.Json.Nodes.JsonObject,int)'></a>
 
 ## Coordinate\(JsonObject, int\) Constructor
@@ -1069,7 +1086,9 @@ The zero\-based index of the first occurrence of the specified [TPoint](DiGi.Geo
 
 Determines whether the mesh forms a closed \(watertight, manifold\) surface, i\.e\. every edge is shared by exactly two triangles\.
 
-Runs in a single pass over the triangles using packed 64-bit edge keys and exits early when a non-manifold edge (shared by more than two triangles) or a degenerate triangle is found.
+Runs in a single pass over the triangles, keying each edge on its ordered pair of vertex indices, and exits early when a non-manifold edge (shared by more than two triangles) or a degenerate triangle is found.
+
+This is the index-based counterpart of `DiGi.Geometry.Spatial.Query.IsClosed` for a polyhedron, which has no shared vertex table and so must weld coincident vertices within a tolerance before it can count edges the same way.
 
 ```csharp
 public bool IsClosed();

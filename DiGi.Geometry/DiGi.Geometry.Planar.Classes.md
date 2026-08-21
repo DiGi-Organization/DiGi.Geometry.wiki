@@ -1705,6 +1705,23 @@ public Coordinate2D(double[]? values);
 
 The coordinate values\.
 
+<a name='DiGi.Geometry.Planar.Classes.Coordinate2D.Coordinate2D(int)'></a>
+
+## Coordinate2D\(int\) Constructor
+
+Initializes a new instance of the [Coordinate2D](DiGi.Geometry.Planar.Classes.md#DiGi.Geometry.Planar.Classes.Coordinate2D 'DiGi\.Geometry\.Planar\.Classes\.Coordinate2D') class with the specified internal values array length\.
+
+```csharp
+protected Coordinate2D(int length);
+```
+#### Parameters
+
+<a name='DiGi.Geometry.Planar.Classes.Coordinate2D.Coordinate2D(int).length'></a>
+
+`length` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The length of the values array\.
+
 <a name='DiGi.Geometry.Planar.Classes.Coordinate2D.Coordinate2D(System.Text.Json.Nodes.JsonObject)'></a>
 
 ## Coordinate2D\(JsonObject\) Constructor
@@ -2483,7 +2500,7 @@ The bounding box encompassing the ellipse\.
 
 ## Ellipse2D\.GetFocalLength\(\) Method
 
-Calculates the distance between the foci of the ellipse\.
+Calculates the distance between the two foci of the ellipse\.
 
 ```csharp
 public double GetFocalLength();
@@ -2491,7 +2508,7 @@ public double GetFocalLength();
 
 #### Returns
 [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')  
-The focal length\.
+The distance between the foci \(2C\), or NaN if it cannot be determined\.
 
 <a name='DiGi.Geometry.Planar.Classes.Ellipse2D.GetFocalPoints()'></a>
 
@@ -2701,7 +2718,7 @@ True if the point is on the boundary\.
 
 ## Ellipse2D\.Project\(Point2D\) Method
 
-Projects a point onto the ellipse boundary using an iterative approach\.
+Projects a point onto the ellipse boundary along the ray from the centre through the point \(a fast radial approximation, not the closest boundary point\)\. Use the tolerance overload for the true nearest point\.
 
 ```csharp
 public DiGi.Geometry.Planar.Classes.Point2D? Project(DiGi.Geometry.Planar.Classes.Point2D? point2D);
@@ -2716,13 +2733,13 @@ The target point\.
 
 #### Returns
 [Point2D](DiGi.Geometry.Planar.Classes.md#DiGi.Geometry.Planar.Classes.Point2D 'DiGi\.Geometry\.Planar\.Classes\.Point2D')  
-The projected point on the ellipse boundary\.
+The boundary point along the centre\-to\-point direction\.
 
 <a name='DiGi.Geometry.Planar.Classes.Ellipse2D.Project(DiGi.Geometry.Planar.Classes.Point2D,double)'></a>
 
 ## Ellipse2D\.Project\(Point2D, double\) Method
 
-Projects a point onto the ellipse boundary with a specified tolerance for convergence\.
+Projects a point onto the ellipse boundary, returning the closest boundary point via Newton iteration on the parametric angle\.
 
 ```csharp
 public DiGi.Geometry.Planar.Classes.Point2D? Project(DiGi.Geometry.Planar.Classes.Point2D? point2D, double tolerance);
@@ -2739,11 +2756,11 @@ The target point\.
 
 `tolerance` [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')
 
-The convergence tolerance\.
+The angular convergence tolerance, in radians\.
 
 #### Returns
 [Point2D](DiGi.Geometry.Planar.Classes.md#DiGi.Geometry.Planar.Classes.Point2D 'DiGi\.Geometry\.Planar\.Classes\.Point2D')  
-The projected point on the ellipse boundary\.
+The closest point on the ellipse boundary, or null if it cannot be determined\.
 
 <a name='DiGi.Geometry.Planar.Classes.Ellipse2D.Transform(DiGi.Geometry.Planar.Interfaces.ITransform2D)'></a>
 
@@ -4444,6 +4461,27 @@ The other point\.
 [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')  
 The distance result, or NaN if the input is null\.
 
+<a name='DiGi.Geometry.Planar.Classes.Point2D.Equals(object)'></a>
+
+## Point2D\.Equals\(object\) Method
+
+Determines whether the specified [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') is equal to the current [Point2D](DiGi.Geometry.Planar.Classes.md#DiGi.Geometry.Planar.Classes.Point2D 'DiGi\.Geometry\.Planar\.Classes\.Point2D')\.
+
+```csharp
+public override bool Equals(object? obj);
+```
+#### Parameters
+
+<a name='DiGi.Geometry.Planar.Classes.Point2D.Equals(object).obj'></a>
+
+`obj` [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object')
+
+The [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') to compare with the current instance\.
+
+#### Returns
+[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')  
+[true](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/bool 'https://docs\.microsoft\.com/en\-us/dotnet/csharp/language\-reference/builtin\-types/bool') if the specified [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') is a [Point2D](DiGi.Geometry.Planar.Classes.md#DiGi.Geometry.Planar.Classes.Point2D 'DiGi\.Geometry\.Planar\.Classes\.Point2D') with equal component values; otherwise, [false](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/bool 'https://docs\.microsoft\.com/en\-us/dotnet/csharp/language\-reference/builtin\-types/bool')\.
+
 <a name='DiGi.Geometry.Planar.Classes.Point2D.GetAbs()'></a>
 
 ## Point2D\.GetAbs\(\) Method
@@ -4457,6 +4495,20 @@ public DiGi.Geometry.Planar.Classes.Point2D? GetAbs();
 #### Returns
 [Point2D](DiGi.Geometry.Planar.Classes.md#DiGi.Geometry.Planar.Classes.Point2D 'DiGi\.Geometry\.Planar\.Classes\.Point2D')  
 A new [Point2D](DiGi.Geometry.Planar.Classes.md#DiGi.Geometry.Planar.Classes.Point2D 'DiGi\.Geometry\.Planar\.Classes\.Point2D') with absolute coordinate values\.
+
+<a name='DiGi.Geometry.Planar.Classes.Point2D.GetHashCode()'></a>
+
+## Point2D\.GetHashCode\(\) Method
+
+Returns a hash code for the current [Point2D](DiGi.Geometry.Planar.Classes.md#DiGi.Geometry.Planar.Classes.Point2D 'DiGi\.Geometry\.Planar\.Classes\.Point2D')\.
+
+```csharp
+public override int GetHashCode();
+```
+
+#### Returns
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')  
+An [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32') hash code\.
 
 <a name='DiGi.Geometry.Planar.Classes.Point2D.GetMoved(DiGi.Geometry.Planar.Classes.Vector2D)'></a>
 
@@ -4561,6 +4613,60 @@ The translation vector\.
 [Point2D](DiGi.Geometry.Planar.Classes.md#DiGi.Geometry.Planar.Classes.Point2D 'DiGi\.Geometry\.Planar\.Classes\.Point2D')  
 A new Point2D shifted by the vector, or null if either input is null\.
 
+<a name='DiGi.Geometry.Planar.Classes.Point2D.op_Equality(DiGi.Geometry.Planar.Classes.Point2D,DiGi.Geometry.Planar.Classes.Point2D)'></a>
+
+## Point2D\.operator ==\(Point2D, Point2D\) Operator
+
+Indicates whether two [Point2D](DiGi.Geometry.Planar.Classes.md#DiGi.Geometry.Planar.Classes.Point2D 'DiGi\.Geometry\.Planar\.Classes\.Point2D') instances are equal\.
+
+```csharp
+public static bool operator ==(DiGi.Geometry.Planar.Classes.Point2D? point2D_1, DiGi.Geometry.Planar.Classes.Point2D? point2D_2);
+```
+#### Parameters
+
+<a name='DiGi.Geometry.Planar.Classes.Point2D.op_Equality(DiGi.Geometry.Planar.Classes.Point2D,DiGi.Geometry.Planar.Classes.Point2D).point2D_1'></a>
+
+`point2D_1` [Point2D](DiGi.Geometry.Planar.Classes.md#DiGi.Geometry.Planar.Classes.Point2D 'DiGi\.Geometry\.Planar\.Classes\.Point2D')
+
+The first [Point2D](DiGi.Geometry.Planar.Classes.md#DiGi.Geometry.Planar.Classes.Point2D 'DiGi\.Geometry\.Planar\.Classes\.Point2D') to compare\.
+
+<a name='DiGi.Geometry.Planar.Classes.Point2D.op_Equality(DiGi.Geometry.Planar.Classes.Point2D,DiGi.Geometry.Planar.Classes.Point2D).point2D_2'></a>
+
+`point2D_2` [Point2D](DiGi.Geometry.Planar.Classes.md#DiGi.Geometry.Planar.Classes.Point2D 'DiGi\.Geometry\.Planar\.Classes\.Point2D')
+
+The second [Point2D](DiGi.Geometry.Planar.Classes.md#DiGi.Geometry.Planar.Classes.Point2D 'DiGi\.Geometry\.Planar\.Classes\.Point2D') to compare\.
+
+#### Returns
+[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')  
+[true](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/bool 'https://docs\.microsoft\.com/en\-us/dotnet/csharp/language\-reference/builtin\-types/bool') if the points are equal; otherwise, [false](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/bool 'https://docs\.microsoft\.com/en\-us/dotnet/csharp/language\-reference/builtin\-types/bool')\.
+
+<a name='DiGi.Geometry.Planar.Classes.Point2D.op_Inequality(DiGi.Geometry.Planar.Classes.Point2D,DiGi.Geometry.Planar.Classes.Point2D)'></a>
+
+## Point2D\.operator \!=\(Point2D, Point2D\) Operator
+
+Indicates whether two [Point2D](DiGi.Geometry.Planar.Classes.md#DiGi.Geometry.Planar.Classes.Point2D 'DiGi\.Geometry\.Planar\.Classes\.Point2D') instances are not equal\.
+
+```csharp
+public static bool operator !=(DiGi.Geometry.Planar.Classes.Point2D? point2D_1, DiGi.Geometry.Planar.Classes.Point2D? point2D_2);
+```
+#### Parameters
+
+<a name='DiGi.Geometry.Planar.Classes.Point2D.op_Inequality(DiGi.Geometry.Planar.Classes.Point2D,DiGi.Geometry.Planar.Classes.Point2D).point2D_1'></a>
+
+`point2D_1` [Point2D](DiGi.Geometry.Planar.Classes.md#DiGi.Geometry.Planar.Classes.Point2D 'DiGi\.Geometry\.Planar\.Classes\.Point2D')
+
+The first [Point2D](DiGi.Geometry.Planar.Classes.md#DiGi.Geometry.Planar.Classes.Point2D 'DiGi\.Geometry\.Planar\.Classes\.Point2D') to compare\.
+
+<a name='DiGi.Geometry.Planar.Classes.Point2D.op_Inequality(DiGi.Geometry.Planar.Classes.Point2D,DiGi.Geometry.Planar.Classes.Point2D).point2D_2'></a>
+
+`point2D_2` [Point2D](DiGi.Geometry.Planar.Classes.md#DiGi.Geometry.Planar.Classes.Point2D 'DiGi\.Geometry\.Planar\.Classes\.Point2D')
+
+The second [Point2D](DiGi.Geometry.Planar.Classes.md#DiGi.Geometry.Planar.Classes.Point2D 'DiGi\.Geometry\.Planar\.Classes\.Point2D') to compare\.
+
+#### Returns
+[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')  
+[true](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/bool 'https://docs\.microsoft\.com/en\-us/dotnet/csharp/language\-reference/builtin\-types/bool') if the points are not equal; otherwise, [false](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/bool 'https://docs\.microsoft\.com/en\-us/dotnet/csharp/language\-reference/builtin\-types/bool')\.
+
 <a name='DiGi.Geometry.Planar.Classes.Point2D.op_Subtraction(DiGi.Geometry.Planar.Classes.Point2D,DiGi.Geometry.Planar.Classes.Vector2D)'></a>
 
 ## Point2D\.operator \-\(Point2D, Vector2D\) Operator
@@ -4655,6 +4761,8 @@ The source polygonal geometry\.
 ## Polygon2D\(IEnumerable\<Point2D\>\) Constructor
 
 Initializes a new instance of the [Polygon2D](DiGi.Geometry.Planar.Classes.md#DiGi.Geometry.Planar.Classes.Polygon2D 'DiGi\.Geometry\.Planar\.Classes\.Polygon2D') class defined by a collection of points\.
+
+The points are stored as given. A polygon holds its ring open, because [GetSegments\(\)](DiGi.Geometry.Planar.Classes.md#DiGi.Geometry.Planar.Classes.Polygon2D.GetSegments() 'DiGi\.Geometry\.Planar\.Classes\.Polygon2D\.GetSegments\(\)') adds the closing segment itself, so a caller handing over a ring which repeats its first point as its last should build it through [Polygon2D\(this IEnumerable&lt;Point2D&gt;, double\)](DiGi.Geometry.Planar.md#DiGi.Geometry.Planar.Create.Polygon2D(thisSystem.Collections.Generic.IEnumerable_DiGi.Geometry.Planar.Classes.Point2D_,double) 'DiGi\.Geometry\.Planar\.Create\.Polygon2D\(this System\.Collections\.Generic\.IEnumerable\<DiGi\.Geometry\.Planar\.Classes\.Point2D\>, double\)') instead - that is where the repeat is removed.
 
 ```csharp
 public Polygon2D(System.Collections.Generic.IEnumerable<DiGi.Geometry.Planar.Classes.Point2D>? point2Ds);
@@ -7468,7 +7576,7 @@ A new [BoundingBox2D](DiGi.Geometry.Planar.Classes.md#DiGi.Geometry.Planar.Class
 
 ## Segment2D\.GetHashCode\(\) Method
 
-Gets the hash code for this segment\.
+Gets the hash code for this segment based on its start point and vector coordinates\.
 
 ```csharp
 public override int GetHashCode();
