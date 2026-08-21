@@ -94,6 +94,79 @@ generous noise margin, guarding against a future regression that would invert th
 
 ---
 
+## Polyhedron closedness — `Polyhedron_IsClosed_Performance`
+
+**File:** `Facts/Polyhedron.cs`
+
+**Method measured:**
+
+- `DiGi.Geometry.Spatial.Query.IsClosed<TPolygonalFace3D>(Polyhedron<TPolygonalFace3D>, bool, double)`
+
+**What changed.** The original implementation reconstructed every face edge in world coordinates and
+paired edges off against each other in a tolerance-sized spatial hash of *edges*, cancelling matched
+pairs and declaring the polyhedron closed when the grid emptied. It was replaced by a two-stage pass
+that welds face vertices into shared integer indices through a spatial hash of *vertices*, then counts
+each edge by its `(int, int)` index pair — the same edge-counting scheme
+`DiGi.Geometry.Core.Classes.Mesh<TPoint>.IsClosed` already used.
+
+**Editable knob.** The extrusion size is the `500` passed to the private helper
+`Polyhedron_IsClosed_Extrusion(int count)` in `Facts/Polyhedron.cs`; `repeats` in the same test
+controls how many timed calls are averaged.
+
+### Results (Release)
+
+Old and new implementations measured A/B in a single process against the same polyhedron instances,
+200 timed repeats for the extrusion and box, 20 for the ellipsoid. Allocation is
+`GC.GetAllocatedBytesForCurrentThread()` deltas divided by the repeat count.
+
+| Polyhedron | Faces | Old (µs) | New (µs) | Speed-up | Old (KB) | New (KB) | Allocation |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Box | 6 | 5.6 | 3.0 | **1.87×** | 16.2 | 13.0 | −20 % |
+| 500-gon extrusion | 502 | 2 170 | 884 | **2.45×** | 1 775 | 1 351 | −24 % |
+| Ellipsoid 50 × 100 | 9 800 | 9 636 | 6 784 | **1.42×** | 20 582 | 16 695 | −19 % |
+
+### Where the remaining time goes
+
+A phase bisection of the new implementation on the 9 800-face ellipsoid, measured by disabling one
+stage at a time:
+
+| Stage | Time (µs) | Allocation (KB) |
+|---|---:|---:|
+| Read every face through the public accessors, nothing else | 6 554 | 16 462 |
+| + project ring points to world coordinates | 6 193 | 16 462 |
+| + weld vertices and count edges (full method) | 7 639 | 16 695 |
+
+- **The matching phase is now essentially free** — welding and edge counting together add ~230 KB,
+  about 1.4 % of the total. Welding measured in isolation on precomputed coordinates costs 961 KB and
+  ~2 ms for 29 400 input points welded down to 4 902 vertices.
+- **Everything else is the per-face clone chain.** Reading one face allocates through four cloning
+  accessors: `Planar<T>.Plane` (a fresh `Plane`, and `Plane.AxisX` / `AxisY` cost ~0.5 KB per face
+  between them), `Planar<T>.Geometry2D` (a deep clone of the whole 2D face including every `Point2D`),
+  and `PolygonalFace2D.Edges` (which clones every ring again). One of the four layers was removed here
+  by reading points through the existing non-cloning `Segmentable2D.GetPoints(bool clone)` overload;
+  the rest need `GetX(bool clone)` overloads on `Planar<T>` / `IPlanar` / `PolygonalFace2D` /
+  `IPolygonalFace2D` and are deliberately out of scope. **That is where any further gain has to come
+  from — the algorithm itself is no longer the bottleneck.**
+- **Why the ellipsoid gains least.** It is triangulated, so it has the highest face count for its
+  vertex count and therefore the highest ratio of clone cost to matching cost. The extrusion, whose two
+  500-vertex end caps carry many edges per face read, gains most.
+- **The grid is only an accelerator.** A match is always confirmed by an explicit squared-distance
+  test, so an extreme coordinate-to-tolerance ratio can degrade the grid and cost time or report open,
+  but can never fabricate a match and report a false closure. An earlier draft added a bounding-box
+  pass to widen the tolerance against cell-index overflow; measurement showed it doubled allocation
+  (31 MB against 16.7 MB per call) to guard a failure mode that cannot occur, and it was removed.
+
+### Benchmarking note
+
+`Polyhedron_IsClosed_Performance` uses **200 repeats**. At 20 repeats the measurement sits in tier-0
+JIT code and reports a *higher* per-call cost in Release than in Debug (3 081 µs against 2 479 µs) —
+a clear signal the run never reached steady state. Absolute numbers also shift by up to ~1.8× between
+a standalone run of the fact and the same call inside the A/B harness, so treat the ratios in the
+table above (measured under identical in-process conditions) as the meaningful result and the absolute
+figures as environment-specific.
+
+---
+
 ## Adding a new benchmark
 
 1. Add a `[Fact]` under `Facts/` in `DiGi.Geometry.xUnit`, following the repo's test conventions
