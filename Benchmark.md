@@ -15,7 +15,7 @@ than treated as a one-off snapshot.
 | CPU | AMD Ryzen 9 9950X, 16 cores / 32 threads (`Environment.ProcessorCount = 32`) |
 | RAM | 61.4 GB |
 | OS | Windows 11 Pro (10.0.26200) |
-| .NET SDK | 10.0.301 |
+| .NET SDK | 10.0.400 |
 | Build config | Release (unless noted) |
 
 Numbers are machine-specific — re-run the benchmarks on your own hardware before drawing conclusions
@@ -94,76 +94,116 @@ generous noise margin, guarding against a future regression that would invert th
 
 ---
 
-## Polyhedron closedness — `Polyhedron_IsClosed_Performance`
+## Polyhedron closure — `Polyhedron_IsClosed_Benchmark`
 
-**File:** `Facts/Polyhedron.cs`
+**File:** `Facts/Polyhedron_IsClosed_Comparison.cs`
 
-**Method measured:**
+**Methods compared** — four implementations of the same question, run on identical inputs in one
+process:
 
-- `DiGi.Geometry.Spatial.Query.IsClosed<TPolygonalFace3D>(Polyhedron<TPolygonalFace3D>, bool, double)`
+- `DiGi.Geometry.Spatial.Query.IsClosed<TPolygonalFace3D>(Polyhedron<TPolygonalFace3D>?, bool, double)`
+  — shipped. Every ring segment becomes a half-edge and no vertex is ever merged; two half-edges are
+  compatible when their endpoints match pairwise within the tolerance in either traversal direction,
+  and the solid is closed when the compatibility graph admits a **perfect matching**.
+- `Facts.IsClosed_VertexWeld<TPolygonalFace3D>(...)` — the previous implementation, kept verbatim in
+  the test file. Welds face vertices into shared integer indices through a tolerance-sized spatial
+  hash, then counts each edge by its `(int, int)` index pair.
+- `Facts.IsClosed_Greedy<TPolygonalFace3D>(...)` — the greedy two-pass edge matching proposed first on
+  [issue #1](https://github.com/ZiolkowskiJakub/DiGi.Geometry/issues/1).
+- `Facts.IsClosed_ComponentMatching<TPolygonalFace3D>(...)` — the component perfect matching proposed
+  second on the same issue.
 
-**What changed.** The original implementation reconstructed every face edge in world coordinates and
-paired edges off against each other in a tolerance-sized spatial hash of *edges*, cancelling matched
-pairs and declaring the polyhedron closed when the grid emptied. It was replaced by a two-stage pass
-that welds face vertices into shared integer indices through a spatial hash of *vertices*, then counts
-each edge by its `(int, int)` index pair — the same edge-counting scheme
-`DiGi.Geometry.Core.Classes.Mesh<TPoint>.IsClosed` already used.
+**Why it was replaced.** Welding mutates topology, so the tolerance did not only forgive gaps — it
+destroyed genuine features. Raising it past the size of a real feature collapsed that feature and
+broke the edge counts, so closure was **not monotonic**: a solid closed at one tolerance could be
+reported open at a coarser one. The measured consequence is in the monotonicity table below.
 
-**Editable knob.** The extrusion size is the `500` passed to the private helper
-`Polyhedron_IsClosed_Extrusion(int count)` in `Facts/Polyhedron.cs`; `repeats` in the same test
-controls how many timed calls are averaged.
+**Editable knobs** — all at the top of the benchmark method's class in
+`Facts/Polyhedron_IsClosed_Comparison.cs`:
+
+- `Polyhedron_IsClosed_Benchmark_Operations` (600 000) — total half-edge evaluations each scenario
+  aims for; the repeat count of every row is `max(1, Operations / half-edges)`, so every figure is
+  per call.
+- `Polyhedron_IsClosed_Benchmark_Batches` (5) — timed batches per measurement; the fastest is reported.
+- `Polyhedron_IsClosed_Benchmark_WarmUp` (60) — minimum warm-up calls before timing.
+- `Polyhedron_IsClosed_Extrusion(int count)` in `Facts/Polyhedron.cs` — the extrusion size.
 
 ### Results (Release)
 
-Old and new implementations measured A/B in a single process against the same polyhedron instances,
-200 timed repeats for the extrusion and box, 20 for the ellipsoid. Allocation is
-`GC.GetAllocatedBytesForCurrentThread()` deltas divided by the repeat count.
+Per call, microseconds. Lower is better.
 
-| Polyhedron | Faces | Old (µs) | New (µs) | Speed-up | Old (KB) | New (KB) | Allocation |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| Box | 6 | 5.6 | 3.0 | **1.87×** | 16.2 | 13.0 | −20 % |
-| 500-gon extrusion | 502 | 2 170 | 884 | **2.45×** | 1 775 | 1 351 | −24 % |
-| Ellipsoid 50 × 100 | 9 800 | 9 636 | 6 784 | **1.42×** | 20 582 | 16 695 | −19 % |
+| Scenario | Half-edges | Vertex weld (previous) | Greedy edge matching | Component matching | Shipped | Shipped / previous |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 500-gon extrusion | 3 000 | 354.1 | 1 515.9 | 1 692.7 | 565.3 | 1.60× |
+| 9 800-face ellipsoid | 29 400 | 6 389.4 | 15 226.9 | 27 946.5 | **3 829.2** | **0.60×** |
+| Open cube, 5 faces | 20 | 2.3 | 3.6 | 4.9 | 4.1 | 1.76× |
+| 0.03 m step, tolerance 0.05 | 36 | 3.7 | 4.7 | 9.3 | **1.9** | **0.51×** |
+| 0.1 m slot, tolerance 0.15 | 48 | 4.9 | 6.4 | 12.5 | 9.8 | 2.01× |
+| Two thin slabs, tolerance 0.05 | 48 | 4.7 | 6.8 | 13.7 | 11.6 | 2.45× |
 
-### Where the remaining time goes
+### Monotonicity of the default criterion
 
-A phase bisection of the new implementation on the 9 800-face ellipsoid, measured by disabling one
-stage at a time:
+Swept over `1E-06, 1E-05, 0.0001, 0.001, 0.005, 0.01, 0.02, 0.03, 0.04, 0.05, 0.06, 0.09, 0.1, 0.11,
+0.15, 0.2, 0.5`; `T` = closed. A watertight solid must read `T` everywhere, and no row may ever go
+from `T` back to `.`.
 
-| Stage | Time (µs) | Allocation (KB) |
-|---|---:|---:|
-| Read every face through the public accessors, nothing else | 6 554 | 16 462 |
-| + project ring points to world coordinates | 6 193 | 16 462 |
-| + weld vertices and count edges (full method) | 7 639 | 16 695 |
+| Scenario | Vertex weld (previous) | Shipped |
+| :--- | :--- | :--- |
+| 500-gon extrusion | `TTTTTTTTTTTTTT...` | `TTTTTTTTTTTTTTTTT` |
+| 9 800-face ellipsoid | `TTTTT............` | `TTTTTTTTTTTTTTTTT` |
+| Open cube, 5 faces | `.................` | `.................` |
+| 0.03 m step | `TTTTTTTTTTTTTTTTT` | `TTTTTTTTTTTTTTTTT` |
+| 0.1 m slot | `TTTTTTTTTTTTTTT..` | `TTTTTTTTTTTTTTTTT` |
+| Two thin slabs | `TTTTTTTTTTTTTTTTT` | `TTTTTTTTTTTTTTTTT` |
+| Two stacked boxes | `TTTTTTTTTTTTTTTTT` | `TTTTTTTTTTTTTTTTT` |
+| Box, top lifted 0.05 | `..........TTTTTTT` | `..........TTTTTTT` |
 
-- **The matching phase is now essentially free** — welding and edge counting together add ~230 KB,
-  about 1.4 % of the total. Welding measured in isolation on precomputed coordinates costs 961 KB and
-  ~2 ms for 29 400 input points welded down to 4 902 vertices.
-- **Everything else is the per-face clone chain.** Reading one face allocates through four cloning
-  accessors: `Planar<T>.Plane` (a fresh `Plane`, and `Plane.AxisX` / `AxisY` cost ~0.5 KB per face
-  between them), `Planar<T>.Geometry2D` (a deep clone of the whole 2D face including every `Point2D`),
-  and `PolygonalFace2D.Edges` (which clones every ring again). One of the four layers was removed here
-  by reading points through the existing non-cloning `Segmentable2D.GetPoints(bool clone)` overload;
-  the rest need `GetX(bool clone)` overloads on `Planar<T>` / `IPlanar` / `PolygonalFace2D` /
-  `IPolygonalFace2D` and are deliberately out of scope. **That is where any further gain has to come
-  from — the algorithm itself is no longer the bottleneck.**
-- **Why the ellipsoid gains least.** It is triangulated, so it has the highest face count for its
-  vertex count and therefore the highest ratio of clone cost to matching cost. The extrusion, whose two
-  500-vertex end caps carry many edges per face read, gains most.
-- **The grid is only an accelerator.** A match is always confirmed by an explicit squared-distance
-  test, so an extreme coordinate-to-tolerance ratio can degrade the grid and cost time or report open,
-  but can never fabricate a match and report a false closure. An earlier draft added a bounding-box
-  pass to widen the tolerance against cell-index overflow; measurement showed it doubled allocation
-  (31 MB against 16.7 MB per call) to guard a failure mode that cannot occur, and it was removed.
+### Analysis
+
+- **The correctness result is the ellipsoid row.** The previous implementation reports an exactly
+  watertight 9 800-face ellipsoid as **open from a tolerance of 0.01 upwards**, having reported it
+  closed at every finer value — welding past the edge length of the tessellation collapses whole
+  triangles. The 500-gon loses it at 0.15 and the slot solid at 0.2. All three are pinned by
+  `Polyhedron_IsClosed_Comparison_Monotonicity`.
+- **Both designs proposed on the issue are 3–7× slower than what shipped**, and the gap is structural
+  rather than incidental: each probes the 27 cells around every half-edge. The shipped fast path does
+  one lookup per half-edge on a plain 64-bit key, and the full pass walks occupied cells rather than
+  half-edges and probes only the 13 forward neighbours, so every unordered pair is still examined
+  exactly once at a quarter of the lookups.
+- **The fast path is a shortcut to the same answer, not a weaker one.** Each half-edge carries one key
+  derived from its two endpoints; a bucket of exactly two compatible half-edges is a matched pair, and
+  once every half-edge is matched a perfect matching of the whole graph is in hand — which is the
+  closure criterion itself. Anything it cannot resolve falls through to the full pass, so it can only
+  save work, never decide wrongly.
+- **Two hash details decide whether it fires at all.** The cell index is **rounded**, not floored:
+  flooring puts the cell boundary on every exact multiple of the tolerance, which is exactly where
+  clean geometry sits, so a face at `z = 0` whose neighbour reprojects to `-1E-16` was keyed one cell
+  apart and nearly every pair was split. And the three ordinates are mixed one at a time, each
+  exclusive-or followed by a multiply: an exclusive-or of multiplied ordinates collided 108 of the
+  1 500 edge keys of the 500-gon, and combining two ordinates before the first multiply collided 694
+  of them — a polygon on a circle carries the vertex with its two ordinates swapped, and exclusive-or
+  is symmetric. Either was enough to send the whole solid down the slow path.
+- **Where the shipped predicate costs more, it is buying the right answer.** The slot and thin-slab
+  rows are solids whose features sit at the tolerance, so the fast path cannot resolve them and the
+  full pass runs — roughly 2× the previous cost on inputs of a few dozen half-edges. That is the
+  geometry the previous implementation answered incorrectly.
+- **The remaining floor is the per-face clone chain, not the algorithm.** Reading one face allocates
+  through `Planar<T>.Plane` (a fresh `Plane`, plus `Plane.AxisX`, which recomputes a cross product,
+  and `AxisY`), `Planar<T>.Geometry2D` (a deep clone of the whole 2D face including every `Point2D`)
+  and `PolygonalFace2D.Edges` (which clones every ring a second time). Measured in isolation it is
+  ~24 % of the previous implementation's time on both the 500-gon and the ellipsoid, and every
+  implementation in the table pays it identically. Removing it needs `GetX(bool clone)` overloads on
+  `Planar<T>` / `IPlanar` / `PolygonalFace2D` / `IPolygonalFace2D` and is deliberately out of scope —
+  **that is where any further gain has to come from.**
 
 ### Benchmarking note
 
-`Polyhedron_IsClosed_Performance` uses **200 repeats**. At 20 repeats the measurement sits in tier-0
-JIT code and reports a *higher* per-call cost in Release than in Debug (3 081 µs against 2 479 µs) —
-a clear signal the run never reached steady state. Absolute numbers also shift by up to ~1.8× between
-a standalone run of the fact and the same call inside the A/B harness, so treat the ratios in the
-table above (measured under identical in-process conditions) as the meaningful result and the absolute
-figures as environment-specific.
+Timings for this method are worthless without warm-up. Measured with a bare `Stopwatch` loop the same
+implementation reported 2 052 µs and 373 µs in two harnesses that differed only in how many calls
+preceded the timer, and the ranking of two implementations **inverted** between them. The benchmark
+therefore warms every implementation past the call count at which the runtime promotes it to optimised
+code, then reports the fastest of five batches. Treat the ratios, measured under identical in-process
+conditions, as the result and the absolute figures as environment-specific.
 
 ---
 

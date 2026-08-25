@@ -6,6 +6,9 @@ The core geometry engine containing spatial computation algorithms, boundary rep
 *   [DiGi.Core](https://github.com/ZiolkowskiJakub/DiGi.Core/wiki)
 *   [DiGi.Math](https://github.com/ZiolkowskiJakub/DiGi.Math/wiki)
 
+### 📊 Pages
+*   [Benchmark](Benchmark) — performance and correctness measurements, every figure backed by a committed `[Fact]`.
+
 ---
 
 ## 🌐 DiGi Ecosystem
