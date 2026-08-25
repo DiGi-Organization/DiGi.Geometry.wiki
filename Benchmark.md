@@ -207,6 +207,70 @@ conditions, as the result and the absolute figures as environment-specific.
 
 ---
 
+## Terrain footprint cutting — `Mesh3D_Difference_Performance`
+
+**File:** `Facts/Mesh3DDifference.cs`, `Facts/Mesh3DDifferenceDenseCluster.cs`
+
+**Methods compared:**
+
+- `DiGi.Geometry.Spatial.Query.Difference(Mesh3D, IEnumerable<IPolygonalFace2D>, double)` — the whole
+  operation being timed.
+- `DiGi.Geometry.Planar.Query.Triangulate(Polygon, double)` — the part that changed, measured through it.
+
+Cutting building outlines out of a terrain surface in plan view, at the sizes, sampling steps and building
+densities the terrain service and the building store answer with. The surface is a sloped lattice in
+PL-1992 coordinates; each case differs in how the lattice resolution compares to the buildings, because
+that ratio — not the triangle count — is what drives the cost.
+
+The "before" column is the previous implementation, which triangulated a clipped remainder with
+`NetTopologySuite.Triangulate.ConformingDelaunayTriangulationBuilder` and clipped each Delaunay triangle
+back with an NTS `Intersection`, recursing on the fragments. The "after" column is ear clipping via
+`NetTopologySuite.Triangulate.Polygon.PolygonTriangulator`, which uses only the corners the remainder
+already has. See [issue #2](https://github.com/ZiolkowskiJakub/DiGi.Geometry/issues/2).
+
+**Editable knobs:** lattice origin, cell size and cell count, and outline count, per case in
+`Mesh3D_Difference_Measure(size, count, buildings, lines)` and `Mesh3D_Difference_MeasureDense(lines)`.
+RNG seeds are fixed constants — `20260822` for the scattered cases, `20260825` for the dense one.
+
+### Results (Release build, benchmark run in isolation, three runs)
+
+| Case | Triangles in | Outlines | Conforming Delaunay | Ear clipping | Speed-up |
+|---|---:|---:|---:|---:|---:|
+| 10 m lattice, finer than the buildings | 20 000 | 1 000 | 1306 / 1402 / 1293 ms | 685 / 670 / 790 ms | ~1.9× |
+| 50 m lattice, coarser — holed remainders | 800 | 250 | 114 / 117 / 130 ms | 35 / 33 / 35 ms | ~3.3× |
+| 100 m lattice, dense touching terraces | 200 | 1 000 | `ConstraintEnforcementException` | 96 / 88 / 103 ms | — |
+
+Output triangle count on the 50 m case fell from 3 133 to 2 657 (−15 %).
+
+### Analysis
+
+- **The coarse lattice is the hard case, not the fine one.** When the surface is sampled more finely than
+  the buildings, a cut leaves simple convex remainders that never reach a triangulator at all — the fan in
+  `Difference.cs` handles them. When it is coarser, whole buildings fall *inside* single triangles, so
+  every remainder carries holes and the general triangulator runs on all of them. The stored counties are
+  sampled at 10 m to 100 m, so both regimes occur in production.
+- **Constraint enforcement was a dead end, not a slow path.** The conforming Delaunay triangulator inserts
+  Steiner points and enforces the constraints by splitting; on a remainder carrying narrow slivers — which
+  is what neighbouring footprints leave — the splitting fails to converge and NTS throws. Ear clipping has
+  no constraints to enforce, so the third case goes from unusable to 0.1 s.
+- **Fewer triangles out.** Ear clipping cuts the remainder directly instead of clipping a Delaunay cover of
+  it, so it produces no fragments that need re-clipping and re-triangulating.
+- **Winding is part of the contract.** `PolygonHoleJoiner` always emits a clockwise ring, and every
+  triangle produced here ends up in a rendered mesh where the way a triangle turns is the side that is lit.
+  `Triangulate_Winding` guards it.
+
+### Benchmarking note
+
+These figures are only comparable because each was measured with the benchmark `[Fact]` run **alone**
+(`dotnet test … --filter "FullyQualifiedName~Mesh3D_Difference_Performance"`). The same 10 m case reports
+983 ms when read off a full-suite run against 1306–1402 ms in isolation, because xUnit runs collections in
+parallel and the rest of the suite competes for cores. The offset is not constant, so an in-suite figure
+and an isolated figure cannot be compared at all — doing so here would have made a 1.9× improvement look
+like a regression. The thresholds asserted inside the `[Fact]` are deliberately loose enough to pass the
+contaminated in-suite run, since that is how CI executes them.
+
+---
+
 ## Adding a new benchmark
 
 1. Add a `[Fact]` under `Facts/` in `DiGi.Geometry.xUnit`, following the repo's test conventions
