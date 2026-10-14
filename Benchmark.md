@@ -109,7 +109,7 @@ process:
   the test file. Welds face vertices into shared integer indices through a tolerance-sized spatial
   hash, then counts each edge by its `(int, int)` index pair.
 - `Facts.IsClosed_Greedy<TPolygonalFace3D>(...)` — the greedy two-pass edge matching proposed first on
-  [issue #1](https://github.com/ZiolkowskiJakub/DiGi.Geometry/issues/1).
+  [issue #1](https://github.com/DiGi-Organization/DiGi.Geometry/issues/1).
 - `Facts.IsClosed_ComponentMatching<TPolygonalFace3D>(...)` — the component perfect matching proposed
   second on the same issue.
 
@@ -226,7 +226,7 @@ The "before" column is the previous implementation, which triangulated a clipped
 `NetTopologySuite.Triangulate.ConformingDelaunayTriangulationBuilder` and clipped each Delaunay triangle
 back with an NTS `Intersection`, recursing on the fragments. The "after" column is ear clipping via
 `NetTopologySuite.Triangulate.Polygon.PolygonTriangulator`, which uses only the corners the remainder
-already has. See [issue #2](https://github.com/ZiolkowskiJakub/DiGi.Geometry/issues/2).
+already has. See [issue #2](https://github.com/DiGi-Organization/DiGi.Geometry/issues/2).
 
 **Editable knobs:** lattice origin, cell size and cell count, and outline count, per case in
 `Mesh3D_Difference_Measure(size, count, buildings, lines)` and `Mesh3D_Difference_MeasureDense(lines)`.
@@ -283,5 +283,5 @@ contaminated in-suite run, since that is how CI executes them.
 6. Record the machine spec, fully namespace-qualified method names, the result table(s), and the
    analysis on this page.
 
-*See also: the [DiGi.ComputeSharp Benchmark](https://github.com/ZiolkowskiJakub/DiGi.ComputeSharp/wiki/Benchmark)
+*See also: the [DiGi.ComputeSharp Benchmark](https://github.com/DiGi-Organization/DiGi.ComputeSharp/wiki/Benchmark)
 page (GPU vs. CPU), which follows the same standard.*
